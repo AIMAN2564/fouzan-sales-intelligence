@@ -1,0 +1,2456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><script>try{document.documentElement.dataset.theme=localStorage.getItem('fouzan-theme') || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحليل الذكي للمبيعات | الفوزان سنتر</title>
+
+  <!-- Google Fonts: Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- SheetJS (XLSX / XLS / CSV) & Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --shadow: 0 4px 24px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 10px 30px rgba(15, 23, 42, 0.09);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(37, 99, 235, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 90% 10%, rgba(124, 58, 237, 0.06) 0%, transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 22px 24px 40px;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, #0b132b 0%, #172554 55%, #1d4ed8 100%);
+      color: #fff;
+      padding: 26px 30px;
+      border-radius: 22px;
+      box-shadow: 0 16px 38px rgba(29, 78, 216, 0.22);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topbar::after {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .topbar h1 {
+      margin: 0 0 6px;
+      font-size: 1.72rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.2px;
+    }
+
+    .topbar p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.95rem;
+    }
+
+    .brand-credit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #e0e7ff;
+      margin-bottom: 8px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-light {
+      background: #fff;
+      color: #1e3a8a;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    .btn-light:hover { background: #eff6ff; transform: translateY(-2px); }
+
+    .btn-outline-light {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+      backdrop-filter: blur(6px);
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35); }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .btn-soft:hover { background: #dbeafe; }
+
+    /* Upload Zone */
+    .upload-card {
+      background: var(--surface);
+      border: 2px dashed #93c5fd;
+      border-radius: 24px;
+      padding: 46px 28px 36px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: all 0.25s ease;
+      cursor: pointer;
+      margin-bottom: 24px;
+    }
+
+    .upload-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .upload-card.dragover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      transform: scale(1.01);
+    }
+
+    .upload-icon {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 16px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.14);
+    }
+
+    .upload-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+      font-weight: 900;
+    }
+
+    .upload-card p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .upload-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 26px;
+      text-align: right;
+    }
+
+    .upload-feat-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: #334155;
+    }
+
+    .upload-feat-item strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 2px;
+      font-size: 0.9rem;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Filters Bar */
+    .filters-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 22px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 155px;
+      flex: 1;
+    }
+
+    .filter-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .filter-group input,
+    .filter-group select {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: var(--surface-2);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .filter-group input:focus,
+    .filter-group select:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 20px 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 4px;
+      background: var(--accent, var(--primary));
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .kpi-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .kpi-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      background: var(--accent-soft, var(--primary-soft));
+      color: var(--accent, var(--primary));
+    }
+
+    .kpi-value {
+      font-size: 1.62rem;
+      font-weight: 900;
+      margin: 0 0 5px;
+      letter-spacing: -0.3px;
+    }
+
+    .kpi-sub {
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+
+    /* Insights Strip */
+    .insights-box {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .insights-box h3 {
+      margin: 0 0 12px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .insight-item {
+      background: #fff;
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.04);
+    }
+
+    .insight-item strong {
+      color: var(--primary-dark);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 600px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 320px;
+      width: 100%;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 540px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    thead {
+      background: var(--surface-2);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      font-weight: 800;
+      color: #334155;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    th:hover {
+      background: #eef2ff;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .pill-rose {
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    .pill-emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .pill-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .progress-bar {
+      width: 90px;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb 0%, #7c3aed 100%);
+      border-radius: 999px;
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .rank-1 { background: #fef3c7; color: #b45309; }
+    .rank-2 { background: #e2e8f0; color: #334155; }
+    .rank-3 { background: #ffedd5; color: #9a3412; }
+
+    .note-box {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Footer */
+    .app-footer {
+      margin-top: 32px;
+      padding: 18px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      box-shadow: var(--shadow);
+    }
+
+    .app-footer strong {
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    @media print {
+      .upload-card, .filters-bar, .topbar-actions, .tabs, .no-print {
+        display: none !important;
+      }
+      body { background: #fff; }
+      .card, .kpi-card, .app-footer { box-shadow: none; break-inside: avoid; }
+      .table-wrap { max-height: none; overflow: visible; }
+    }
+  
+:root{color-scheme:light;--bg:#f5f6f8;--surface:#fff;--surface-2:#f7f8fa;--text:#182230;--muted:#667085;--border:#e4e7ec;--primary:#5145cd;--primary-dark:#4338ca;--primary-soft:#eeecff;--shadow:0 2px 5px #10182806;--shadow-hover:0 8px 24px #1018280c;--radius:14px}
+html[data-theme=dark]{color-scheme:dark;--bg:#0c1018;--surface:#141a25;--surface-2:#1b2331;--text:#e8edf6;--muted:#a0aec2;--border:#293345;--primary:#a49aff;--primary-dark:#b8b0ff;--primary-soft:#292546;--emerald:#55d6a6;--emerald-soft:#15382f;--amber:#f8bd66;--amber-soft:#392b1b;--rose:#fb8da3;--rose-soft:#3b2130;--violet:#ba9aff;--violet-soft:#302447;--shadow:none;--shadow-hover:0 8px 24px #0003}
+body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1800px;padding:28px 34px 30px;margin-right:242px;margin-left:auto;min-height:100vh;display:flex;flex-direction:column}
+.sidebar{position:fixed;inset:0 0 0 auto;width:242px;background:var(--surface);border-left:1px solid var(--border);padding:25px 16px;display:flex;flex-direction:column;z-index:20;overflow:auto}.brand{display:flex;align-items:center;gap:12px;padding:0 8px 28px}.brandmark{width:42px;height:42px;display:grid;place-items:center;background:#5145cd;color:white;border-radius:12px;flex-shrink:0}.brand strong{display:block;font-size:17px}.brand small,.side-label{color:var(--muted);font-size:11px;letter-spacing:.3px}.side-label{padding:12px 12px 7px;font-weight:700}.sidebar .tabs{display:flex;flex-direction:column;gap:4px;background:none;border:0;padding:0;box-shadow:none;margin:0}.tab-btn{display:flex;align-items:center;gap:10px;text-align:right;border-radius:8px;padding:11px 12px;font-size:14px;white-space:normal}.tab-btn.active{background:var(--primary-soft);color:var(--primary-dark);box-shadow:none}.tab-btn svg,.btn svg{width:18px;height:18px;flex-shrink:0}.sidebar .tabs[data-empty=true] .tab-btn{opacity:.48;pointer-events:none}.side-bottom{margin-top:auto;padding:20px 8px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--border)}.side-bottom strong{display:block;color:var(--text)}.theme-switch{width:100%;display:flex;justify-content:space-between;margin-bottom:18px;background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+.topbar{background:none;color:var(--text);border-radius:0;padding:0 0 24px;box-shadow:none;border-bottom:1px solid var(--border);margin-bottom:26px;overflow:visible}.topbar:after{display:none}.topbar h1{font-size:clamp(23px,2.2vw,32px);letter-spacing:-.7px;line-height:1.35}.topbar p{color:var(--muted);font-size:14px}.brand-credit-pill{background:none;border:0;color:var(--primary);padding:0;font-size:11px;letter-spacing:1px;margin-bottom:9px}.badge{background:var(--surface);color:var(--muted);border:1px solid var(--border);border-radius:7px}.btn{border-radius:8px;padding:10px 14px;box-shadow:none;font-size:13px}.btn-light,.btn-primary{background:#5145cd;color:white;box-shadow:none}.btn-light:hover,.btn-primary:hover{background:#4338ca;transform:none;box-shadow:none}.btn-outline-light{background:var(--surface);color:var(--text);border:1px solid var(--border)}.btn-outline-light:hover,.btn-soft:hover{background:var(--surface-2);transform:none}.upload-card{padding:52px 32px 30px;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);position:relative}.upload-card:before{content:'';position:absolute;inset:12px 12px auto;height:3px;background:linear-gradient(90deg,transparent,#8175ee,transparent);opacity:.7}.upload-icon{background:var(--primary-soft);box-shadow:none;border-radius:18px}.upload-icon svg{width:34px;height:34px}.upload-features{gap:14px;margin-top:35px}.upload-feat-item{color:var(--muted);padding:18px;border-radius:10px;line-height:1.7}.upload-feat-item strong{font-size:14px;margin-bottom:6px}.filters-bar{padding:16px;gap:10px}.filter-group{min-width:135px}.filter-group input,.filter-group select,input,select{background:var(--surface-2);color:var(--text);border-color:var(--border)}.filter-group input:focus,.filter-group select:focus{background:var(--surface);box-shadow:0 0 0 3px var(--primary-soft)}
+.kpi-grid{grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}.kpi-card{padding:18px;min-width:0}.kpi-card:before{height:0}.kpi-icon{border-radius:9px;width:34px;height:34px;background:var(--surface-2);color:var(--primary);font-size:16px}.kpi-value{font-size:clamp(20px,1.8vw,29px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.3;margin:12px 0 7px}.kpi-label{font-size:12px;line-height:1.5}.kpi-sub{font-size:12px}.insights-box{background:var(--surface);border:1px solid var(--border);padding:20px}.insights-box h3{color:var(--text)}.insight-item{background:var(--surface-2);border:1px solid var(--border);box-shadow:none}.charts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{padding:20px;min-width:0;margin-bottom:0}.card-title{font-size:15px}.chart-wrap{height:300px}.table-wrap{border-radius:9px}.table-wrap th{color:var(--muted);font-size:12px}.table-wrap td{font-size:13px;font-variant-numeric:tabular-nums}th:hover,tbody tr:hover{background:var(--surface-2)}.progress-bar,.rank-badge{background:var(--surface-2);color:var(--text)}.rank-1{background:var(--amber-soft);color:var(--amber)}.rank-2{background:var(--primary-soft);color:var(--primary)}.rank-3{background:var(--rose-soft);color:var(--rose)}.app-footer{margin-top:auto;padding:20px 0 0;background:none;border:0;border-top:1px solid var(--border);border-radius:0;box-shadow:none;font-size:12px}.container>#dashboard{margin-bottom:28px}.section-heading{margin:0 0 16px;font-size:19px;font-weight:800}.workspace-label{font-size:12px;color:var(--muted);margin-bottom:10px}.mobile-menu{display:none}
+@media(max-width:1150px){.charts-grid{grid-template-columns:1fr}.container{padding:24px}.kpi-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}@media(max-width:760px){.sidebar{position:static;width:100%;border-left:0;border-bottom:1px solid var(--border);padding:12px 16px;overflow:visible}.brand{padding:0}.sidebar .side-label{display:none}.sidebar .tabs{flex-direction:row;overflow:auto;margin-top:12px}.sidebar .tab-btn{white-space:nowrap;flex-shrink:0}.side-bottom{position:absolute;top:10px;left:12px;border:0;padding:0}.side-bottom>div{display:none}.theme-switch{width:auto;margin:0}.container{margin:0;padding:20px 14px}.topbar{gap:12px}.upload-card{padding:35px 15px 20px}.charts-grid{grid-template-columns:1fr}.chart-wrap{height:280px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi-card{padding:12px}.kpi-value{font-size:20px}.insights-grid{grid-template-columns:1fr}.filter-group{min-width:125px}.app-footer{margin-top:20px}}
+@media print{.sidebar{display:none!important}.container{margin:0;padding:0;max-width:none}html[data-theme=dark]{color-scheme:light;--bg:#fff;--surface:#fff;--surface-2:#f5f5f5;--text:#111;--muted:#555;--border:#ddd;--primary:#4338ca;--primary-dark:#4338ca;--primary-soft:#f1efff}.card{margin-bottom:12px}}
+</style>
+<style>.chart-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);text-align:center;padding:24px}.detail-charts .chart-wrap{height:340px}.tab-panel>.kpi-grid .kpi-value{overflow-wrap:anywhere;font-size:clamp(1rem,1.5vw,1.5rem)}.tab-panel>.section-heading{margin-top:8px}.tab-panel>.insights-box{margin-bottom:24px}</style></head>
+<body><aside class="sidebar"><div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 8-9"/><path d="M15 5h5v5"/></svg></div><div><strong>الفوزان سنتر</strong><small>SALES INTELLIGENCE / V3</small></div></div><div class="side-label">مساحة التحليل</div><div class="tabs" data-empty="true">
+        <button class="tab-btn active" onclick="switchTab('overview', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 8-9"/><path d="M15 5h5v5"/></svg>نظرة عامة</button>
+        <button class="tab-btn" onclick="switchTab('channels', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h6"/></svg>الفروع والقنوات</button>
+        <button class="tab-btn" onclick="switchTab('products', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg>تحليل المنتجات</button>
+        <button class="tab-btn" onclick="switchTab('categories', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>تحليل الأقسام</button>
+        <button class="tab-btn" onclick="switchTab('payments', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>الدفع والفواتير</button>
+        <button class="tab-btn" onclick="switchTab('customers', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0112 0v2M16 5a3 3 0 010 6M17 14a5 5 0 014 5"/></svg>العملاء</button>
+        <button class="tab-btn" onclick="switchTab('returns', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l-6 6 6 6M3 11h12a5 5 0 010 10"/></svg>المرتجعات</button>
+      </div><div class="side-bottom"><button class="btn theme-switch" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="تبديل المظهر">تبديل المظهر</button><div>نظام التحليل التنفيذي<strong>أيمن اليوسفي</strong></div></div></aside>
+  <div class="container">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div>
+        <div class="brand-credit-pill">مركز التقارير / ذكاء المبيعات</div>
+        <h1>لوحة التحليل الذكي للمبيعات</h1>
+        <p id="reportSubtitle">ارفع ملف الإكسل أو CSV لتحليل المنتجات والأقسام والمرتجعات والعملاء فوراً</p>
+        <div class="meta-badges hidden" id="metaBadges"></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-light" onclick="document.getElementById('fileInput').click()">📁 رفع ملف (أصناف أو فواتير)</button>
+        <button class="btn btn-outline-light hidden" id="btnExportExcel" onclick="exportSummaryExcel()">⬇️ تصدير ملخص Excel</button>
+        <button class="btn btn-outline-light hidden" id="btnPrint" onclick="window.print()">🖨️ طباعة التقرير</button>
+        <button class="btn btn-outline-light hidden" id="btnResetAll" onclick="resetAllData()">🗑️ تصفير</button>
+      </div>
+    </div>
+
+    <!-- Upload Area -->
+    <div class="upload-card" id="dropZone" onclick="document.getElementById('fileInput').click()">
+      <div class="upload-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg></div>
+      <h2>اسحب ملفات المبيعات هنا أو اضغط للاختيار</h2>
+      <p>يدعم ملفات <strong>Excel (.xlsx, .xls)</strong> و <strong>CSV</strong> — يمكنك رفع تقارير فرع الأحساء وشرق الرياض معاً دفعة واحدة</p>
+      <button class="btn btn-primary" type="button">اختيار ملفات المبيعات</button>
+      <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" multiple class="hidden" />
+      <p class="note-box">يعمل 100% محلياً على جهازك — يتجاهل المجاميع الفرعية والكلية تلقائياً ويدمج التقريرين برقم الفاتورة</p>
+      <div class="upload-features">
+        <div class="upload-feat-item"><strong>📦 الأصناف والأقسام</strong>تحليل المنتجات الأكثر مبيعاً وتصنيف الأقسام تلقائياً</div>
+        <div class="upload-feat-item"><strong>🏬 تعدد الفروع</strong>دمج فرع الأحساء وشرق الرياض في لوحة واحدة</div>
+        <div class="upload-feat-item"><strong>🛒 المتجر الإلكتروني</strong>فصل مبيعات سلة ونون وأمازون وترينديول تلقائياً</div>
+        <div class="upload-feat-item"><strong>💳 الفواتير وطرق الدفع</strong>شبكة، نقدي، تابي، البائعين، والمرتجعات</div>
+      </div>
+    </div>
+
+    <!-- Main Dashboard (hidden until file loaded) -->
+    <div id="dashboard" class="hidden"><div class="workspace-label">نطاق البيانات والفلاتر</div>
+      <!-- Filters -->
+      <div class="filters-bar">
+        <div class="filter-group">
+          <label>🔍 بحث باسم الصنف أو الرمز</label>
+          <input type="text" id="filterSearch" placeholder="مثال: ترمس، مقلاة، 0113..." oninput="applyFilters()" />
+        </div>
+        <div class="filter-group">
+          <label>🏬 الفرع / القناة</label>
+          <select id="filterBranch" onchange="applyFilters()">
+            <option value="ALL">جميع الفروع والقنوات</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>🏷️ القسم (تصنيف ذكي)</label>
+          <select id="filterCategory" onchange="applyFilters()">
+            <option value="ALL">جميع الأقسام</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>📅 من تاريخ</label>
+          <input type="date" id="filterFromDate" onchange="applyFilters()" />
+        </div>
+        <div class="filter-group">
+          <label>📅 إلى تاريخ</label>
+          <input type="date" id="filterToDate" onchange="applyFilters()" />
+        </div>
+        <div class="filter-group" style="max-width: 150px;">
+          <label>⚙️ خيارات</label>
+          <button class="btn btn-soft" onclick="resetFilters()" style="width:100%; justify-content:center;">إعادة ضبط</button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      
+
+      <h2 class="section-heading" id="sectionTitle">نظرة عامة</h2><!-- TAB 1: Overview -->
+      <div id="tab-overview" class="tab-panel">
+      <h2 class="section-heading">مؤشرات الأداء الرئيسية</h2><!-- KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-card" style="--accent:#2563eb; --accent-soft:#eff6ff;">
+          <div class="kpi-top">
+            <span class="kpi-label">إجمالي المبيعات (شامل الضريبة)</span>
+            <span class="kpi-icon">💰</span>
+          </div>
+          <div class="kpi-value" id="kpiNetSales">0 ر.س</div>
+          <div class="kpi-sub" id="kpiGrossAndTax">قبل الضريبة: 0 | الضريبة: 0</div>
+        </div>
+
+        <div class="kpi-card" style="--accent:#059669; --accent-soft:#ecfdf5;">
+          <div class="kpi-top">
+            <span class="kpi-label">صافي المبيعات (بعد المرتجعات)</span>
+            <span class="kpi-icon">✅</span>
+          </div>
+          <div class="kpi-value" id="kpiActualNet">0 ر.س</div>
+          <div class="kpi-sub" id="kpiQtySold">إجمالي الكميات المباعة: 0</div>
+        </div>
+
+        <div class="kpi-card" style="--accent:#7c3aed; --accent-soft:#f5f3ff;">
+          <div class="kpi-top">
+            <span class="kpi-label">عدد الفواتير ومتوسط الفاتورة</span>
+            <span class="kpi-icon">🧾</span>
+          </div>
+          <div class="kpi-value" id="kpiInvoices">0 فاتورة</div>
+          <div class="kpi-sub" id="kpiAvgInvoice">متوسط الفاتورة: 0 ر.س</div>
+        </div>
+
+        <div class="kpi-card" style="--accent:#d97706; --accent-soft:#fffbeb;">
+          <div class="kpi-top">
+            <span class="kpi-label">الأصناف النشطة والعملاء</span>
+            <span class="kpi-icon">📦</span>
+          </div>
+          <div class="kpi-value" id="kpiProductsCount">0 صنف</div>
+          <div class="kpi-sub" id="kpiCustomersCount">عملاء مسجلين: 0</div>
+        </div>
+
+        <div class="kpi-card" style="--accent:#e11d48; --accent-soft:#fff1f2;">
+          <div class="kpi-top">
+            <span class="kpi-label">إجمالي المرتجعات</span>
+            <span class="kpi-icon">↩️</span>
+          </div>
+          <div class="kpi-value" id="kpiReturns">0 ر.س</div>
+          <div class="kpi-sub" id="kpiReturnRate">نسبة المرتجع: 0%</div>
+        </div>
+      </div>
+
+      <!-- Smart Insights -->
+      <div class="insights-box">
+        <h3>💡 ملخص ذكي لأهم النتائج</h3>
+        <div class="insights-grid" id="insightsGrid"></div>
+      </div>
+
+
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">📊 المبيعات حسب الأقسام (صافي المبلغ)</h3>
+            </div>
+            <div class="chart-wrap"><canvas id="chartCategories"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">📅 المبيعات اليومية خلال الفترة</h3>
+            </div>
+            <div class="chart-wrap"><canvas id="chartDaily"></canvas></div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🏆 أعلى 10 منتجات حسب قيمة المبيعات</h3>
+            </div>
+            <div class="chart-wrap"><canvas id="chartTopProductsVal"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">📦 أعلى 10 منتجات حسب الكمية المباعة</h3>
+            </div>
+            <div class="chart-wrap"><canvas id="chartTopProductsQty"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: Channels & Branches -->
+      <div id="tab-channels" class="tab-panel hidden"><div class="charts-grid detail-charts"><section class="card"><div class="card-header"><h3 class="card-title">متوسط الفاتورة حسب القناة</h3></div><div class="chart-wrap"><canvas id="chAvg"></canvas><div class="chart-empty hidden">لا تتوفر بيانات لهذا الرسم ضمن النطاق الحالي</div></div></section><section class="card"><div class="card-header"><h3 class="card-title">قيمة المرتجعات حسب القناة</h3></div><div class="chart-wrap"><canvas id="chReturns"></canvas><div class="chart-empty hidden">لا تتوفر بيانات لهذا الرسم ضمن النطاق الحالي</div></div></section></div>
+        <div class="kpi-grid" id="channelsKpiGrid" style="margin-bottom:20px;"></div>
+
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🏬 مقارنة المبيعات حسب الفرع والقناة</h3>
+            </div>
+            <div class="chart-wrap"><canvas id="chartChannelsBar"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🛒 تفصيل المتجر الإلكتروني (سلة والمنصات الخارجية)</h3>
+            </div>
+            <div class="chart-wrap"><canvas id="chartEcomPie"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">📊 جدول مقارنة الفروع والمتجر الإلكتروني والمنصات</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>القناة / الفرع</th>
+                  <th>التصنيف</th>
+                  <th>عدد الفواتير</th>
+                  <th>إجمالي المبيعات</th>
+                  <th>المرتجعات</th>
+                  <th>صافي المبيعات</th>
+                  <th>نسبة المساهمة</th>
+                  <th>متوسط الفاتورة</th>
+                </tr>
+              </thead>
+              <tbody id="channelsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Products -->
+      <div id="tab-products" class="tab-panel hidden"><div id="productsMetrics" class="kpi-grid"></div><div class="charts-grid detail-charts"><section class="card"><div class="card-header"><h3 class="card-title">أعلى 10 أصناف حسب المبيعات</h3></div><div class="chart-wrap"><canvas id="prodValue"></canvas><div class="chart-empty hidden">لا تتوفر بيانات لهذا الرسم ضمن النطاق الحالي</div></div></section><section class="card"><div class="card-header"><h3 class="card-title">أعلى 10 أصناف حسب الكمية</h3></div><div class="chart-wrap"><canvas id="prodQty"></canvas><div class="chart-empty hidden">لا تتوفر بيانات لهذا الرسم ضمن النطاق الحالي</div></div></section></div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🏆 جدول المنتجات الأكثر مبيعاً</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <select id="productSortBy" onchange="renderProductsTable()" style="padding:8px 12px; border-radius:10px; border:1px solid var(--border); font-family:inherit;">
+                <option value="net">ترتيب حسب: صافي المبيعات (الأعلى)</option>
+                <option value="qty">ترتيب حسب: الكمية المباعة (الأعلى)</option>
+                <option value="invoices">ترتيب حسب: عدد الفواتير (الأكثر تكراراً)</option>
+                <option value="returns">ترتيب حسب: قيمة المرتجعات</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>رمز الصنف</th>
+                  <th>اسم الصنف</th>
+                  <th>القسم</th>
+                  <th>الكمية المباعة</th>
+                  <th>عدد الفواتير</th>
+                  <th>متوسط السعر</th>
+                  <th>إجمالي المبيعات (شامل)</th>
+                  <th>المرتجع</th>
+                  <th>النسبة من المبيعات</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Categories -->
+      <div id="tab-categories" class="tab-panel hidden"><div id="categoriesMetrics" class="kpi-grid"></div><div class="charts-grid detail-charts"><section class="card"><div class="card-header"><h3 class="card-title">المبيعات حسب القسم</h3></div><div class="chart-wrap"><canvas id="catValue"></canvas><div class="chart-empty hidden">لا تتوفر بيانات لهذا الرسم ضمن النطاق الحالي</div></div></section><section class="card"><div class="card-header"><h3 class="card-title">الكميات حسب القسم</h3></div><div class="chart-wrap"><canvas id="catQty"></canvas><div class="chart-empty hidden">لا تتوفر بيانات لهذا الرسم ضمن النطاق الحالي</div></div></section></div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🗂️ تحليل الأقسام الأكثر مبيعاً (تصنيف تلقائي ذكي)</h3>
+            <span class="note-box" style="margin:0;">تم تصنيف الأصناف تلقائياً حسب اسم الصنف لتعويض غياب عمود القسم في النظام المحاسبي</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>القسم</th>
+                  <th>عدد الأصناف</th>
+                  <th>الكمية المباعة</th>
+                  <th>عدد الفواتير</th>
+                  <th>إجمالي المبيعات</th>
+                  <th>المرتجعات</th>
+                  <th>نسبة المساهمة</th>
+                  <th>أعلى منتج في القسم</th>
+                </tr>
+              </thead>
+              <tbody id="categoriesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Customers & Top Invoices -->
+      <div id="tab-customers" class="tab-panel hidden"><div id="customersMetrics" class="kpi-grid"></div><div class="charts-grid detail-charts"><section class="card"><div class="card-header"><h3 class="card-title">أعلى العملاء حسب المشتريات</h3></div><div class="chart-wrap"><canvas id="custValue"></canvas><div class="chart-empty hidden">لا تتوفر بيانات لهذا الرسم ضمن النطاق الحالي</div></div></section><section class="card"><div class="card-header"><h3 class="card-title">أكبر الفواتير قيمة</h3></div><div class="chart-wrap"><canvas id="custInv"></canvas><div class="chart-empty hidden">لا تتوفر بيانات لهذا الرسم ضمن النطاق الحالي</div></div></section></div>
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">👥 أفضل العملاء المسجلين (بالاسم أو الجوال)</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>العميل / الجوال</th>
+                    <th>عدد الفواتير</th>
+                    <th>عدد القطع</th>
+                    <th>إجمالي المشتريات</th>
+                  </tr>
+                </thead>
+                <tbody id="customersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🧾 أعلى 20 فاتورة قيمةً</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>رقم الفاتورة</th>
+                    <th>التاريخ</th>
+                    <th>العميل</th>
+                    <th>الأصناف</th>
+                    <th>إجمالي الفاتورة</th>
+                  </tr>
+                </thead>
+                <tbody id="invoicesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: Returns -->
+      <div id="tab-returns" class="tab-panel hidden"><div id="returnsMetrics" class="kpi-grid"></div><div class="charts-grid detail-charts"><section class="card"><div class="card-header"><h3 class="card-title">الأصناف الأعلى في قيمة المرتجع</h3></div><div class="chart-wrap"><canvas id="retValue"></canvas><div class="chart-empty hidden">لا تتوفر بيانات لهذا الرسم ضمن النطاق الحالي</div></div></section><section class="card"><div class="card-header"><h3 class="card-title">المرتجعات حسب القسم</h3></div><div class="chart-wrap"><canvas id="retCat"></canvas><div class="chart-empty hidden">لا تتوفر بيانات لهذا الرسم ضمن النطاق الحالي</div></div></section></div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">↩️ الأصناف التي سجلت مرتجعات</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>رمز الصنف</th>
+                  <th>اسم الصنف</th>
+                  <th>القسم</th>
+                  <th>كمية المرتجع</th>
+                  <th>قيمة المرتجع</th>
+                  <th>كمية المبيعات الكلية</th>
+                  <th>نسبة المرتجع</th>
+                </tr>
+              </thead>
+              <tbody id="returnsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: Payment Methods & Invoices Report -->
+      <div id="tab-payments" class="tab-panel hidden">
+        <div id="paymentsEmptyNotice" class="card" style="text-align:center; padding:40px 20px;">
+          <div style="font-size:2.4rem; margin-bottom:10px;">💳</div>
+          <h3 style="margin-bottom:8px;">لم يتم رفع «تقرير فواتير المبيعات» بعد</h3>
+          <p style="color:var(--muted); margin-bottom:16px;">ارفع ملف فواتير المبيعات لعرض تحليل طرق الدفع (شبكة / نقدي / تابي)، أداء البائعين، المبالغ المقدمة، وجدول الفواتير الكامل.</p>
+          <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">📁 رفع تقرير فواتير المبيعات</button>
+        </div>
+
+        <div id="paymentsContent" class="hidden"><div id="paymentsMetrics" class="kpi-grid"></div><div class="charts-grid detail-charts"><section class="card"><div class="card-header"><h3 class="card-title">أفضل البائعين حسب المبيعات</h3></div><div class="chart-wrap"><canvas id="sellerValue"></canvas><div class="chart-empty hidden">لا تتوفر بيانات</div></div></section><section class="card"><div class="card-header"><h3 class="card-title">عدد الفواتير حسب طريقة الدفع</h3></div><div class="chart-wrap"><canvas id="payCount"></canvas><div class="chart-empty hidden">لا تتوفر بيانات</div></div></section></div>
+          <div class="charts-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">💳 توزيع المبيعات حسب طريقة الدفع</h3>
+              </div>
+              <div class="chart-wrap"><canvas id="chartPaymentMethods"></canvas></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">📆 ذروة المبيعات حسب أيام الأسبوع</h3>
+              </div>
+              <div class="chart-wrap"><canvas id="chartWeekday"></canvas></div>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">💳 ملخص طرق الدفع</h3>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>طريقة الدفع</th>
+                      <th>عدد الفواتير</th>
+                      <th>مبلغ الفواتير</th>
+                      <th>المبلغ المقدم</th>
+                      <th>المرتجعات</th>
+                      <th>النسبة %</th>
+                      <th>متوسط الفاتورة</th>
+                    </tr>
+                  </thead>
+                  <tbody id="paymentsSummaryBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">🧑‍💼 ملخص البائعين / الكاشير</h3>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>البائع / الكاشير</th>
+                      <th>عدد الفواتير</th>
+                      <th>إجمالي المبيعات</th>
+                      <th>المرتجعات</th>
+                      <th>متوسط الفاتورة</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sellersSummaryBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🧾 سجل فواتير المبيعات</h3>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <select id="filterPayMethod" onchange="renderInvoicesReportTable()" style="padding:8px 12px; border-radius:10px; border:1px solid var(--border); font-family:inherit;">
+                  <option value="ALL">جميع طرق الدفع</option>
+                </select>
+                <input type="text" id="filterInvSearch" placeholder="بحث برقم الفاتورة أو العميل..." oninput="renderInvoicesReportTable()" style="padding:8px 12px; border-radius:10px; border:1px solid var(--border); font-family:inherit; min-width:220px;" />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>رقم الفاتورة</th>
+                    <th>التاريخ</th>
+                    <th>البائع</th>
+                    <th>العميل</th>
+                    <th>طريقة الدفع</th>
+                    <th>الضريبة</th>
+                    <th>مبلغ الفاتورة</th>
+                    <th>المبلغ المقدم</th>
+                    <th>صافي المبلغ</th>
+                    <th>المرتجع</th>
+                  </tr>
+                </thead>
+                <tbody id="allInvoicesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <div>📊 <strong>لوحة التحليل الذكي للمبيعات</strong> — تحليل شامل للفروع والمتجر الإلكتروني والأصناف</div>
+      <div>جميع الحقوق محفوظة © 2026 — تصميم وتطوير: <strong>أيمن اليوسفي</strong></div>
+    </footer>
+  </div>
+
+  <script>
+    let rawRows = [];
+    let filteredRows = [];
+    let invoiceRows = [];
+    let filteredInvoices = [];
+    let invoiceByNum = new Map();
+    let loadedFiles = { items: '', invoices: '' };
+    let reportMeta = { company: '', title: '', branch: '', period: '' };
+    let charts = {};
+
+    // Category classification rules (order matters: specific first)
+    const CATEGORY_RULES = [
+      {
+        name: 'الترامس والدلال وأباريق الشاي',
+        keywords: ['ترمس', 'ترامس', 'دلة', 'دله', 'براد', 'بكرج', 'ابريق', 'إبريق', 'ركوة', 'ركوه', 'ثلاجة مفرد']
+      },
+      {
+        name: 'الأجهزة الكهربائية والإلكترونيات',
+        keywords: ['كهربائ', 'غلاية', 'غلايه', 'ميكرووايف', 'ميكرويف', 'فرن ', 'خلاط', 'مفرمة', 'فرامة', 'طاحونة', 'طحونة', 'طلحونة', 'مطحنة', 'عجانة', 'سخان سندويتش', 'سخان ساندويش', 'سخان توست', 'سخان يوست', 'سخان صب', 'سخان شريط', 'سخان وافل', 'سخان بوفيه', 'سخان بوفية', 'سخان سفنديش', 'شيفنج دش', 'سفن دش', 'كاوية', 'مكوى', 'مكوي', 'مكوا', 'ملابس بخارية', 'مروحة', 'مكنسة كهربائية', 'مكنسه كهربائ', 'قلاية', 'وافل', 'مصابيب', 'خبازة', 'خبازه', 'عصارة', 'مصيدة', 'مصيده', 'صاعق', 'كشاف', 'لمبة', 'اضاءة', 'اسبيكر', 'سماعة', 'راديو', 'دفاية', 'مكيف', 'موجه هواء', 'غسالة', 'شواية', 'صانعة', 'الة عمل', 'ألة عمل', 'جهاز ', 'كبسولات', 'سلاقة بيض', 'سلافة بيض', 'محمصة', 'خفاقة بيض', 'مخفقة بيض', 'ماكينة حلاقة', 'حلاقة رجالي', 'مجفف شعر', 'مشط حراري', 'مملس شعر', 'توصيلة كهرباء', 'توصيلة ', 'محول طاقة', 'محول سيارة', 'منفاخ هواء', 'بطارية', 'بطاريات', 'موقد كهربائي', 'طباخة حجري', 'طباخة حنزوني', 'شولة غاز', 'طباخة غاز', 'موقد غاز', 'موقد اربعة', 'موفد اربعة']
+      },
+      {
+        name: 'القدور والمقالي وأواني الطبخ',
+        keywords: ['قدر ', 'قدور', 'مقلاة', 'مقلاه', 'مقالى', 'مقلات', 'صاج', 'طاوة', 'كسرولة', 'كسروله', 'سوتيز', 'حلة ', 'حله ', 'ضغاط قدر', 'طقم جرانيت']
+      },
+      {
+        name: 'الضيافة والتقديم والبوفيه',
+        keywords: ['طوفرية', 'طوفريه', 'طوفريات', 'طفريات', 'تبسي', 'تباسي', 'صحن تقديم', 'صحون تقديم', 'صينية تقديم', 'صواني تقديم', 'صنيه تقديم', 'صنية تقديم', 'صواني استيل', 'تمرية', 'تمريات', 'طوريه', 'غوزي', 'شيال حلا', 'حلاوة', 'حلاوه', 'سكرية', 'سكريه', 'جرة فول', 'بوفية', 'بوفيه', 'سخان استيل', 'سخان 331', 'قاعدة سخان', 'طقم تقديم', 'صحن فطور', 'صحن حلا']
+      },
+      {
+        name: 'الأكواب والفناجيل والزجاجيات',
+        keywords: ['فنجان', 'فناجين', 'فناجيل', 'بيالة', 'بيالات', 'بيالاة', 'كوب', 'اكواب', 'أكواب', 'كاس ', 'كاسات', 'مق ', 'مك ', 'جيك', 'جاك', 'برطمان', 'مرطبان', 'قارورة', 'قاروره', 'بايركس', 'زجاج', 'سيراميك', 'بورسلان', 'اباريق قزاز', 'طقم سفره', 'طقم سفرة', 'طقم السفره']
+      },
+      {
+        name: 'أدوات المطبخ والتحضير والحفظ',
+        keywords: ['ملعقة', 'ملاعق', 'معالق', 'شوكة', 'شوك ', 'سكين', 'سكاكين', 'ساطور', 'مسن ', 'لوح تقطيع', 'لوح ستيل', 'لوح قطع', 'لوح تقيع', 'مبشرة', 'مقشرة', 'مصفاة', 'مصفى', 'مصافي', 'مصفاية', 'شبك صحون', 'قالب', 'قوالب', 'صواني فرن', 'صينية فرن', 'صينية كيك', 'صنية كيك', 'صواني كيك', 'بسبوسه', 'حافظة طعام', 'حافظات طعام', 'حافظه طعام', 'لانش بوكس', 'علبة غداء', 'زبدية', 'زبديات', 'زبادي', 'بادية', 'بوادي', 'جاط', 'BOWL', 'طشت', 'سطل', 'علبة بهارات', 'علب بلاستيك', 'صندوق مقسم', 'مصفى لحفظ الزيت', 'مرقاق', 'عراس ليمون', 'حفارة', 'كباس برجر', 'قطاعة', 'مقص ', 'مئزر', 'سفرة طعام', 'مفرش سفرة', 'مفرش طاولة', 'رول تغليف', 'ورق زبدة', 'ورق زبده', 'حافظة ', 'حافظات ', 'حافظه ', 'تيربو']
+      },
+      {
+        name: 'الأثاث والمنظمات والديكور',
+        keywords: ['كرسي', 'كرسى', 'طاولة', 'طاوله', 'طاولات', 'جلسة', 'دولاب', 'جزامة', 'جزامه', 'جزازمة', 'منشر غسيل', 'علاقة', 'علاق ', 'شماعة', 'رف ', 'رفوف', 'أدراج', 'ادراج', 'مرآة', 'مراية', 'سلة', 'سله', 'سلال', 'صندوق تخزين', 'كنب', 'مجلس', 'سرير', 'مرتبة', 'لحاف', 'مفرش', 'مخدة', 'مخده', 'وسادة', 'سجاد', 'سجادة', 'بساط', 'بطانية', 'زل ', 'لباد', 'شجر', 'شتلة', 'شتله', 'فازة', 'فازه', 'لوحة', 'مبخرة', 'مبخره', 'شمعدان', 'شمع', 'فواحة', 'فواحه', 'سلم ', 'ستاند', 'استاند', 'بلازما', 'عربية', 'عربيه', 'مدخل', 'حاجز', 'بارتشن', 'ستارة', 'درام ']
+      },
+      {
+        name: 'المنظفات والمستهلكات اليومية',
+        keywords: ['مطهر', 'منظف', 'منضف', 'عربة تنضيف', 'صابون', 'كلور', 'كلوركس', 'فيري', 'ديتول', 'تايد', 'اريال', 'كمفرت', 'منعم', 'معطر', 'شامبو', 'مناديل', 'مناشف مبلله', 'مناشف منعشة', 'وايبس', 'كمامات', 'قفازات', 'كفوف', 'اكياس نفايات', 'أكياس نفايات', 'كيس قمامة', 'سفرة هومكس', 'سفرة سميك', 'رول شفاف', 'اسفنجة', 'اسفنج', 'ليفة', 'ممسحة', 'مساحة', 'مكنسة', 'مكنسه', 'فرشاة', 'فرشة', 'مشك جلي', 'سلك مواعين', 'سلك صحون', 'فلاش', 'فانش', 'فنش', 'نشأ', 'مزيل ', 'منفضة غبار', 'كاسات ماء', 'اكواب ورق', 'أكواب ورق', 'كاس قهوة', 'صحن قصدير', 'صحون ورق', 'عود اسنان', 'أعواد قطنية', 'مصاص عصير', 'ملاعق كبير ابيض', 'ملاعق خشبية']
+      },
+      {
+        name: 'الرحلات والتخييم والألعاب والقرطاسية',
+        keywords: ['فحم', 'حطب', 'منقل', 'ولاعة', 'ولاعات', 'ولاعه', 'غاز ولاعة', 'شراع', 'خيمة', 'خمية', 'رحلات', 'عزبة', 'عُزبة', 'لعبة', 'ألعاب', 'سيارة', 'سیاره', 'مسدس', 'قلاب', 'لوري', 'قلم', 'أقلام', 'ممحاة', 'مبراة', 'شنطة', 'شنطه', 'حقيبة', 'حذاء', 'حداء', 'شبشب', 'خف ', 'فلامنجو', 'سباحة', 'شطاف السفر', 'حامل نار', 'مهفة']
+      }
+    ];
+
+    function classifyProduct(name) {
+      if (!name) return 'أخرى';
+      const n = name.toString();
+      for (const rule of CATEGORY_RULES) {
+        for (const kw of rule.keywords) {
+          if (n.includes(kw)) return rule.name;
+        }
+      }
+      return 'أخرى';
+    }
+
+    function parseNum(val) {
+      if (val === null || val === undefined || val === '') return 0;
+      if (typeof val === 'number') return isNaN(val) ? 0 : val;
+      const cleaned = val.toString().replace(/,/g, '').trim();
+      const n = parseFloat(cleaned);
+      return isNaN(n) ? 0 : n;
+    }
+
+    function parseDateStr(str) {
+      if (!str) return null;
+      const s = str.toString().trim();
+      // Match DD/MM/YYYY
+      const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (m) {
+        const d = m[1].padStart(2, '0');
+        const mo = m[2].padStart(2, '0');
+        return `${m[3]}-${mo}-${d}`;
+      }
+      // Match YYYY-MM-DD
+      if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+      return null;
+    }
+
+    function fmtMoney(n) {
+      return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ر.س';
+    }
+
+    function fmtNum(n) {
+      return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+    }
+
+    // Drag & drop setup
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('dragover');
+    });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+    });
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length) handleFiles(e.target.files);
+      fileInput.value = '';
+    });
+
+    function handleFiles(fileList) {
+      Array.from(fileList).forEach(file => handleFile(file));
+    }
+
+    function handleFile(file) {
+      const reader = new FileReader();
+      const isCSV = file.name.toLowerCase().endsWith('.csv');
+
+      reader.onload = function (e) {
+        let rows;
+        if (isCSV) {
+          const text = e.target.result;
+          const wb = XLSX.read(text, { type: 'string' });
+          const ws = wb.Sheets[wb.SheetNames[0]];
+          rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+        } else {
+          const data = new Uint8Array(e.target.result);
+          const wb = XLSX.read(data, { type: 'array' });
+          const ws = wb.Sheets[wb.SheetNames[0]];
+          rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+        }
+        processSheetRows(rows, file.name);
+      };
+
+      if (isCSV) {
+        reader.readAsText(file, 'UTF-8');
+      } else {
+        reader.readAsArrayBuffer(file);
+      }
+    }
+
+    function isEcomSeller(seller) {
+      const s = (seller || '').trim();
+      return s.includes('ايمن') || s.includes('أيمن') || s.includes('المتجر الالكتروني') || s.includes('المتجر الإلكتروني');
+    }
+
+    function classifyChannel(branch, seller, customer) {
+      if (isEcomSeller(seller)) {
+        const c = (customer || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/\s+/g, ' ').trim();
+        if (c.includes('نون') || c.includes('noon')) {
+          return { isEcom: true, channelGroup: 'منصات البيع الخارجية', channel: 'منصة نون', channelKey: 'NOON' };
+        }
+        if (c.includes('امازون') || c.includes('امزون') || c.includes('amazon')) {
+          return { isEcom: true, channelGroup: 'منصات البيع الخارجية', channel: 'منصة أمازون', channelKey: 'AMAZON' };
+        }
+        if (c.includes('تريند') || c.includes('ترند') || c.includes('تنرد') || c.includes('تيريند') || c.includes('trendyol')) {
+          return { isEcom: true, channelGroup: 'منصات البيع الخارجية', channel: 'منصة ترينديول', channelKey: 'TRENDYOL' };
+        }
+        return { isEcom: true, channelGroup: 'متجر سلة', channel: 'متجر سلة', channelKey: 'SALLA' };
+      }
+      const cleanBranch = (branch || 'الفرع الرئيسي').replace(/^مخزن\s+/, '').trim();
+      return { isEcom: false, channelGroup: 'المعارض والفروع', channel: cleanBranch, channelKey: 'BRANCH:' + (branch || 'الفرع الرئيسي') };
+    }
+
+    function enrichItemsWithInvoices() {
+      const byInvOnly = new Map();
+      for (const invObj of invoiceRows) {
+        byInvOnly.set(invObj.inv, invObj);
+      }
+      for (const item of rawRows) {
+        const invObj = invoiceByNum.get(item.branch + '|' + item.inv) || byInvOnly.get(item.inv);
+        if (invObj) {
+          item.seller = invObj.seller;
+          item.payMethod = invObj.payMethod;
+          const ch = classifyChannel(item.branch, invObj.seller, invObj.customer || item.customer);
+          item.isEcom = ch.isEcom;
+          item.channelGroup = ch.channelGroup;
+          item.channel = ch.channel;
+          item.channelKey = ch.channelKey;
+        } else {
+          const ch = classifyChannel(item.branch, '', item.customer);
+          item.isEcom = ch.isEcom;
+          item.channelGroup = ch.channelGroup;
+          item.channel = ch.channel;
+          item.channelKey = ch.channelKey;
+        }
+      }
+    }
+
+    function matchesChannelFilter(row, chFilter) {
+      if (!chFilter || chFilter === 'ALL') return true;
+      if (chFilter === 'SHOWROOMS_ONLY') return !row.isEcom;
+      if (chFilter === 'ECOM_ALL') return !!row.isEcom;
+      if (chFilter === 'EXT_ALL') return row.channelKey === 'NOON' || row.channelKey === 'AMAZON' || row.channelKey === 'TRENDYOL';
+      return row.channelKey === chFilter;
+    }
+
+    function resetAllData() {
+      rawRows = [];
+      filteredRows = [];
+      invoiceRows = [];
+      filteredInvoices = [];
+      invoiceByNum = new Map();
+      loadedFiles = { items: '', invoices: '' };
+      reportMeta = { company: '', title: '', branch: '', period: '' };
+      document.getElementById('metaBadges').classList.add('hidden');
+      document.getElementById('dashboard').classList.add('hidden');
+      document.querySelector('.tabs').dataset.empty = 'true';
+      document.getElementById('dropZone').classList.remove('hidden');
+      document.getElementById('btnExportExcel').classList.add('hidden');
+      document.getElementById('btnPrint').classList.add('hidden');
+      document.getElementById('btnResetAll').classList.add('hidden');
+      document.getElementById('reportSubtitle').textContent = 'ارفع ملف الإكسل أو CSV لتحليل المنتجات والأقسام والمرتجعات والعملاء فوراً';
+    }
+
+    function processSheetRows(rows, fileName) {
+      const meta = { company: '', title: '', branch: '', period: '' };
+      let headerIdx = -1;
+      let reportType = '';
+
+      for (let i = 0; i < Math.min(rows.length, 20); i++) {
+        const rowStr = rows[i].join(' ');
+        if (rowStr.includes('رمز الصنف') && rowStr.includes('اسم الصنف')) {
+          headerIdx = i;
+          reportType = 'items';
+          break;
+        }
+        if ((rowStr.includes('رقم الفاتوره') || rowStr.includes('رقم الفاتورة')) &&
+            (rowStr.includes('طريقة الدفع') || rowStr.includes('مبلغ الفاتورة') || rowStr.includes('اسم البائع'))) {
+          headerIdx = i;
+          reportType = 'invoices';
+          break;
+        }
+        if (i === 0 && rows[i][0]) meta.company = rows[i][0].toString().trim();
+        if (i === 1 && rows[i][0]) meta.title = rows[i][0].toString().trim();
+        if (i === 2 && rows[i][0]) {
+          const info = rows[i][0].toString();
+          const bMatch = info.match(/اسم المخزن\s*=\s*([^,\]]+)/);
+          const pMatch = info.match(/\[الفتره\s*([^\]]+)\]/);
+          if (bMatch) meta.branch = bMatch[1].trim();
+          if (pMatch) meta.period = pMatch[1].trim();
+        }
+      }
+
+      if (headerIdx === -1) {
+        alert('لم يتم العثور على أعمدة التقرير المعروفة (تقرير الأصناف المباعة أو تقرير فواتير المبيعات). تأكد من صحة الملف.');
+        return;
+      }
+
+      if (meta.company) reportMeta.company = meta.company;
+      if (meta.period) reportMeta.period = meta.period;
+      if (meta.title && !reportMeta.title) reportMeta.title = meta.title;
+
+      const headers = rows[headerIdx].map(h => h.toString().trim());
+      const defaultBranch = meta.branch || fileName.replace(/\.[^.]+$/, '');
+
+      if (reportType === 'items') {
+        const idx = {
+          code: headers.findIndex(h => h.includes('رمز الصنف')),
+          name: headers.findIndex(h => h.includes('اسم الصنف')),
+          customer: headers.findIndex(h => h.includes('اسم العميل')),
+          qty: headers.findIndex(h => h.includes('الكميه') || h.includes('الكمية')),
+          unit: headers.findIndex(h => h.includes('الوحده') || h.includes('الوحدة')),
+          price: headers.findIndex(h => h === 'السعر'),
+          gross: headers.findIndex(h => h.includes('مجموع المبلغ')),
+          discount: headers.findIndex(h => h.includes('مبلغ الخصم')),
+          tax: headers.findIndex(h => h.includes('مبلغ الضريبه') || h.includes('مبلغ الضريبة')),
+          net: headers.findIndex(h => h.includes('صافي المبلغ')),
+          retVal: headers.findIndex(h => h.includes('قيمة المرتجع')),
+          retQty: headers.findIndex(h => h.includes('كمية المرتجعات')),
+          inv: headers.findIndex(h => h.includes('رقم الفاتوره') || h.includes('رقم الفاتورة')),
+          date: headers.findIndex(h => h.includes('تاريخ الفاتوره') || h.includes('تاريخ الفاتورة'))
+        };
+
+        const newItems = [];
+        for (let i = headerIdx + 1; i < rows.length; i++) {
+          const r = rows[i];
+          if (!r || r.length === 0) continue;
+          const code = (r[idx.code] || '').toString().trim();
+          const name = (r[idx.name] || '').toString().trim();
+          if (!code || name === 'صافي المبلغ' || name === 'المجموع الكلى' || name === 'المجموع الكلي' || code === 'المجموع الكلى') continue;
+
+          const dateRaw = (r[idx.date] || '').toString().trim();
+          newItems.push({
+            branch: defaultBranch,
+            code,
+            name,
+            category: classifyProduct(name),
+            customer: (r[idx.customer] || '').toString().trim(),
+            qty: parseNum(r[idx.qty]),
+            unit: (r[idx.unit] || '').toString().trim(),
+            price: parseNum(r[idx.price]),
+            gross: parseNum(r[idx.gross]),
+            discount: parseNum(r[idx.discount]),
+            tax: parseNum(r[idx.tax]),
+            net: parseNum(r[idx.net]),
+            retVal: parseNum(r[idx.retVal]),
+            retQty: parseNum(r[idx.retQty]),
+            inv: (r[idx.inv] || '').toString().trim(),
+            dateRaw,
+            isoDate: parseDateStr(dateRaw)
+          });
+        }
+
+        if (newItems.length === 0) {
+          alert('لم يتم العثور على بيانات أصناف صالحة داخل الملف.');
+          return;
+        }
+        // Replace only rows belonging to the same branch so multi-branch uploads accumulate
+        rawRows = rawRows.filter(r => r.branch !== defaultBranch).concat(newItems);
+        loadedFiles.items = fileName;
+      } else {
+        const idx = {
+          inv: headers.findIndex(h => h.includes('رقم الفاتوره') || h.includes('رقم الفاتورة')),
+          date: headers.findIndex(h => h === 'التاريخ' || h.includes('تاريخ')),
+          branch: headers.findIndex(h => h.includes('اسم المخزن')),
+          seller: headers.findIndex(h => h.includes('اسم البائع')),
+          customer: headers.findIndex(h => h.includes('اسم العميل')),
+          payMethod: headers.findIndex(h => h.includes('طريقة الدفع')),
+          gross: headers.findIndex(h => h.includes('مجموع المبلغ')),
+          discount: headers.findIndex(h => h.includes('مبلغ الخصم')),
+          tax: headers.findIndex(h => h.includes('مبلغ الضريبه') || h.includes('مبلغ الضريبة')),
+          invTotal: headers.findIndex(h => h.includes('مبلغ الفاتورة')),
+          advance: headers.findIndex(h => h.includes('المبلغ المقدم')),
+          net: headers.findIndex(h => h.includes('صافي المبلغ') && !h.includes('الصنف')),
+          retVal: headers.findIndex(h => h.includes('قيمة المرتجع'))
+        };
+
+        const newInvs = [];
+        const touchedBranches = new Set();
+        for (let i = headerIdx + 1; i < rows.length; i++) {
+          const r = rows[i];
+          if (!r || r.length === 0) continue;
+          const inv = (r[idx.inv] || '').toString().trim();
+          if (!inv || inv.includes('المجموع')) continue;
+
+          const rowBranch = (idx.branch !== -1 && r[idx.branch] ? r[idx.branch].toString().trim() : '') || defaultBranch;
+          touchedBranches.add(rowBranch);
+          const seller = (r[idx.seller] || '').toString().trim() || 'غير محدد';
+          const customer = (r[idx.customer] || '').toString().trim();
+          const ch = classifyChannel(rowBranch, seller, customer);
+          const dateRaw = (r[idx.date] || '').toString().trim();
+
+          newInvs.push({
+            branch: rowBranch,
+            inv,
+            dateRaw,
+            isoDate: parseDateStr(dateRaw),
+            seller,
+            customer,
+            payMethod: (r[idx.payMethod] || '').toString().trim() || 'غير محدد',
+            gross: parseNum(r[idx.gross]),
+            discount: parseNum(r[idx.discount]),
+            tax: parseNum(r[idx.tax]),
+            invTotal: parseNum(r[idx.invTotal]),
+            advance: parseNum(r[idx.advance]),
+            net: parseNum(r[idx.net]),
+            retVal: parseNum(r[idx.retVal]),
+            isEcom: ch.isEcom,
+            channelGroup: ch.channelGroup,
+            channel: ch.channel,
+            channelKey: ch.channelKey
+          });
+        }
+
+        if (newInvs.length === 0) {
+          alert('لم يتم العثور على فواتير صالحة داخل الملف.');
+          return;
+        }
+        invoiceRows = invoiceRows.filter(r => !touchedBranches.has(r.branch)).concat(newInvs);
+        invoiceByNum = new Map();
+        invoiceRows.forEach(r => invoiceByNum.set(r.branch + '|' + r.inv, r));
+        loadedFiles.invoices = fileName;
+      }
+
+      enrichItemsWithInvoices();
+
+      // Update Header Meta
+      const allBranches = [...new Set([
+        ...rawRows.map(r => r.branch),
+        ...invoiceRows.map(r => r.branch)
+      ])].filter(Boolean);
+      const badges = [];
+      if (reportMeta.company) badges.push(`🏢 ${reportMeta.company}`);
+      if (allBranches.length) badges.push(`🏪 الفروع: ${allBranches.map(b => b.replace(/^مخزن\s+/, '')).join(' + ')}`);
+      if (reportMeta.period) badges.push(`📅 ${reportMeta.period}`);
+      if (rawRows.length) badges.push(`📦 الأصناف: ${rawRows.length.toLocaleString('en-US')} حركة`);
+      if (invoiceRows.length) badges.push(`🧾 الفواتير: ${invoiceRows.length.toLocaleString('en-US')} فاتورة`);
+
+      const metaEl = document.getElementById('metaBadges');
+      metaEl.innerHTML = badges.map(b => `<span class="badge">${b}</span>`).join('');
+      metaEl.classList.remove('hidden');
+
+      const subtitleText = (rawRows.length && invoiceRows.length)
+        ? 'تحليل متكامل للفروع والمتجر الإلكتروني والأصناف والأقسام وطرق الدفع'
+        : (reportMeta.title || 'تحليل شامل للمبيعات والأصناف والأقسام');
+      document.getElementById('reportSubtitle').textContent = subtitleText;
+
+      document.getElementById('dropZone').classList.add('hidden');
+      document.getElementById('dashboard').classList.remove('hidden');
+      document.querySelector('.tabs').dataset.empty = 'false';
+      document.getElementById('btnExportExcel').classList.remove('hidden');
+      document.getElementById('btnPrint').classList.remove('hidden');
+      document.getElementById('btnResetAll').classList.remove('hidden');
+
+      populateFilterOptions();
+      applyFilters();
+
+      if (reportType === 'invoices' && rawRows.length === 0) {
+        const payBtn = document.querySelector('.tab-btn[onclick*="channels"]');
+        if (payBtn) switchTab('channels', payBtn);
+      }
+    }
+
+    function populateFilterOptions() {
+      const brSelect = document.getElementById('filterBranch');
+      if (brSelect) {
+        const branches = [...new Set([
+          ...rawRows.map(r => r.branch),
+          ...invoiceRows.map(r => r.branch)
+        ])].filter(Boolean).sort();
+        const hasEcom = invoiceRows.some(r => r.isEcom) || rawRows.some(r => r.isEcom);
+
+        let opts = '<option value="ALL">جميع الفروع والقنوات</option>';
+        if (branches.length > 1 || hasEcom) {
+          opts += '<option value="SHOWROOMS_ONLY">🏬 المعارض فقط (بدون المتجر الإلكتروني)</option>';
+        }
+        branches.forEach(b => {
+          const clean = b.replace(/^مخزن\s+/, '').trim();
+          opts += `<option value="BRANCH:${b}">🏪 ${clean}</option>`;
+        });
+        if (hasEcom) {
+          opts += '<option value="ECOM_ALL">🛒 المتجر الإلكتروني بالكامل (سلة + المنصات)</option>';
+          opts += '<option value="SALLA">🛍️ متجر سلة فقط</option>';
+          opts += '<option value="EXT_ALL">🌐 منصات البيع الخارجية (نون + أمازون + ترينديول)</option>';
+          opts += '<option value="NOON">🟡 منصة نون</option>';
+          opts += '<option value="AMAZON">🟠 منصة أمازون</option>';
+          opts += '<option value="TRENDYOL">🟣 منصة ترينديول</option>';
+        }
+        brSelect.innerHTML = opts;
+      }
+
+      const catSelect = document.getElementById('filterCategory');
+      const cats = [...new Set(rawRows.map(r => r.category))].sort();
+      catSelect.innerHTML = '<option value="ALL">جميع الأقسام (' + cats.length + ')</option>' +
+        cats.map(c => `<option value="${c}">${c}</option>`).join('');
+
+      const paySelect = document.getElementById('filterPayMethod');
+      if (paySelect) {
+        const methods = [...new Set(invoiceRows.map(r => r.payMethod))].sort();
+        paySelect.innerHTML = '<option value="ALL">جميع طرق الدفع (' + methods.length + ')</option>' +
+          methods.map(m => `<option value="${m}">${m}</option>`).join('');
+      }
+
+      const allDates = [
+        ...rawRows.map(r => r.isoDate),
+        ...invoiceRows.map(r => r.isoDate)
+      ].filter(Boolean).sort();
+      if (allDates.length) {
+        document.getElementById('filterFromDate').value = allDates[0];
+        document.getElementById('filterToDate').value = allDates[allDates.length - 1];
+      }
+    }
+
+    function resetFilters() {
+      document.getElementById('filterSearch').value = '';
+      const brSelect = document.getElementById('filterBranch');
+      if (brSelect) brSelect.value = 'ALL';
+      document.getElementById('filterCategory').value = 'ALL';
+      const paySelect = document.getElementById('filterPayMethod');
+      if (paySelect) paySelect.value = 'ALL';
+      const invSearch = document.getElementById('filterInvSearch');
+      if (invSearch) invSearch.value = '';
+      const allDates = [
+        ...rawRows.map(r => r.isoDate),
+        ...invoiceRows.map(r => r.isoDate)
+      ].filter(Boolean).sort();
+      if (allDates.length) {
+        document.getElementById('filterFromDate').value = allDates[0];
+        document.getElementById('filterToDate').value = allDates[allDates.length - 1];
+      }
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('filterSearch').value.trim().toLowerCase();
+      const br = document.getElementById('filterBranch')?.value || 'ALL';
+      const cat = document.getElementById('filterCategory').value;
+      const fromD = document.getElementById('filterFromDate').value;
+      const toD = document.getElementById('filterToDate').value;
+
+      filteredRows = rawRows.filter(r => {
+        if (!matchesChannelFilter(r, br)) return false;
+        if (cat !== 'ALL' && r.category !== cat) return false;
+        if (q && !r.name.toLowerCase().includes(q) && !r.code.toLowerCase().includes(q) && !r.inv.toLowerCase().includes(q)) return false;
+        if (fromD && r.isoDate && r.isoDate < fromD) return false;
+        if (toD && r.isoDate && r.isoDate > toD) return false;
+        return true;
+      });
+
+      filteredInvoices = invoiceRows.filter(r => {
+        if (!matchesChannelFilter(r, br)) return false;
+        if (fromD && r.isoDate && r.isoDate < fromD) return false;
+        if (toD && r.isoDate && r.isoDate > toD) return false;
+        return true;
+      });
+
+      renderAll();
+    }
+
+    function aggregateData(rows) {
+      let totalGross = 0, totalTax = 0, totalNet = 0, totalRetVal = 0, totalQty = 0, totalRetQty = 0;
+      const invoiceMap = new Map();
+      const productMap = new Map();
+      const categoryMap = new Map();
+      const customerMap = new Map();
+      const dailyMap = new Map();
+
+      for (const r of rows) {
+        totalGross += r.gross;
+        totalTax += r.tax;
+        totalNet += r.net;
+        totalRetVal += r.retVal;
+        totalQty += r.qty;
+        totalRetQty += r.retQty;
+
+        // Invoices
+        if (r.inv) {
+          if (!invoiceMap.has(r.inv)) {
+            invoiceMap.set(r.inv, { inv: r.inv, date: r.dateRaw, customer: r.customer, items: 0, net: 0 });
+          }
+          const iv = invoiceMap.get(r.inv);
+          iv.items += r.qty;
+          iv.net += r.net;
+          if (!iv.customer && r.customer) iv.customer = r.customer;
+        }
+
+        // Products
+        const pKey = r.code + '||' + r.name;
+        if (!productMap.has(pKey)) {
+          productMap.set(pKey, {
+            code: r.code,
+            name: r.name,
+            category: r.category,
+            qty: 0,
+            net: 0,
+            gross: 0,
+            retVal: 0,
+            retQty: 0,
+            invs: new Set()
+          });
+        }
+        const p = productMap.get(pKey);
+        p.qty += r.qty;
+        p.net += r.net;
+        p.gross += r.gross;
+        p.retVal += r.retVal;
+        p.retQty += r.retQty;
+        if (r.inv) p.invs.add(r.inv);
+
+        // Categories
+        if (!categoryMap.has(r.category)) {
+          categoryMap.set(r.category, {
+            name: r.category,
+            products: new Set(),
+            qty: 0,
+            net: 0,
+            retVal: 0,
+            invs: new Set()
+          });
+        }
+        const c = categoryMap.get(r.category);
+        c.products.add(pKey);
+        c.qty += r.qty;
+        c.net += r.net;
+        c.retVal += r.retVal;
+        if (r.inv) c.invs.add(r.inv);
+
+        // Customers
+        if (r.customer) {
+          if (!customerMap.has(r.customer)) {
+            customerMap.set(r.customer, { name: r.customer, invs: new Set(), qty: 0, net: 0 });
+          }
+          const cu = customerMap.get(r.customer);
+          if (r.inv) cu.invs.add(r.inv);
+          cu.qty += r.qty;
+          cu.net += r.net;
+        }
+
+        // Daily
+        if (r.isoDate) {
+          if (!dailyMap.has(r.isoDate)) {
+            dailyMap.set(r.isoDate, { date: r.isoDate, net: 0, qty: 0, invs: new Set() });
+          }
+          const d = dailyMap.get(r.isoDate);
+          d.net += r.net;
+          d.qty += r.qty;
+          if (r.inv) d.invs.add(r.inv);
+        }
+      }
+
+      return {
+        totalGross, totalTax, totalNet, totalRetVal, totalQty, totalRetQty,
+        invoices: [...invoiceMap.values()],
+        products: [...productMap.values()],
+        categories: [...categoryMap.values()],
+        customers: [...customerMap.values()],
+        daily: [...dailyMap.values()].sort((a, b) => a.date.localeCompare(b.date))
+      };
+    }
+
+    let currentAgg = null;
+
+    function aggregateInvoicesOnly(invList) {
+      let totalGross = 0, totalTax = 0, totalNet = 0, totalRetVal = 0;
+      const customerMap = new Map();
+      const dailyMap = new Map();
+      const invoices = [];
+
+      for (const r of invList) {
+        totalGross += r.gross;
+        totalTax += r.tax;
+        totalNet += r.invTotal;
+        totalRetVal += r.retVal;
+        invoices.push({ inv: r.inv, date: r.dateRaw, customer: r.customer, net: r.invTotal, items: 1 });
+
+        if (r.customer && r.customer !== 'الموردين المحليين') {
+          if (!customerMap.has(r.customer)) {
+            customerMap.set(r.customer, { name: r.customer, invs: new Set(), qty: 0, net: 0 });
+          }
+          const cu = customerMap.get(r.customer);
+          cu.invs.add(r.inv);
+          cu.qty += 1;
+          cu.net += r.invTotal;
+        }
+
+        if (r.isoDate) {
+          if (!dailyMap.has(r.isoDate)) {
+            dailyMap.set(r.isoDate, { date: r.isoDate, net: 0, qty: 0, invs: new Set() });
+          }
+          const d = dailyMap.get(r.isoDate);
+          d.net += r.invTotal;
+          d.invs.add(r.inv);
+        }
+      }
+
+      return {
+        totalGross, totalTax, totalNet, totalRetVal, totalQty: 0, totalRetQty: 0,
+        invoices,
+        products: [],
+        categories: [],
+        customers: [...customerMap.values()],
+        daily: [...dailyMap.values()].sort((a, b) => a.date.localeCompare(b.date))
+      };
+    }
+
+    function renderAll() {
+      currentAgg = (rawRows.length > 0)
+        ? aggregateData(filteredRows)
+        : aggregateInvoicesOnly(filteredInvoices);
+      const agg = currentAgg;
+
+      // KPIs
+      document.getElementById('kpiNetSales').textContent = fmtMoney(agg.totalNet);
+      document.getElementById('kpiGrossAndTax').textContent = `قبل الضريبة: ${fmtMoney(agg.totalGross)} | الضريبة: ${fmtMoney(agg.totalTax)}`;
+      document.getElementById('kpiActualNet').textContent = fmtMoney(agg.totalNet - agg.totalRetVal);
+      document.getElementById('kpiQtySold').textContent = rawRows.length > 0
+        ? `الكمية المباعة: ${fmtNum(agg.totalQty)} وحدة`
+        : `المبلغ المقدم: ${fmtMoney(filteredInvoices.reduce((s, x) => s + x.advance, 0))}`;
+
+      const invCount = agg.invoices.length;
+      document.getElementById('kpiInvoices').textContent = `${invCount.toLocaleString('en-US')} فاتورة`;
+      document.getElementById('kpiAvgInvoice').textContent = `متوسط الفاتورة: ${fmtMoney(invCount ? agg.totalNet / invCount : 0)}`;
+
+      document.getElementById('kpiProductsCount').textContent = rawRows.length > 0
+        ? `${agg.products.length.toLocaleString('en-US')} صنف`
+        : `${[...new Set(filteredInvoices.map(i => i.payMethod))].length} طرق دفع`;
+      document.getElementById('kpiCustomersCount').textContent = `عملاء مسجلين: ${agg.customers.length.toLocaleString('en-US')}`;
+
+      document.getElementById('kpiReturns').textContent = fmtMoney(agg.totalRetVal);
+      const retRate = agg.totalNet > 0 ? (agg.totalRetVal / agg.totalNet) * 100 : 0;
+      document.getElementById('kpiReturnRate').textContent = rawRows.length > 0
+        ? `نسبة المرتجع: ${retRate.toFixed(2)}% (${fmtNum(agg.totalRetQty)} قطعة)`
+        : `نسبة المرتجع: ${retRate.toFixed(2)}%`;
+
+      renderInsights(agg);
+      renderCharts(agg);
+      renderProductsTable();
+      renderCategoriesTable(agg);
+      renderCustomersAndInvoices(agg);
+      renderReturnsTable(agg);
+      renderPaymentsTab();
+      renderChannelsTab();
+      renderDetailCharts(agg);
+    }
+
+    function renderInsights(agg) {
+      const topProdByVal = [...agg.products].sort((a, b) => b.net - a.net)[0];
+      const topProdByQty = [...agg.products].sort((a, b) => b.qty - a.qty)[0];
+      const topCat = [...agg.categories].sort((a, b) => b.net - a.net)[0];
+      const peakDay = [...agg.daily].sort((a, b) => b.net - a.net)[0];
+
+      const cards = [];
+      if (topCat) {
+        const share = agg.totalNet > 0 ? ((topCat.net / agg.totalNet) * 100).toFixed(1) : 0;
+        cards.push(`<div class="insight-item">🗂️ <strong>القسم الأعلى مبيعاً:</strong> ${topCat.name} بقيمة <strong>${fmtMoney(topCat.net)}</strong> (${share}% من المبيعات).</div>`);
+      }
+      if (topProdByVal) {
+        cards.push(`<div class="insight-item">💰 <strong>الأعلى إيراداً:</strong> ${topProdByVal.name} بقيمة <strong>${fmtMoney(topProdByVal.net)}</strong> (${fmtNum(topProdByVal.qty)} قطعة).</div>`);
+      }
+      if (topProdByQty) {
+        cards.push(`<div class="insight-item">📦 <strong>الأكثر طلباً (بالكمية):</strong> ${topProdByQty.name} بعدد <strong>${fmtNum(topProdByQty.qty)}</strong> وحدة في ${topProdByQty.invs.size} فاتورة.</div>`);
+      }
+      if (peakDay) {
+        cards.push(`<div class="insight-item">📅 <strong>أعلى يوم مبيعات:</strong> ${peakDay.date} بإجمالي <strong>${fmtMoney(peakDay.net)}</strong> عبر ${peakDay.invs.size} فاتورة.</div>`);
+      }
+      if (filteredInvoices.length > 0) {
+        const payTotals = new Map();
+        let totalInvAmt = 0;
+        filteredInvoices.forEach(iv => {
+          payTotals.set(iv.payMethod, (payTotals.get(iv.payMethod) || 0) + iv.invTotal);
+          totalInvAmt += iv.invTotal;
+        });
+        const topPay = [...payTotals.entries()].sort((a, b) => b[1] - a[1])[0];
+        if (topPay) {
+          const share = totalInvAmt > 0 ? ((topPay[1] / totalInvAmt) * 100).toFixed(1) : 0;
+          cards.push(`<div class="insight-item">💳 <strong>طريقة الدفع الأكثر استخداماً:</strong> ${topPay[0]} بقيمة <strong>${fmtMoney(topPay[1])}</strong> (${share}%).</div>`);
+        }
+      }
+      document.getElementById('insightsGrid').innerHTML = cards.join('');
+    }
+
+    function destroyChart(id) {
+      if (charts[id]) {
+        charts[id].destroy();
+        delete charts[id];
+      }
+    }
+
+    function renderCharts(agg) {
+      Chart.defaults.font.family = "'Tajawal', sans-serif";
+
+      // 1. Categories Doughnut / Bar
+      destroyChart('chartCategories');
+      const catsSorted = [...agg.categories].sort((a, b) => b.net - a.net);
+      const colors = ['#2563eb', '#059669', '#7c3aed', '#d97706', '#e11d48', '#0891b2', '#4f46e5', '#65a30d', '#db2777', '#64748b'];
+      charts['chartCategories'] = new Chart(document.getElementById('chartCategories'), {
+        type: 'doughnut',
+        data: {
+          labels: catsSorted.map(c => c.name),
+          datasets: [{
+            data: catsSorted.map(c => c.net),
+            backgroundColor: catsSorted.map((_, i) => colors[i % colors.length]),
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'right', labels: { boxWidth: 14, font: { size: 12 } } }
+          }
+        }
+      });
+
+      // 2. Daily Line
+      destroyChart('chartDaily');
+      charts['chartDaily'] = new Chart(document.getElementById('chartDaily'), {
+        type: 'line',
+        data: {
+          labels: agg.daily.map(d => d.date.slice(5)),
+          datasets: [{
+            label: 'المبيعات اليومية (ر.س)',
+            data: agg.daily.map(d => d.net),
+            borderColor: '#2563eb',
+            backgroundColor: 'rgba(37, 99, 235, 0.12)',
+            fill: true,
+            tension: 0.3,
+            pointRadius: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+
+      // 3. Top 10 Products by Value
+      destroyChart('chartTopProductsVal');
+      const topVal = [...agg.products].sort((a, b) => b.net - a.net).slice(0, 10);
+      charts['chartTopProductsVal'] = new Chart(document.getElementById('chartTopProductsVal'), {
+        type: 'bar',
+        data: {
+          labels: topVal.map(p => p.name.length > 28 ? p.name.slice(0, 28) + '…' : p.name),
+          datasets: [{
+            label: 'المبيعات (ر.س)',
+            data: topVal.map(p => p.net),
+            backgroundColor: '#2563eb',
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      // 4. Top 10 Products by Qty
+      destroyChart('chartTopProductsQty');
+      const topQty = [...agg.products].sort((a, b) => b.qty - a.qty).slice(0, 10);
+      charts['chartTopProductsQty'] = new Chart(document.getElementById('chartTopProductsQty'), {
+        type: 'bar',
+        data: {
+          labels: topQty.map(p => p.name.length > 28 ? p.name.slice(0, 28) + '…' : p.name),
+          datasets: [{
+            label: 'الكمية المباعة',
+            data: topQty.map(p => p.qty),
+            backgroundColor: '#059669',
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    function renderProductsTable() {
+      if (!currentAgg) return;
+      const sortBy = document.getElementById('productSortBy').value;
+      const list = [...currentAgg.products];
+
+      list.sort((a, b) => {
+        if (sortBy === 'qty') return b.qty - a.qty;
+        if (sortBy === 'invoices') return b.invs.size - a.invs.size;
+        if (sortBy === 'returns') return b.retVal - a.retVal;
+        return b.net - a.net;
+      });
+
+      const totalNet = currentAgg.totalNet || 1;
+      const tbody = document.getElementById('productsTableBody');
+      tbody.innerHTML = list.slice(0, 250).map((p, idx) => {
+        const rankClass = idx === 0 ? 'rank-1' : idx === 1 ? 'rank-2' : idx === 2 ? 'rank-3' : '';
+        const avgPrice = p.qty > 0 ? p.net / p.qty : 0;
+        const pct = (p.net / totalNet) * 100;
+        return `
+          <tr>
+            <td><span class="rank-badge ${rankClass}">${idx + 1}</span></td>
+            <td><code>${p.code}</code></td>
+            <td><strong>${p.name}</strong></td>
+            <td><span class="pill">${p.category}</span></td>
+            <td><strong>${fmtNum(p.qty)}</strong></td>
+            <td>${p.invs.size}</td>
+            <td>${fmtMoney(avgPrice)}</td>
+            <td><strong>${fmtMoney(p.net)}</strong></td>
+            <td>${p.retVal > 0 ? `<span class="pill pill-rose">${fmtMoney(p.retVal)}</span>` : '—'}</td>
+            <td>
+              <span class="progress-bar"><span class="progress-fill" style="width:${Math.min(pct * 3, 100)}%"></span></span>
+              ${pct.toFixed(1)}%
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderCategoriesTable(agg) {
+      const list = [...agg.categories].sort((a, b) => b.net - a.net);
+      const totalNet = agg.totalNet || 1;
+
+      const tbody = document.getElementById('categoriesTableBody');
+      tbody.innerHTML = list.map((c, idx) => {
+        const pct = (c.net / totalNet) * 100;
+        const topItem = agg.products
+          .filter(p => p.category === c.name)
+          .sort((a, b) => b.net - a.net)[0];
+        const rankClass = idx === 0 ? 'rank-1' : idx === 1 ? 'rank-2' : idx === 2 ? 'rank-3' : '';
+        return `
+          <tr>
+            <td><span class="rank-badge ${rankClass}">${idx + 1}</span></td>
+            <td><strong>${c.name}</strong></td>
+            <td>${c.products.size} صنف</td>
+            <td>${fmtNum(c.qty)}</td>
+            <td>${c.invs.size}</td>
+            <td><strong>${fmtMoney(c.net)}</strong></td>
+            <td>${c.retVal > 0 ? `<span class="pill pill-rose">${fmtMoney(c.retVal)}</span>` : '—'}</td>
+            <td>
+              <span class="progress-bar"><span class="progress-fill" style="width:${Math.min(pct, 100)}%"></span></span>
+              <strong>${pct.toFixed(1)}%</strong>
+            </td>
+            <td>${topItem ? `${topItem.name} (${fmtMoney(topItem.net)})` : '—'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderCustomersAndInvoices(agg) {
+      const custs = [...agg.customers].sort((a, b) => b.net - a.net).slice(0, 50);
+      document.getElementById('customersTableBody').innerHTML = custs.length
+        ? custs.map((c, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${c.name}</strong></td>
+            <td>${c.invs.size}</td>
+            <td>${fmtNum(c.qty)}</td>
+            <td><strong>${fmtMoney(c.net)}</strong></td>
+          </tr>`).join('')
+        : '<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد أسماء عملاء مسجلة في هذه الفترة</td></tr>';
+
+      const invs = [...agg.invoices].sort((a, b) => b.net - a.net).slice(0, 20);
+      document.getElementById('invoicesTableBody').innerHTML = invs.map((iv, i) => {
+        const extra = invoiceByNum.get(iv.inv);
+        const payBadge = extra ? ` <span class="pill">${extra.payMethod}</span>` : '';
+        return `
+        <tr>
+          <td>${i + 1}</td>
+          <td><code>${iv.inv}</code>${payBadge}</td>
+          <td>${iv.date}</td>
+          <td>${iv.customer || '<span style="color:var(--muted)">عميل نقدي</span>'}</td>
+          <td>${fmtNum(iv.items)}</td>
+          <td><strong>${fmtMoney(iv.net)}</strong></td>
+        </tr>`;
+      }).join('');
+    }
+
+    function renderPaymentsTab() {
+      const emptyEl = document.getElementById('paymentsEmptyNotice');
+      const contentEl = document.getElementById('paymentsContent');
+      if (invoiceRows.length === 0) {
+        emptyEl.classList.remove('hidden');
+        contentEl.classList.add('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+      contentEl.classList.remove('hidden');
+
+      const payMap = new Map();
+      const sellerMap = new Map();
+      const weekdayTotals = [0, 0, 0, 0, 0, 0, 0];
+      const weekdayCounts = [0, 0, 0, 0, 0, 0, 0];
+      const weekdayNames = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+      let totalAmt = 0;
+
+      for (const r of filteredInvoices) {
+        totalAmt += r.invTotal;
+
+        if (!payMap.has(r.payMethod)) {
+          payMap.set(r.payMethod, { method: r.payMethod, count: 0, total: 0, advance: 0, retVal: 0 });
+        }
+        const pm = payMap.get(r.payMethod);
+        pm.count += 1;
+        pm.total += r.invTotal;
+        pm.advance += r.advance;
+        pm.retVal += r.retVal;
+
+        if (!sellerMap.has(r.seller)) {
+          sellerMap.set(r.seller, { seller: r.seller, count: 0, total: 0, retVal: 0 });
+        }
+        const sl = sellerMap.get(r.seller);
+        sl.count += 1;
+        sl.total += r.invTotal;
+        sl.retVal += r.retVal;
+
+        if (r.isoDate) {
+          const dt = new Date(r.isoDate + 'T00:00:00');
+          if (!isNaN(dt.getTime())) {
+            const wd = dt.getDay();
+            weekdayTotals[wd] += r.invTotal;
+            weekdayCounts[wd] += 1;
+          }
+        }
+      }
+
+      const payList = [...payMap.values()].sort((a, b) => b.total - a.total);
+      const sellerList = [...sellerMap.values()].sort((a, b) => b.total - a.total);
+
+      // Summary tables
+      document.getElementById('paymentsSummaryBody').innerHTML = payList.map(p => {
+        const pct = totalAmt > 0 ? (p.total / totalAmt) * 100 : 0;
+        const avg = p.count > 0 ? p.total / p.count : 0;
+        return `
+          <tr>
+            <td><strong>${p.method}</strong></td>
+            <td>${p.count.toLocaleString('en-US')}</td>
+            <td><strong>${fmtMoney(p.total)}</strong></td>
+            <td>${p.advance > 0 ? fmtMoney(p.advance) : '—'}</td>
+            <td>${p.retVal > 0 ? `<span class="pill pill-rose">${fmtMoney(p.retVal)}</span>` : '—'}</td>
+            <td>
+              <span class="progress-bar"><span class="progress-fill" style="width:${Math.min(pct, 100)}%"></span></span>
+              <strong>${pct.toFixed(1)}%</strong>
+            </td>
+            <td>${fmtMoney(avg)}</td>
+          </tr>`;
+      }).join('');
+
+      document.getElementById('sellersSummaryBody').innerHTML = sellerList.map(s => `
+        <tr>
+          <td><strong>${s.seller}</strong></td>
+          <td>${s.count.toLocaleString('en-US')}</td>
+          <td><strong>${fmtMoney(s.total)}</strong></td>
+          <td>${s.retVal > 0 ? `<span class="pill pill-rose">${fmtMoney(s.retVal)}</span>` : '—'}</td>
+          <td>${fmtMoney(s.count ? s.total / s.count : 0)}</td>
+        </tr>`).join('');
+
+      // Charts
+      Chart.defaults.font.family = "'Tajawal', sans-serif";
+      destroyChart('chartPaymentMethods');
+      const pColors = ['#2563eb', '#059669', '#7c3aed', '#d97706', '#e11d48', '#0891b2'];
+      charts['chartPaymentMethods'] = new Chart(document.getElementById('chartPaymentMethods'), {
+        type: 'doughnut',
+        data: {
+          labels: payList.map(p => p.method),
+          datasets: [{
+            data: payList.map(p => Number(p.total.toFixed(2))),
+            backgroundColor: payList.map((_, i) => pColors[i % pColors.length]),
+            borderWidth: 2,
+            borderColor: '#fff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, padding: 14 } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.label}: ${fmtMoney(ctx.raw)} (${((ctx.raw / (totalAmt || 1)) * 100).toFixed(1)}%)`
+              }
+            }
+          }
+        }
+      });
+
+      // Order weekdays starting Saturday (6,0,1,2,3,4,5)
+      const wdOrder = [6, 0, 1, 2, 3, 4, 5];
+      destroyChart('chartWeekday');
+      charts['chartWeekday'] = new Chart(document.getElementById('chartWeekday'), {
+        type: 'bar',
+        data: {
+          labels: wdOrder.map(i => weekdayNames[i]),
+          datasets: [{
+            label: 'المبيعات (ر.س)',
+            data: wdOrder.map(i => Number(weekdayTotals[i].toFixed(2))),
+            backgroundColor: '#7c3aed',
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+
+      renderInvoicesReportTable();
+    }
+
+    function renderInvoicesReportTable() {
+      const pmFilter = document.getElementById('filterPayMethod')?.value || 'ALL';
+      const q = (document.getElementById('filterInvSearch')?.value || '').trim().toLowerCase();
+
+      const rows = filteredInvoices.filter(r => {
+        if (pmFilter !== 'ALL' && r.payMethod !== pmFilter) return false;
+        if (q) {
+          const hay = (r.inv + ' ' + r.customer + ' ' + r.seller + ' ' + r.payMethod).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('allInvoicesTableBody').innerHTML = rows.slice(0, 300).map(r => `
+        <tr>
+          <td><code>${r.inv}</code></td>
+          <td>${r.dateRaw}</td>
+          <td>${r.seller}</td>
+          <td>${r.customer || '—'}</td>
+          <td><span class="pill">${r.payMethod}</span></td>
+          <td>${fmtMoney(r.tax)}</td>
+          <td><strong>${fmtMoney(r.invTotal)}</strong></td>
+          <td>${r.advance > 0 ? fmtMoney(r.advance) : '—'}</td>
+          <td>${fmtMoney(r.net)}</td>
+          <td>${r.retVal > 0 ? `<span class="pill pill-rose">${fmtMoney(r.retVal)}</span>` : '—'}</td>
+        </tr>`).join('') || '<tr><td colspan="10" style="text-align:center; color:var(--muted);">لا توجد فواتير مطابقة للبحث</td></tr>';
+    }
+
+    function renderReturnsTable(agg) {
+      const rets = agg.products.filter(p => p.retVal > 0 || p.retQty > 0).sort((a, b) => b.retVal - a.retVal);
+      document.getElementById('returnsTableBody').innerHTML = rets.length
+        ? rets.map((p, i) => {
+          const rate = p.net > 0 ? ((p.retVal / p.net) * 100).toFixed(1) : '100';
+          return `
+            <tr>
+              <td>${i + 1}</td>
+              <td><code>${p.code}</code></td>
+              <td><strong>${p.name}</strong></td>
+              <td><span class="pill">${p.category}</span></td>
+              <td><span class="pill pill-rose">${fmtNum(p.retQty)}</span></td>
+              <td><strong>${fmtMoney(p.retVal)}</strong></td>
+              <td>${fmtNum(p.qty)}</td>
+              <td>${rate}%</td>
+            </tr>`;
+        }).join('')
+        : '<tr><td colspan="8" style="text-align:center; color:var(--emerald); font-weight:700;">لا توجد مرتجعات في البيانات المفلترة 🎉</td></tr>';
+    }
+
+    function computeChannelSummary() {
+      const itemScope = document.getElementById('filterCategory').value !== 'ALL' || !!document.getElementById('filterSearch').value.trim();
+      const useInvs = invoiceRows.length > 0 && !(rawRows.length && itemScope);
+      const source = useInvs ? filteredInvoices : filteredRows;
+
+      const chMap = new Map();
+      for (const r of source) {
+        const key = r.channel || 'غير محدد';
+        if (!chMap.has(key)) {
+          chMap.set(key, {
+            channel: key,
+            group: r.channelGroup || 'المعارض والفروع',
+            isEcom: !!r.isEcom,
+            channelKey: r.channelKey || '',
+            invs: new Set(),
+            gross: 0,
+            retVal: 0
+          });
+        }
+        const entry = chMap.get(key);
+        if (r.inv) entry.invs.add(r.inv);
+        entry.gross += useInvs ? r.invTotal : r.net;
+        entry.retVal += r.retVal;
+      }
+
+      return [...chMap.values()].map(c => ({
+        ...c,
+        invCount: c.invs.size,
+        netAfterRet: c.gross - c.retVal
+      })).sort((a, b) => b.gross - a.gross);
+    }
+
+    function renderChannelsTab() {
+      const list = computeChannelSummary();
+      const totalGross = list.reduce((s, x) => s + x.gross, 0);
+      const showroomsTotal = list.filter(x => !x.isEcom).reduce((s, x) => s + x.gross, 0);
+      const ecomTotal = list.filter(x => x.isEcom).reduce((s, x) => s + x.gross, 0);
+      const sallaTotal = list.filter(x => x.channelKey === 'SALLA').reduce((s, x) => s + x.gross, 0);
+      const extTotal = list.filter(x => x.isEcom && x.channelKey !== 'SALLA').reduce((s, x) => s + x.gross, 0);
+
+      document.getElementById('channelsKpiGrid').innerHTML = `
+        <div class="kpi-card" style="--accent:#2563eb; --accent-soft:#eff6ff;">
+          <div class="kpi-top"><span class="kpi-label">🏬 مبيعات المعارض والفروع</span><span class="kpi-icon">🏪</span></div>
+          <div class="kpi-value">${fmtMoney(showroomsTotal)}</div>
+          <div class="kpi-sub">نسبة من الإجمالي: ${totalGross ? ((showroomsTotal / totalGross) * 100).toFixed(1) : 0}%</div>
+        </div>
+        <div class="kpi-card" style="--accent:#7c3aed; --accent-soft:#f5f3ff;">
+          <div class="kpi-top"><span class="kpi-label">🛒 إجمالي المتجر الإلكتروني</span><span class="kpi-icon">🌐</span></div>
+          <div class="kpi-value">${fmtMoney(ecomTotal)}</div>
+          <div class="kpi-sub">نسبة من الإجمالي: ${totalGross ? ((ecomTotal / totalGross) * 100).toFixed(1) : 0}%</div>
+        </div>
+        <div class="kpi-card" style="--accent:#059669; --accent-soft:#ecfdf5;">
+          <div class="kpi-top"><span class="kpi-label">🛍️ متجر سلة</span><span class="kpi-icon">🟢</span></div>
+          <div class="kpi-value">${fmtMoney(sallaTotal)}</div>
+          <div class="kpi-sub">من المتجر الإلكتروني: ${ecomTotal ? ((sallaTotal / ecomTotal) * 100).toFixed(1) : 0}%</div>
+        </div>
+        <div class="kpi-card" style="--accent:#d97706; --accent-soft:#fffbeb;">
+          <div class="kpi-top"><span class="kpi-label">📦 منصات البيع الخارجية (نون/أمازون/ترينديول)</span><span class="kpi-icon">🚚</span></div>
+          <div class="kpi-value">${fmtMoney(extTotal)}</div>
+          <div class="kpi-sub">من المتجر الإلكتروني: ${ecomTotal ? ((extTotal / ecomTotal) * 100).toFixed(1) : 0}%</div>
+        </div>
+      `;
+
+      document.getElementById('channelsTableBody').innerHTML = list.map((c, idx) => {
+        const pct = totalGross > 0 ? (c.gross / totalGross) * 100 : 0;
+        const avg = c.invCount > 0 ? c.gross / c.invCount : 0;
+        const badgeClass = c.channelKey === 'SALLA' ? 'pill-emerald' : (c.isEcom ? 'pill-amber' : '');
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${c.channel}</strong></td>
+            <td><span class="pill ${badgeClass}">${c.group}</span></td>
+            <td>${c.invCount.toLocaleString('en-US')}</td>
+            <td><strong>${fmtMoney(c.gross)}</strong></td>
+            <td>${c.retVal > 0 ? `<span class="pill pill-rose">${fmtMoney(c.retVal)}</span>` : '—'}</td>
+            <td><strong>${fmtMoney(c.netAfterRet)}</strong></td>
+            <td>
+              <span class="progress-bar"><span class="progress-fill" style="width:${Math.min(pct, 100)}%"></span></span>
+              <strong>${pct.toFixed(1)}%</strong>
+            </td>
+            <td>${fmtMoney(avg)}</td>
+          </tr>`;
+      }).join('');
+
+      Chart.defaults.font.family = "'Tajawal', sans-serif";
+      destroyChart('chartChannelsBar');
+      const cColors = ['#2563eb', '#059669', '#7c3aed', '#d97706', '#e11d48', '#0891b2'];
+      charts['chartChannelsBar'] = new Chart(document.getElementById('chartChannelsBar'), {
+        type: 'bar',
+        data: {
+          labels: list.map(c => c.channel),
+          datasets: [{
+            label: 'إجمالي المبيعات (ر.س)',
+            data: list.map(c => Number(c.gross.toFixed(2))),
+            backgroundColor: list.map((_, i) => cColors[i % cColors.length]),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+
+      const ecomList = list.filter(c => c.isEcom);
+      destroyChart('chartEcomPie');
+      charts['chartEcomPie'] = new Chart(document.getElementById('chartEcomPie'), {
+        type: 'doughnut',
+        data: {
+          labels: ecomList.length ? ecomList.map(c => c.channel) : ['لا توجد مبيعات متجر إلكتروني'],
+          datasets: [{
+            data: ecomList.length ? ecomList.map(c => Number(c.gross.toFixed(2))) : [1],
+            backgroundColor: ecomList.length ? ['#059669', '#eab308', '#f97316', '#8b5cf6'] : ['#e2e8f0'],
+            borderWidth: 2,
+            borderColor: '#fff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, padding: 14 } }
+          }
+        }
+      });
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      btn.classList.add('active');
+      document.getElementById('sectionTitle').textContent = btn.textContent.trim();
+      requestAnimationFrame(() => Object.values(charts).forEach(c => c.resize()));
+    }
+
+
+function detailMetric(id, entries){const el=document.getElementById(id);if(!el)return;el.replaceChildren();for(const [label,value] of entries){const card=document.createElement('div');card.className='kpi-card';const l=document.createElement('div');l.className='kpi-label';l.textContent=label;const v=document.createElement('div');v.className='kpi-value';v.textContent=value;card.append(l,v);el.append(card);}}
+function detailBar(id, rows, label, val, money=true, color='#8174ee'){
+ const el=document.getElementById(id);destroyChart(id);const data=rows.filter(r=>Number.isFinite(val(r))&&val(r)!==0).sort((a,b)=>val(b)-val(a)).slice(0,10);el.classList.toggle('hidden',!data.length);el.nextElementSibling.classList.toggle('hidden',!!data.length);if(!data.length)return;
+ const names=data.map(r=>String(label(r)||'غير محدد'));charts[id]=new Chart(el,{type:'bar',data:{labels:names.map(n=>n.length>30?n.slice(0,28)+'…':n),datasets:[{data:data.map(val),backgroundColor:color,borderRadius:6,maxBarThickness:24}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:8},plugins:{legend:{display:false},tooltip:{rtl:true,callbacks:{title:ctx=>names[ctx[0].dataIndex],label:ctx=>money?fmtMoney(ctx.raw):fmtNum(ctx.raw)}}},scales:{x:{beginAtZero:true,ticks:{callback:v=>Number(v).toLocaleString('en',{notation:'compact'})}},y:{grid:{display:false},ticks:{autoSkip:false,font:{size:11}}}}}});
+}
+function detailGroup(rows,key,val){const m=new Map();for(const r of rows){const k=key(r)||'غير محدد';m.set(k,(m.get(k)||0)+val(r));}return [...m].map(([name,value])=>({name,value}));}
+function renderDetailCharts(a){const p=a.products,c=a.categories,u=a.customers,i=a.invoices,ret=p.filter(x=>x.retVal>0||x.retQty>0), ch=computeChannelSummary();const sum=(r,f)=>r.reduce((s,x)=>s+f(x),0);const top=(r,f)=>[...r].sort((a,b)=>f(b)-f(a))[0];const unavailable='غير متاح';
+ detailMetric('productsMetrics',[['الأصناف النشطة',rawRows.length?fmtNum(p.length):unavailable],['الكمية المباعة',rawRows.length?fmtNum(a.totalQty):unavailable],['مبيعات الأصناف',rawRows.length?fmtMoney(sum(p,x=>x.net)):unavailable],['الأعلى مبيعاً',top(p,x=>x.net)?.name||'—']]);
+ detailMetric('categoriesMetrics',[['الأقسام النشطة',rawRows.length?fmtNum(c.length):unavailable],['القسم الأعلى مبيعاً',top(c,x=>x.net)?.name||'—'],['مبيعات الأقسام',rawRows.length?fmtMoney(sum(c,x=>x.net)):unavailable]]);
+ detailMetric('customersMetrics',[['العملاء المسجلون',fmtNum(u.length)],['مشتريات العملاء المسجلين',fmtMoney(sum(u,x=>x.net))],['أكبر فاتورة',fmtMoney(top(i,x=>x.net)?.net||0)]]);
+ detailMetric('returnsMetrics',[['قيمة المرتجعات',fmtMoney(a.totalRetVal)],['نسبة المرتجعات',a.totalNet?(100*a.totalRetVal/a.totalNet).toFixed(2)+'%':'—'],['الأصناف المرتجعة',rawRows.length?fmtNum(ret.length):unavailable],['القطع المرتجعة',rawRows.length?fmtNum(a.totalRetQty):unavailable]]);
+ detailMetric('paymentsMetrics',[['الفواتير',fmtNum(filteredInvoices.length)],['إجمالي الفواتير',fmtMoney(sum(filteredInvoices,x=>x.invTotal))],['المبالغ المقدمة',fmtMoney(sum(filteredInvoices,x=>x.advance))]]);
+ detailBar('prodValue',p,x=>x.name,x=>x.net);detailBar('prodQty',p,x=>x.name,x=>x.qty,false,'#21ad91');detailBar('catValue',c,x=>x.name,x=>x.net);detailBar('catQty',c,x=>x.name,x=>x.qty,false,'#21ad91');detailBar('custValue',u,x=>x.name,x=>x.net);detailBar('custInv',i,x=>x.inv,x=>x.net,true,'#21ad91');detailBar('retValue',ret,x=>x.name,x=>x.retVal,true,'#e36b83');detailBar('retCat',c,x=>x.name,x=>x.retVal,true,'#e6a34f');detailBar('chAvg',ch,x=>x.channel,x=>x.invCount?x.gross/x.invCount:0);detailBar('chReturns',ch,x=>x.channel,x=>x.retVal,true,'#e36b83');detailBar('sellerValue',detailGroup(filteredInvoices,x=>x.seller,x=>x.invTotal),x=>x.name,x=>x.value);detailBar('payCount',detailGroup(filteredInvoices,x=>x.payMethod,x=>1),x=>x.name,x=>x.value,false,'#21ad91');
+}
+
+    function exportSummaryExcel() {
+      if (!currentAgg) return;
+      const wb = XLSX.utils.book_new();
+
+      if (currentAgg.categories.length) {
+        const catSheetData = currentAgg.categories
+          .sort((a, b) => b.net - a.net)
+          .map(c => ({
+            'القسم': c.name,
+            'عدد الأصناف': c.products.size,
+            'الكمية المباعة': c.qty,
+            'عدد الفواتير': c.invs.size,
+            'إجمالي المبيعات (ر.س)': Number(c.net.toFixed(2)),
+            'المرتجعات (ر.س)': Number(c.retVal.toFixed(2)),
+            'نسبة المساهمة %': Number(((c.net / (currentAgg.totalNet || 1)) * 100).toFixed(2))
+          }));
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(catSheetData), 'تحليل الأقسام');
+      }
+
+      if (currentAgg.products.length) {
+        const prodSheetData = currentAgg.products
+          .sort((a, b) => b.net - a.net)
+          .map(p => ({
+            'رمز الصنف': p.code,
+            'اسم الصنف': p.name,
+            'القسم': p.category,
+            'الكمية المباعة': p.qty,
+            'عدد الفواتير': p.invs.size,
+            'إجمالي المبيعات (ر.س)': Number(p.net.toFixed(2)),
+            'المرتجعات (ر.س)': Number(p.retVal.toFixed(2))
+          }));
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(prodSheetData), 'المنتجات الأكثر مبيعا');
+      }
+
+      if (filteredInvoices.length) {
+        const payMap = new Map();
+        filteredInvoices.forEach(r => {
+          if (!payMap.has(r.payMethod)) payMap.set(r.payMethod, { method: r.payMethod, count: 0, total: 0, advance: 0, retVal: 0 });
+          const pm = payMap.get(r.payMethod);
+          pm.count += 1;
+          pm.total += r.invTotal;
+          pm.advance += r.advance;
+          pm.retVal += r.retVal;
+        });
+        const paySheet = [...payMap.values()].sort((a, b) => b.total - a.total).map(p => ({
+          'طريقة الدفع': p.method,
+          'عدد الفواتير': p.count,
+          'إجمالي الفواتير (ر.س)': Number(p.total.toFixed(2)),
+          'المبلغ المقدم (ر.س)': Number(p.advance.toFixed(2)),
+          'المرتجعات (ر.س)': Number(p.retVal.toFixed(2))
+        }));
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(paySheet), 'طرق الدفع');
+      }
+
+      const chList = computeChannelSummary();
+      if (chList.length) {
+        const chTotal = chList.reduce((s, x) => s + x.gross, 0) || 1;
+        const chSheet = chList.map(c => ({
+          'القناة / الفرع': c.channel,
+          'التصنيف': c.group,
+          'عدد الفواتير': c.invCount,
+          'إجمالي المبيعات (ر.س)': Number(c.gross.toFixed(2)),
+          'المرتجعات (ر.س)': Number(c.retVal.toFixed(2)),
+          'صافي المبيعات (ر.س)': Number(c.netAfterRet.toFixed(2)),
+          'نسبة المساهمة %': Number(((c.gross / chTotal) * 100).toFixed(2))
+        }));
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(chSheet), 'الفروع والمتجر الإلكتروني');
+      }
+
+      XLSX.writeFile(wb, 'ملخص_تحليل_المبيعات.xlsx');
+    }
+  </script>
+<script>
+function chartTheme(c){const st=getComputedStyle(document.documentElement), muted=st.getPropertyValue('--muted').trim(),border=st.getPropertyValue('--border').trim(),surface=st.getPropertyValue('--surface').trim(); c.options.color=muted; if(c.options.plugins?.legend?.labels)c.options.plugins.legend.labels.color=muted; for(const scale of Object.values(c.options.scales||{})){if(scale.ticks)scale.ticks.color=muted;if(scale.grid)scale.grid.color=border;if(scale.border)scale.border.color=border;} if(['doughnut','pie'].includes(c.config.type))for(const d of c.data.datasets)d.borderColor=surface;}
+if(window.Chart){Chart.register({id:'fouzanTheme',beforeInit:chartTheme,beforeUpdate:chartTheme});Chart.defaults.font.family="'Tajawal', sans-serif";}
+function syncTheme(){const dark=document.documentElement.dataset.theme==='dark';const b=document.getElementById('themeToggle');b.textContent=dark?'☀ الوضع النهاري':'☾ الوضع الليلي';b.setAttribute('aria-pressed',String(dark));if(window.Chart){Chart.defaults.color=getComputedStyle(document.documentElement).getPropertyValue('--muted').trim();}Object.values(charts).forEach(c=>{chartTheme(c);c.update('none')});}
+function toggleTheme(){const root=document.documentElement;root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('fouzan-theme',root.dataset.theme)}catch(e){}syncTheme()}
+syncTheme();
+</script></body>
+</html>
