@@ -645,7 +645,7 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
 @media(max-width:1150px){.charts-grid{grid-template-columns:1fr}.container{padding:24px}.kpi-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}@media(max-width:760px){.sidebar{position:static;width:100%;border-left:0;border-bottom:1px solid var(--border);padding:12px 16px;overflow:visible}.brand{padding:0}.sidebar .side-label{display:none}.sidebar .tabs{flex-direction:row;overflow:auto;margin-top:12px}.sidebar .tab-btn{white-space:nowrap;flex-shrink:0}.side-bottom{position:absolute;top:10px;left:12px;border:0;padding:0}.side-bottom>div{display:none}.theme-switch{width:auto;margin:0}.container{margin:0;padding:20px 14px}.topbar{gap:12px}.upload-card{padding:35px 15px 20px}.charts-grid{grid-template-columns:1fr}.chart-wrap{height:280px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi-card{padding:12px}.kpi-value{font-size:20px}.insights-grid{grid-template-columns:1fr}.filter-group{min-width:125px}.app-footer{margin-top:20px}}
 @media print{.sidebar{display:none!important}.container{margin:0;padding:0;max-width:none}html[data-theme=dark]{color-scheme:light;--bg:#fff;--surface:#fff;--surface-2:#f5f5f5;--text:#111;--muted:#555;--border:#ddd;--primary:#4338ca;--primary-dark:#4338ca;--primary-soft:#f1efff}.card{margin-bottom:12px}}
 </style>
-<style>.chart-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);text-align:center;padding:24px}.detail-charts .chart-wrap{height:340px}.tab-panel>.kpi-grid .kpi-value{overflow-wrap:anywhere;font-size:clamp(1rem,1.5vw,1.5rem)}.tab-panel>.section-heading{margin-top:8px}.tab-panel>.insights-box{margin-bottom:24px}</style></head>
+<style>.chart-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);text-align:center;padding:24px}.detail-charts .chart-wrap{height:340px}.tab-panel>.kpi-grid .kpi-value{overflow-wrap:anywhere;font-size:clamp(1rem,1.5vw,1.5rem)}.tab-panel>.section-heading{margin-top:8px}.tab-panel>.insights-box{margin-bottom:24px}.delta-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:800}.delta-up{background:var(--emerald-soft);color:var(--emerald)}.delta-down{background:var(--rose-soft);color:var(--rose)}.delta-flat{background:var(--surface-2);color:var(--muted)}.compare-bar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow);margin-bottom:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}.compare-upload-mini{border:2px dashed var(--border);border-radius:16px;padding:28px 20px;text-align:center;cursor:pointer;background:var(--surface-2);transition:all .2s}.compare-upload-mini:hover,.compare-upload-mini.dragover{border-color:var(--primary);background:var(--primary-soft)}</style></head>
 <body><aside class="sidebar"><div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 8-9"/><path d="M15 5h5v5"/></svg></div><div><strong>الفوزان سنتر</strong><small>SALES INTELLIGENCE / V3</small></div></div><div class="side-label">مساحة التحليل</div><div class="tabs" data-empty="true">
         <button class="tab-btn active" onclick="switchTab('overview', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 8-9"/><path d="M15 5h5v5"/></svg>نظرة عامة</button>
         <button class="tab-btn" onclick="switchTab('channels', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h6"/></svg>الفروع والقنوات</button>
@@ -654,6 +654,7 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
         <button class="tab-btn" onclick="switchTab('payments', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>الدفع والفواتير</button>
         <button class="tab-btn" onclick="switchTab('customers', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0112 0v2M16 5a3 3 0 010 6M17 14a5 5 0 014 5"/></svg>العملاء</button>
         <button class="tab-btn" onclick="switchTab('returns', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l-6 6 6 6M3 11h12a5 5 0 010 10"/></svg>المرتجعات</button>
+        <button class="tab-btn" onclick="switchTab('compare', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5M4 14l3-6 3 6a3 3 0 01-6 0zM14 14l3-6 3 6a3 3 0 01-6 0z"/></svg>المقارنة الزمنية</button>
       </div><div class="side-bottom"><button class="btn theme-switch" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="تبديل المظهر">تبديل المظهر</button><div>نظام التحليل التنفيذي<strong>أيمن اليوسفي</strong></div></div></aside>
   <div class="container">
     <!-- Top Bar -->
@@ -1098,6 +1099,142 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
           </div>
         </div>
       </div>
+
+      <!-- TAB 7: Period Comparison (YoY / MoM) -->
+      <div id="tab-compare" class="tab-panel hidden">
+        <div class="compare-bar">
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <strong style="font-size:1rem;">⚖️ وضع المقارنة:</strong>
+            <select id="compareModeSelect" onchange="onCompareModeChange()" style="padding:9px 12px; border-radius:10px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-family:inherit; font-weight:700;">
+              <option value="files">مقارنة مع ملفات فترة سابقة (العام الماضي / شهر آخر)</option>
+              <option value="months">مقارنة شهرين من الملفات المرفوعة حالياً</option>
+            </select>
+          </div>
+          <div id="compareFilesControls" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <button class="btn btn-primary" type="button" onclick="document.getElementById('compareFileInput').click()">📁 رفع ملفات فترة المقارنة</button>
+            <button class="btn btn-soft hidden" id="btnClearCompare" type="button" onclick="clearCompareData()">🗑️ مسح فترة المقارنة</button>
+            <input type="file" id="compareFileInput" accept=".xlsx,.xls,.csv" multiple class="hidden" />
+          </div>
+          <div id="compareMonthsControls" class="hidden" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <label style="font-size:0.85rem; color:var(--muted); font-weight:700;">الفترة الحالية:</label>
+            <select id="compareMonthA" onchange="renderComparisonTab()" style="padding:8px 12px; border-radius:10px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-family:inherit;"></select>
+            <label style="font-size:0.85rem; color:var(--muted); font-weight:700;">مقابل:</label>
+            <select id="compareMonthB" onchange="renderComparisonTab()" style="padding:8px 12px; border-radius:10px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-family:inherit;"></select>
+          </div>
+        </div>
+
+        <div id="compareEmptyNotice" class="card" style="text-align:center;">
+          <div id="compareDropZone" class="compare-upload-mini" onclick="document.getElementById('compareFileInput').click()">
+            <div style="font-size:2.2rem; margin-bottom:8px;">⚖️</div>
+            <h3 style="margin:0 0 6px;">ارفع ملفات فترة المقارنة (العام الماضي أو الشهر السابق)</h3>
+            <p style="color:var(--muted); margin:0 0 14px;">اسحب ملفات الأصناف و/أو الفواتير لنفس الفترة من العام الماضي أو لشهر آخر، وستظهر لك مقارنة فورية للأرقام والأقسام والمنتجات والفروع.</p>
+            <button class="btn btn-primary" type="button">اختيار ملفات المقارنة</button>
+          </div>
+          <p id="compareMonthsHint" class="hidden" style="color:var(--muted); margin:16px 0 0;">لا يوجد سوى شهر واحد في الملفات الأساسية حالياً. ارفع ملفات شهر آخر أو استخدم وضع «ملفات فترة سابقة».</p>
+        </div>
+
+        <div id="compareContent" class="hidden">
+          <div class="compare-bar" style="padding:12px 18px; margin-bottom:18px;">
+            <div>🟢 <strong>الفترة الحالية:</strong> <span id="compareLabelA">—</span></div>
+            <div>🟣 <strong>فترة المقارنة:</strong> <span id="compareLabelB">—</span></div>
+            <div id="compareScopeNote" style="font-size:0.84rem; color:var(--muted);"></div>
+          </div>
+
+          <div class="kpi-grid" id="compareKpiGrid"></div>
+
+          <div class="insights-box">
+            <h3>💡 أبرز استنتاجات المقارنة</h3>
+            <div class="insights-grid" id="compareInsightsGrid"></div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">📅 مقارنة المبيعات اليومية (اليوم 1 – 31)</h3>
+              </div>
+              <div class="chart-wrap"><canvas id="chartCompareDaily"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">🗂️ مقارنة المبيعات حسب الأقسام</h3>
+              </div>
+              <div class="chart-wrap"><canvas id="chartCompareCategories"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card" id="compareChannelsCard">
+            <div class="card-header">
+              <h3 class="card-title">🏬 مقارنة الفروع والمتجر الإلكتروني والمنصات</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>القناة / الفرع</th>
+                    <th id="thCompareChA">الفترة الحالية</th>
+                    <th id="thCompareChB">فترة المقارنة</th>
+                    <th>الفرق</th>
+                    <th>نسبة التغير</th>
+                  </tr>
+                </thead>
+                <tbody id="compareChannelsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" id="compareCategoriesCard">
+            <div class="card-header">
+              <h3 class="card-title">🗂️ مقارنة الأقسام التفصيلية</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>القسم</th>
+                    <th id="thCompareCatA">الفترة الحالية</th>
+                    <th id="thCompareCatB">فترة المقارنة</th>
+                    <th>الفرق</th>
+                    <th>نسبة التغير</th>
+                  </tr>
+                </thead>
+                <tbody id="compareCategoriesBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" id="compareProductsCard">
+            <div class="card-header">
+              <h3 class="card-title">🏆 مقارنة المنتجات (النمو والتراجع)</h3>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <select id="compareProdSort" onchange="renderCompareProductsTable()" style="padding:8px 12px; border-radius:10px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-family:inherit;">
+                  <option value="diff_desc">الأكثر نمواً (زيادة المبيعات)</option>
+                  <option value="diff_asc">الأكثر تراجعاً (انخفاض المبيعات)</option>
+                  <option value="cur_desc">الأعلى مبيعاً في الفترة الحالية</option>
+                  <option value="prev_desc">الأعلى مبيعاً في فترة المقارنة</option>
+                </select>
+                <input type="text" id="compareProdSearch" placeholder="بحث باسم المنتج أو الرمز..." oninput="renderCompareProductsTable()" style="padding:8px 12px; border-radius:10px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-family:inherit; min-width:210px;" />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>رمز الصنف</th>
+                    <th>اسم الصنف</th>
+                    <th>القسم</th>
+                    <th id="thCompareProdA">مبيعات الحالية</th>
+                    <th id="thCompareProdB">مبيعات المقارنة</th>
+                    <th>الفرق</th>
+                    <th>التغير %</th>
+                  </tr>
+                </thead>
+                <tbody id="compareProductsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <footer class="app-footer">
@@ -1114,6 +1251,11 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
     let invoiceByNum = new Map();
     let loadedFiles = { items: '', invoices: '' };
     let reportMeta = { company: '', title: '', branch: '', period: '' };
+    let compareRawRows = [];
+    let compareInvoiceRows = [];
+    let compareInvoiceByNum = new Map();
+    let compareMeta = { period: '', filesCount: 0 };
+    let compareAggResult = null;
     let charts = {};
 
     // Category classification rules (order matters: specific first)
@@ -1210,18 +1352,39 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
     dropZone.addEventListener('drop', (e) => {
       e.preventDefault();
       dropZone.classList.remove('dragover');
-      if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+      if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files, 'primary');
     });
     fileInput.addEventListener('change', (e) => {
-      if (e.target.files.length) handleFiles(e.target.files);
+      if (e.target.files.length) handleFiles(e.target.files, 'primary');
       fileInput.value = '';
     });
 
-    function handleFiles(fileList) {
-      Array.from(fileList).forEach(file => handleFile(file));
+    const compareDropZone = document.getElementById('compareDropZone');
+    const compareFileInput = document.getElementById('compareFileInput');
+    if (compareDropZone) {
+      compareDropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        compareDropZone.classList.add('dragover');
+      });
+      compareDropZone.addEventListener('dragleave', () => compareDropZone.classList.remove('dragover'));
+      compareDropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        compareDropZone.classList.remove('dragover');
+        if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files, 'compare');
+      });
+    }
+    if (compareFileInput) {
+      compareFileInput.addEventListener('change', (e) => {
+        if (e.target.files.length) handleFiles(e.target.files, 'compare');
+        compareFileInput.value = '';
+      });
     }
 
-    function handleFile(file) {
+    function handleFiles(fileList, target = 'primary') {
+      Array.from(fileList).forEach(file => handleFile(file, target));
+    }
+
+    function handleFile(file, target = 'primary') {
       const reader = new FileReader();
       const isCSV = file.name.toLowerCase().endsWith('.csv');
 
@@ -1238,7 +1401,7 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
           const ws = wb.Sheets[wb.SheetNames[0]];
           rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
         }
-        processSheetRows(rows, file.name);
+        processSheetRows(rows, file.name, target);
       };
 
       if (isCSV) {
@@ -1271,13 +1434,13 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
       return { isEcom: false, channelGroup: 'المعارض والفروع', channel: cleanBranch, channelKey: 'BRANCH:' + (branch || 'الفرع الرئيسي') };
     }
 
-    function enrichItemsWithInvoices() {
+    function enrichItemsWithInvoices(targetItems = rawRows, targetInvs = invoiceRows, targetInvMap = invoiceByNum) {
       const byInvOnly = new Map();
-      for (const invObj of invoiceRows) {
+      for (const invObj of targetInvs) {
         byInvOnly.set(invObj.inv, invObj);
       }
-      for (const item of rawRows) {
-        const invObj = invoiceByNum.get(item.branch + '|' + item.inv) || byInvOnly.get(item.inv);
+      for (const item of targetItems) {
+        const invObj = targetInvMap.get(item.branch + '|' + item.inv) || byInvOnly.get(item.inv);
         if (invObj) {
           item.seller = invObj.seller;
           item.payMethod = invObj.payMethod;
@@ -1304,6 +1467,17 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
       return row.channelKey === chFilter;
     }
 
+    function clearCompareData() {
+      compareRawRows = [];
+      compareInvoiceRows = [];
+      compareInvoiceByNum = new Map();
+      compareMeta = { period: '', filesCount: 0 };
+      compareAggResult = null;
+      const btnClear = document.getElementById('btnClearCompare');
+      if (btnClear) btnClear.classList.add('hidden');
+      renderComparisonTab();
+    }
+
     function resetAllData() {
       rawRows = [];
       filteredRows = [];
@@ -1312,6 +1486,7 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
       invoiceByNum = new Map();
       loadedFiles = { items: '', invoices: '' };
       reportMeta = { company: '', title: '', branch: '', period: '' };
+      clearCompareData();
       document.getElementById('metaBadges').classList.add('hidden');
       document.getElementById('dashboard').classList.add('hidden');
       document.querySelector('.tabs').dataset.empty = 'true';
@@ -1322,7 +1497,7 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
       document.getElementById('reportSubtitle').textContent = 'ارفع ملف الإكسل أو CSV لتحليل المنتجات والأقسام والمرتجعات والعملاء فوراً';
     }
 
-    function processSheetRows(rows, fileName) {
+    function processSheetRows(rows, fileName, target = 'primary') {
       const meta = { company: '', title: '', branch: '', period: '' };
       let headerIdx = -1;
       let reportType = '';
@@ -1356,12 +1531,18 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
         return;
       }
 
-      if (meta.company) reportMeta.company = meta.company;
-      if (meta.period) reportMeta.period = meta.period;
-      if (meta.title && !reportMeta.title) reportMeta.title = meta.title;
+      if (target === 'primary') {
+        if (meta.company) reportMeta.company = meta.company;
+        if (meta.period) reportMeta.period = meta.period;
+        if (meta.title && !reportMeta.title) reportMeta.title = meta.title;
+      } else {
+        if (meta.period) compareMeta.period = meta.period;
+        compareMeta.filesCount += 1;
+      }
 
       const headers = rows[headerIdx].map(h => h.toString().trim());
       const defaultBranch = meta.branch || fileName.replace(/\.[^.]+$/, '');
+      const periodKey = meta.period || fileName;
 
       if (reportType === 'items') {
         const idx = {
@@ -1381,6 +1562,7 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
           date: headers.findIndex(h => h.includes('تاريخ الفاتوره') || h.includes('تاريخ الفاتورة'))
         };
 
+        const batchKey = defaultBranch + '|' + periodKey;
         const newItems = [];
         for (let i = headerIdx + 1; i < rows.length; i++) {
           const r = rows[i];
@@ -1391,6 +1573,7 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
 
           const dateRaw = (r[idx.date] || '').toString().trim();
           newItems.push({
+            batchKey,
             branch: defaultBranch,
             code,
             name,
@@ -1415,9 +1598,12 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
           alert('لم يتم العثور على بيانات أصناف صالحة داخل الملف.');
           return;
         }
-        // Replace only rows belonging to the same branch so multi-branch uploads accumulate
-        rawRows = rawRows.filter(r => r.branch !== defaultBranch).concat(newItems);
-        loadedFiles.items = fileName;
+        if (target === 'primary') {
+          rawRows = rawRows.filter(r => r.batchKey !== batchKey).concat(newItems);
+          loadedFiles.items = fileName;
+        } else {
+          compareRawRows = compareRawRows.filter(r => r.batchKey !== batchKey).concat(newItems);
+        }
       } else {
         const idx = {
           inv: headers.findIndex(h => h.includes('رقم الفاتوره') || h.includes('رقم الفاتورة')),
@@ -1436,7 +1622,7 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
         };
 
         const newInvs = [];
-        const touchedBranches = new Set();
+        const touchedKeys = new Set();
         for (let i = headerIdx + 1; i < rows.length; i++) {
           const r = rows[i];
           if (!r || r.length === 0) continue;
@@ -1444,13 +1630,15 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
           if (!inv || inv.includes('المجموع')) continue;
 
           const rowBranch = (idx.branch !== -1 && r[idx.branch] ? r[idx.branch].toString().trim() : '') || defaultBranch;
-          touchedBranches.add(rowBranch);
+          const batchKey = rowBranch + '|' + periodKey;
+          touchedKeys.add(batchKey);
           const seller = (r[idx.seller] || '').toString().trim() || 'غير محدد';
           const customer = (r[idx.customer] || '').toString().trim();
           const ch = classifyChannel(rowBranch, seller, customer);
           const dateRaw = (r[idx.date] || '').toString().trim();
 
           newInvs.push({
+            batchKey,
             branch: rowBranch,
             inv,
             dateRaw,
@@ -1476,13 +1664,28 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
           alert('لم يتم العثور على فواتير صالحة داخل الملف.');
           return;
         }
-        invoiceRows = invoiceRows.filter(r => !touchedBranches.has(r.branch)).concat(newInvs);
-        invoiceByNum = new Map();
-        invoiceRows.forEach(r => invoiceByNum.set(r.branch + '|' + r.inv, r));
-        loadedFiles.invoices = fileName;
+        if (target === 'primary') {
+          invoiceRows = invoiceRows.filter(r => !touchedKeys.has(r.batchKey)).concat(newInvs);
+          invoiceByNum = new Map();
+          invoiceRows.forEach(r => invoiceByNum.set(r.branch + '|' + r.inv, r));
+          loadedFiles.invoices = fileName;
+        } else {
+          compareInvoiceRows = compareInvoiceRows.filter(r => !touchedKeys.has(r.batchKey)).concat(newInvs);
+          compareInvoiceByNum = new Map();
+          compareInvoiceRows.forEach(r => compareInvoiceByNum.set(r.branch + '|' + r.inv, r));
+        }
       }
 
-      enrichItemsWithInvoices();
+      if (target === 'compare') {
+        enrichItemsWithInvoices(compareRawRows, compareInvoiceRows, compareInvoiceByNum);
+        const btnClear = document.getElementById('btnClearCompare');
+        if (btnClear) btnClear.classList.remove('hidden');
+        document.getElementById('compareModeSelect').value = 'files';
+        onCompareModeChange();
+        return;
+      }
+
+      enrichItemsWithInvoices(rawRows, invoiceRows, invoiceByNum);
 
       // Update Header Meta
       const allBranches = [...new Set([
@@ -1569,6 +1772,7 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
         document.getElementById('filterFromDate').value = allDates[0];
         document.getElementById('filterToDate').value = allDates[allDates.length - 1];
       }
+      populateCompareMonths();
     }
 
     function resetFilters() {
@@ -1801,6 +2005,7 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
       renderPaymentsTab();
       renderChannelsTab();
       renderDetailCharts(agg);
+      renderComparisonTab();
     }
 
     function renderInsights(agg) {
@@ -2374,6 +2579,365 @@ function renderDetailCharts(a){const p=a.products,c=a.categories,u=a.customers,i
  detailBar('prodValue',p,x=>x.name,x=>x.net);detailBar('prodQty',p,x=>x.name,x=>x.qty,false,'#21ad91');detailBar('catValue',c,x=>x.name,x=>x.net);detailBar('catQty',c,x=>x.name,x=>x.qty,false,'#21ad91');detailBar('custValue',u,x=>x.name,x=>x.net);detailBar('custInv',i,x=>x.inv,x=>x.net,true,'#21ad91');detailBar('retValue',ret,x=>x.name,x=>x.retVal,true,'#e36b83');detailBar('retCat',c,x=>x.name,x=>x.retVal,true,'#e6a34f');detailBar('chAvg',ch,x=>x.channel,x=>x.invCount?x.gross/x.invCount:0);detailBar('chReturns',ch,x=>x.channel,x=>x.retVal,true,'#e36b83');detailBar('sellerValue',detailGroup(filteredInvoices,x=>x.seller,x=>x.invTotal),x=>x.name,x=>x.value);detailBar('payCount',detailGroup(filteredInvoices,x=>x.payMethod,x=>1),x=>x.name,x=>x.value,false,'#21ad91');
 }
 
+    const ARABIC_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+    function formatYearMonthAr(ym) {
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym || '';
+      const [y, m] = ym.split('-');
+      const idx = parseInt(m, 10) - 1;
+      return (ARABIC_MONTHS[idx] || m) + ' ' + y;
+    }
+
+    function inferPeriodLabel(items, invs, fallbackPeriod, defaultLabel) {
+      const yms = [...new Set([...items, ...invs].map(r => r.isoDate ? r.isoDate.slice(0, 7) : null))].filter(Boolean).sort();
+      if (yms.length === 1) return formatYearMonthAr(yms[0]);
+      if (yms.length > 1) {
+        const first = yms[0], last = yms[yms.length - 1];
+        const [y1, m1] = first.split('-'), [y2, m2] = last.split('-');
+        const name1 = ARABIC_MONTHS[parseInt(m1, 10) - 1] || m1;
+        const name2 = ARABIC_MONTHS[parseInt(m2, 10) - 1] || m2;
+        return y1 === y2 ? `${name1} - ${name2} ${y1}` : `${name1} ${y1} - ${name2} ${y2}`;
+      }
+      if (fallbackPeriod) {
+        const m = fallbackPeriod.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+        if (m) return formatYearMonthAr(`${m[3]}-${m[2].padStart(2, '0')}`);
+        return fallbackPeriod;
+      }
+      return defaultLabel;
+    }
+
+    function populateCompareMonths() {
+      const months = [...new Set([
+        ...rawRows.map(r => r.isoDate ? r.isoDate.slice(0, 7) : null),
+        ...invoiceRows.map(r => r.isoDate ? r.isoDate.slice(0, 7) : null)
+      ])].filter(Boolean).sort().reverse();
+
+      const selA = document.getElementById('compareMonthA');
+      const selB = document.getElementById('compareMonthB');
+      if (!selA || !selB) return;
+
+      const opts = months.map(m => `<option value="${m}">${formatYearMonthAr(m)}</option>`).join('');
+      selA.innerHTML = opts;
+      selB.innerHTML = opts;
+      if (months.length >= 2) {
+        selA.value = months[0];
+        selB.value = months[1];
+      }
+      onCompareModeChange();
+    }
+
+    function onCompareModeChange() {
+      const mode = document.getElementById('compareModeSelect')?.value || 'files';
+      const filesCtrl = document.getElementById('compareFilesControls');
+      const monthsCtrl = document.getElementById('compareMonthsControls');
+      if (mode === 'months') {
+        filesCtrl?.classList.add('hidden');
+        monthsCtrl?.classList.remove('hidden');
+      } else {
+        filesCtrl?.classList.remove('hidden');
+        monthsCtrl?.classList.add('hidden');
+      }
+      renderComparisonTab();
+    }
+
+    function formatDeltaPill(cur, prev, invertColors = false) {
+      const diff = cur - prev;
+      if (Math.abs(diff) < 0.01 && prev === 0) return '<span class="delta-pill delta-flat">— 0%</span>';
+      const pct = prev !== 0 ? (diff / Math.abs(prev)) * 100 : (cur > 0 ? 100 : 0);
+      const isPositive = diff >= 0;
+      const good = invertColors ? !isPositive : isPositive;
+      const cls = Math.abs(diff) < 0.01 ? 'delta-flat' : (good ? 'delta-up' : 'delta-down');
+      const arrow = Math.abs(diff) < 0.01 ? '•' : (isPositive ? '▲' : '▼');
+      return `<span class="delta-pill ${cls}">${arrow} ${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%</span>`;
+    }
+
+    function filterByScope(rowsList, br, cat, isItemRows) {
+      return rowsList.filter(r => {
+        if (!matchesChannelFilter(r, br)) return false;
+        if (isItemRows && cat !== 'ALL' && r.category !== cat) return false;
+        return true;
+      });
+    }
+
+    function buildChannelMap(items, invs) {
+      const useInvs = invs.length > 0;
+      const src = useInvs ? invs : items;
+      const m = new Map();
+      for (const r of src) {
+        const key = r.channel || 'غير محدد';
+        m.set(key, (m.get(key) || 0) + (useInvs ? r.invTotal : r.net));
+      }
+      return m;
+    }
+
+    function buildDayOfMonthTotals(agg) {
+      const days = new Array(31).fill(0);
+      for (const d of agg.daily) {
+        const dayNum = parseInt(d.date.slice(8, 10), 10);
+        if (dayNum >= 1 && dayNum <= 31) days[dayNum - 1] += d.net;
+      }
+      return days;
+    }
+
+    function renderComparisonTab() {
+      const emptyEl = document.getElementById('compareEmptyNotice');
+      const contentEl = document.getElementById('compareContent');
+      const dropEl = document.getElementById('compareDropZone');
+      const hintEl = document.getElementById('compareMonthsHint');
+      if (!emptyEl || !contentEl) return;
+
+      const mode = document.getElementById('compareModeSelect')?.value || 'files';
+      const br = document.getElementById('filterBranch')?.value || 'ALL';
+      const cat = document.getElementById('filterCategory')?.value || 'ALL';
+
+      let curItems = [], curInvs = [], prevItems = [], prevInvs = [];
+      let labelA = '', labelB = '';
+
+      if (mode === 'files') {
+        const hasCompare = compareRawRows.length > 0 || compareInvoiceRows.length > 0;
+        if (!hasCompare) {
+          emptyEl.classList.remove('hidden');
+          dropEl?.classList.remove('hidden');
+          hintEl?.classList.add('hidden');
+          contentEl.classList.add('hidden');
+          compareAggResult = null;
+          return;
+        }
+        curItems = filteredRows;
+        curInvs = filteredInvoices;
+        prevItems = filterByScope(compareRawRows, br, cat, true);
+        prevInvs = filterByScope(compareInvoiceRows, br, cat, false);
+
+        labelA = inferPeriodLabel(curItems, curInvs, reportMeta.period, 'الفترة الحالية');
+        labelB = inferPeriodLabel(prevItems, prevInvs, compareMeta.period, 'فترة المقارنة');
+      } else {
+        const mA = document.getElementById('compareMonthA')?.value;
+        const mB = document.getElementById('compareMonthB')?.value;
+        if (!mA || !mB || mA === mB) {
+          emptyEl.classList.remove('hidden');
+          dropEl?.classList.add('hidden');
+          hintEl?.classList.remove('hidden');
+          contentEl.classList.add('hidden');
+          compareAggResult = null;
+          return;
+        }
+        const scopedItems = filterByScope(rawRows, br, cat, true);
+        const scopedInvs = filterByScope(invoiceRows, br, cat, false);
+        curItems = scopedItems.filter(r => r.isoDate && r.isoDate.startsWith(mA));
+        curInvs = scopedInvs.filter(r => r.isoDate && r.isoDate.startsWith(mA));
+        prevItems = scopedItems.filter(r => r.isoDate && r.isoDate.startsWith(mB));
+        prevInvs = scopedInvs.filter(r => r.isoDate && r.isoDate.startsWith(mB));
+        labelA = formatYearMonthAr(mA);
+        labelB = formatYearMonthAr(mB);
+      }
+
+      emptyEl.classList.add('hidden');
+      contentEl.classList.remove('hidden');
+
+      const aggA = curItems.length > 0 ? aggregateData(curItems) : aggregateInvoicesOnly(curInvs);
+      const aggB = prevItems.length > 0 ? aggregateData(prevItems) : aggregateInvoicesOnly(prevInvs);
+
+      document.getElementById('compareLabelA').textContent = labelA;
+      document.getElementById('compareLabelB').textContent = labelB;
+      ['thCompareChA', 'thCompareCatA', 'thCompareProdA'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = labelA;
+      });
+      ['thCompareChB', 'thCompareCatB', 'thCompareProdB'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = labelB;
+      });
+      const brLabel = document.getElementById('filterBranch')?.selectedOptions[0]?.text || 'الكل';
+      document.getElementById('compareScopeNote').textContent = `النطاق: ${brLabel}${cat !== 'ALL' ? ' | ' + cat : ''}`;
+
+      const netAfterA = aggA.totalNet - aggA.totalRetVal;
+      const netAfterB = aggB.totalNet - aggB.totalRetVal;
+      const avgInvA = aggA.invoices.length ? aggA.totalNet / aggA.invoices.length : 0;
+      const avgInvB = aggB.invoices.length ? aggB.totalNet / aggB.invoices.length : 0;
+
+      document.getElementById('compareKpiGrid').innerHTML = `
+        <div class="kpi-card" style="--accent:#2563eb; --accent-soft:#eff6ff;">
+          <div class="kpi-top"><span class="kpi-label">إجمالي المبيعات (شامل الضريبة)</span>${formatDeltaPill(aggA.totalNet, aggB.totalNet)}</div>
+          <div class="kpi-value">${fmtMoney(aggA.totalNet)}</div>
+          <div class="kpi-sub">المقارنة: ${fmtMoney(aggB.totalNet)} | الفرق: ${(aggA.totalNet - aggB.totalNet >= 0 ? '+' : '') + fmtMoney(aggA.totalNet - aggB.totalNet)}</div>
+        </div>
+        <div class="kpi-card" style="--accent:#059669; --accent-soft:#ecfdf5;">
+          <div class="kpi-top"><span class="kpi-label">صافي المبيعات (بعد المرتجعات)</span>${formatDeltaPill(netAfterA, netAfterB)}</div>
+          <div class="kpi-value">${fmtMoney(netAfterA)}</div>
+          <div class="kpi-sub">المقارنة: ${fmtMoney(netAfterB)} | الفرق: ${(netAfterA - netAfterB >= 0 ? '+' : '') + fmtMoney(netAfterA - netAfterB)}</div>
+        </div>
+        <div class="kpi-card" style="--accent:#7c3aed; --accent-soft:#f5f3ff;">
+          <div class="kpi-top"><span class="kpi-label">عدد الفواتير ومتوسط الفاتورة</span>${formatDeltaPill(aggA.invoices.length, aggB.invoices.length)}</div>
+          <div class="kpi-value">${aggA.invoices.length.toLocaleString('en-US')} فاتورة</div>
+          <div class="kpi-sub">المقارنة: ${aggB.invoices.length.toLocaleString('en-US')} | متوسط الحالية: ${fmtMoney(avgInvA)} (السابقة: ${fmtMoney(avgInvB)})</div>
+        </div>
+        <div class="kpi-card" style="--accent:#e11d48; --accent-soft:#fff1f2;">
+          <div class="kpi-top"><span class="kpi-label">إجمالي المرتجعات</span>${formatDeltaPill(aggA.totalRetVal, aggB.totalRetVal, true)}</div>
+          <div class="kpi-value">${fmtMoney(aggA.totalRetVal)}</div>
+          <div class="kpi-sub">المقارنة: ${fmtMoney(aggB.totalRetVal)} | الفرق: ${(aggA.totalRetVal - aggB.totalRetVal >= 0 ? '+' : '') + fmtMoney(aggA.totalRetVal - aggB.totalRetVal)}</div>
+        </div>
+      `;
+
+      // Channels comparison
+      const chMapA = buildChannelMap(curItems, curInvs);
+      const chMapB = buildChannelMap(prevItems, prevInvs);
+      const allCh = [...new Set([...chMapA.keys(), ...chMapB.keys()])];
+      const chRows = allCh.map(k => {
+        const cur = chMapA.get(k) || 0;
+        const prev = chMapB.get(k) || 0;
+        return { channel: k, cur, prev, diff: cur - prev };
+      }).sort((a, b) => b.cur - a.cur);
+
+      document.getElementById('compareChannelsBody').innerHTML = chRows.map(c => `
+        <tr>
+          <td><strong>${c.channel}</strong></td>
+          <td><strong>${fmtMoney(c.cur)}</strong></td>
+          <td>${fmtMoney(c.prev)}</td>
+          <td style="color:${c.diff >= 0 ? 'var(--emerald)' : 'var(--rose)'}; font-weight:700;">${c.diff >= 0 ? '+' : ''}${fmtMoney(c.diff)}</td>
+          <td>${formatDeltaPill(c.cur, c.prev)}</td>
+        </tr>`).join('') || '<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد بيانات فروع للمقارنة</td></tr>';
+
+      // Categories comparison
+      const catMapA = new Map(aggA.categories.map(c => [c.name, c.net]));
+      const catMapB = new Map(aggB.categories.map(c => [c.name, c.net]));
+      const allCats = [...new Set([...catMapA.keys(), ...catMapB.keys()])];
+      const catRows = allCats.map(k => {
+        const cur = catMapA.get(k) || 0;
+        const prev = catMapB.get(k) || 0;
+        return { name: k, cur, prev, diff: cur - prev };
+      }).sort((a, b) => b.cur - a.cur);
+
+      const catCard = document.getElementById('compareCategoriesCard');
+      if (catRows.length) {
+        catCard.classList.remove('hidden');
+        document.getElementById('compareCategoriesBody').innerHTML = catRows.map(c => `
+          <tr>
+            <td><strong>${c.name}</strong></td>
+            <td><strong>${fmtMoney(c.cur)}</strong></td>
+            <td>${fmtMoney(c.prev)}</td>
+            <td style="color:${c.diff >= 0 ? 'var(--emerald)' : 'var(--rose)'}; font-weight:700;">${c.diff >= 0 ? '+' : ''}${fmtMoney(c.diff)}</td>
+            <td>${formatDeltaPill(c.cur, c.prev)}</td>
+          </tr>`).join('');
+      } else {
+        catCard.classList.add('hidden');
+      }
+
+      // Products comparison
+      const prodMapA = new Map(aggA.products.map(p => [p.code || p.name, p]));
+      const prodMapB = new Map(aggB.products.map(p => [p.code || p.name, p]));
+      const allProdKeys = [...new Set([...prodMapA.keys(), ...prodMapB.keys()])];
+      const prodRows = allProdKeys.map(k => {
+        const pA = prodMapA.get(k);
+        const pB = prodMapB.get(k);
+        const cur = pA ? pA.net : 0;
+        const prev = pB ? pB.net : 0;
+        return {
+          code: (pA || pB).code,
+          name: (pA || pB).name,
+          category: (pA || pB).category,
+          cur,
+          prev,
+          diff: cur - prev
+        };
+      });
+
+      compareAggResult = { labelA, labelB, chRows, catRows, prodRows };
+
+      // Insights
+      const ins = [];
+      const totalDiff = aggA.totalNet - aggB.totalNet;
+      const totalPct = aggB.totalNet > 0 ? ((totalDiff / aggB.totalNet) * 100).toFixed(1) : '100';
+      ins.push(`<div class="insight-item">${totalDiff >= 0 ? '📈' : '📉'} <strong>ملخص الأداء العام:</strong> ${totalDiff >= 0 ? 'نمو' : 'تراجع'} بنسبة <strong>${totalDiff >= 0 ? '+' : ''}${totalPct}%</strong> (${totalDiff >= 0 ? '+' : ''}${fmtMoney(totalDiff)}).</div>`);
+      const topGrowCat = [...catRows].sort((a, b) => b.diff - a.diff)[0];
+      if (topGrowCat && topGrowCat.diff > 0) {
+        ins.push(`<div class="insight-item">🗂️ <strong>أكثر قسم نمواً:</strong> ${topGrowCat.name} بزيادة <strong>+${fmtMoney(topGrowCat.diff)}</strong>.</div>`);
+      }
+      const topGrowProd = [...prodRows].sort((a, b) => b.diff - a.diff)[0];
+      if (topGrowProd && topGrowProd.diff > 0) {
+        ins.push(`<div class="insight-item">🏆 <strong>أكثر منتج نمواً:</strong> ${topGrowProd.name} بزيادة <strong>+${fmtMoney(topGrowProd.diff)}</strong>.</div>`);
+      }
+      const topDropProd = [...prodRows].sort((a, b) => a.diff - b.diff)[0];
+      if (topDropProd && topDropProd.diff < 0) {
+        ins.push(`<div class="insight-item">⚠️ <strong>أكبر تراجع في الأصناف:</strong> ${topDropProd.name} بانخفاض <strong>${fmtMoney(topDropProd.diff)}</strong>.</div>`);
+      }
+      document.getElementById('compareInsightsGrid').innerHTML = ins.join('');
+
+      // Charts
+      const daysA = buildDayOfMonthTotals(aggA);
+      const daysB = buildDayOfMonthTotals(aggB);
+      const dayLabels = Array.from({ length: 31 }, (_, i) => String(i + 1));
+
+      destroyChart('chartCompareDaily');
+      charts['chartCompareDaily'] = new Chart(document.getElementById('chartCompareDaily'), {
+        type: 'line',
+        data: {
+          labels: dayLabels,
+          datasets: [
+            { label: `الحالية (${labelA})`, data: daysA, borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.10)', fill: true, tension: 0.3, borderWidth: 2.5 },
+            { label: `المقارنة (${labelB})`, data: daysB, borderColor: '#7c3aed', backgroundColor: 'rgba(124,58,237,0.06)', fill: false, borderDash: [5, 5], tension: 0.3, borderWidth: 2 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+
+      destroyChart('chartCompareCategories');
+      const topCats = catRows.slice(0, 10);
+      charts['chartCompareCategories'] = new Chart(document.getElementById('chartCompareCategories'), {
+        type: 'bar',
+        data: {
+          labels: topCats.map(c => c.name),
+          datasets: [
+            { label: `الحالية (${labelA})`, data: topCats.map(c => Number(c.cur.toFixed(2))), backgroundColor: '#2563eb', borderRadius: 5 },
+            { label: `المقارنة (${labelB})`, data: topCats.map(c => Number(c.prev.toFixed(2))), backgroundColor: '#94a3b8', borderRadius: 5 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+
+      renderCompareProductsTable();
+    }
+
+    function renderCompareProductsTable() {
+      const card = document.getElementById('compareProductsCard');
+      if (!compareAggResult || !compareAggResult.prodRows.length) {
+        card?.classList.add('hidden');
+        return;
+      }
+      card?.classList.remove('hidden');
+      const sortBy = document.getElementById('compareProdSort')?.value || 'diff_desc';
+      const q = (document.getElementById('compareProdSearch')?.value || '').trim().toLowerCase();
+
+      let list = compareAggResult.prodRows.filter(p => !q || p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q));
+      list.sort((a, b) => {
+        if (sortBy === 'diff_asc') return a.diff - b.diff;
+        if (sortBy === 'cur_desc') return b.cur - a.cur;
+        if (sortBy === 'prev_desc') return b.prev - a.prev;
+        return b.diff - a.diff;
+      });
+
+      document.getElementById('compareProductsBody').innerHTML = list.slice(0, 200).map((p, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><code>${p.code}</code></td>
+          <td><strong>${p.name}</strong></td>
+          <td><span class="pill">${p.category}</span></td>
+          <td><strong>${fmtMoney(p.cur)}</strong></td>
+          <td>${fmtMoney(p.prev)}</td>
+          <td style="color:${p.diff >= 0 ? 'var(--emerald)' : 'var(--rose)'}; font-weight:700;">${p.diff >= 0 ? '+' : ''}${fmtMoney(p.diff)}</td>
+          <td>${formatDeltaPill(p.cur, p.prev)}</td>
+        </tr>`).join('') || '<tr><td colspan="8" style="text-align:center; color:var(--muted);">لا توجد منتجات مطابقة</td></tr>';
+    }
+
     function exportSummaryExcel() {
       if (!currentAgg) return;
       const wb = XLSX.utils.book_new();
@@ -2441,6 +3005,28 @@ function renderDetailCharts(a){const p=a.products,c=a.categories,u=a.customers,i
           'نسبة المساهمة %': Number(((c.gross / chTotal) * 100).toFixed(2))
         }));
         XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(chSheet), 'الفروع والمتجر الإلكتروني');
+      }
+
+      if (compareAggResult && compareAggResult.catRows.length) {
+        const cmpCatSheet = compareAggResult.catRows.map(c => ({
+          'القسم': c.name,
+          [`مبيعات (${compareAggResult.labelA})`]: Number(c.cur.toFixed(2)),
+          [`مبيعات (${compareAggResult.labelB})`]: Number(c.prev.toFixed(2)),
+          'الفرق (ر.س)': Number(c.diff.toFixed(2))
+        }));
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(cmpCatSheet), 'مقارنة الأقسام');
+      }
+
+      if (compareAggResult && compareAggResult.prodRows.length) {
+        const cmpProdSheet = [...compareAggResult.prodRows].sort((a, b) => b.diff - a.diff).map(p => ({
+          'رمز الصنف': p.code,
+          'اسم الصنف': p.name,
+          'القسم': p.category,
+          [`مبيعات (${compareAggResult.labelA})`]: Number(p.cur.toFixed(2)),
+          [`مبيعات (${compareAggResult.labelB})`]: Number(p.prev.toFixed(2)),
+          'الفرق (ر.س)': Number(p.diff.toFixed(2))
+        }));
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(cmpProdSheet), 'مقارنة المنتجات');
       }
 
       XLSX.writeFile(wb, 'ملخص_تحليل_المبيعات.xlsx');
