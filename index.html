@@ -673,8 +673,25 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
 @media(max-width:760px){.sidebar .employee-tab{min-height:44px;padding:7px 10px}.employee-tab-label{gap:0}.employee-tab-label small{font-size:10px}#employee-tool .employee-header .topbar-actions{width:100%;flex-wrap:wrap}#employee-tool .upload-controls{width:100%}}
 </style><style>
 .release-box{margin:8px 0 10px;padding:7px 9px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:12px}.release-box .release-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.release-number{font-weight:800;color:var(--primary);direction:ltr;font-variant-numeric:tabular-nums}.release-summary{color:var(--muted);line-height:1.7;margin:7px 0 10px}.release-link{width:100%;justify-content:center;background:var(--surface);color:var(--primary);border:1px solid var(--border);font-size:11px;padding:4px 7px;margin-top:5px}.release-dialog{width:min(520px,calc(100% - 28px));max-height:85vh;overflow:auto;padding:24px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;font-family:inherit;box-shadow:0 24px 80px #0005}.release-dialog::backdrop{background:#0007;backdrop-filter:blur(3px)}.release-dialog h2{margin:0;font-size:20px}.release-entry{padding:16px 0;border-bottom:1px solid var(--border)}.release-entry:last-child{border-bottom:0}.release-entry-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.release-entry h3{margin:8px 0 4px;font-size:15px}.release-entry p{margin:0;color:var(--muted);font-size:13px}.release-entry time{color:var(--muted);font-size:12px}.release-mobile{display:none}@media(max-width:760px){.side-bottom .release-box{display:none}.release-mobile{display:inline-flex}.release-dialog{padding:18px}}@media print{.release-mobile,.release-dialog{display:none!important}
-}</style></head>
-<body><aside class="sidebar"><div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 8-9"/><path d="M15 5h5v5"/></svg></div><div><strong>الفوزان سنتر</strong><small>SALES INTELLIGENCE / <span data-release-version>V4.2.1</span></small></div></div><div class="side-label">مساحة التحليل</div><div class="tabs" data-empty="true">
+}</style><style>#ahsa-tool{margin-bottom:28px;min-width:0;--card:var(--surface);--card-2:var(--surface-2);--bg-soft:var(--surface-2);--accent:var(--emerald);--warning:var(--amber);--danger:var(--rose);--primary-glow:var(--primary-soft)}
+#ahsa-tool .employee-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+#ahsa-tool .employee-heading h1{margin:0;font-size:clamp(23px,2.2vw,32px);font-weight:900}#ahsa-tool .employee-heading p{margin:4px 0;color:var(--muted);font-size:14px}
+#ahsa-tool .btn:not(.btn-primary){background:var(--surface);color:var(--text);border:1px solid var(--border)}#ahsa-tool .month-badge{font-size:12px;color:var(--muted)}
+#ahsa-tool .upload-zone{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;background:var(--surface);border:1px dashed var(--border);border-radius:14px;padding:18px;margin-bottom:20px;cursor:pointer}#ahsa-tool .upload-zone.dragover{background:var(--primary-soft);border-color:var(--primary)}#ahsa-tool .upload-info,#ahsa-tool .upload-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#ahsa-tool .upload-icon{width:42px;height:42px;margin:0;border-radius:10px}#ahsa-tool .upload-icon svg{width:23px;height:23px}#ahsa-tool .upload-text h3{margin:0;font-size:14px}#ahsa-tool .upload-text p{margin:4px 0;color:var(--muted);font-size:12px}#ahsa-tool select,#ahsa-tool input{border:1px solid var(--border);border-radius:8px;padding:9px 12px;font:inherit;color:var(--text);background:var(--surface-2)}
+#ahsa-tool .empty-state{background:var(--surface);border:1px solid var(--border);border-radius:18px;text-align:center;padding:52px 22px;margin-bottom:24px}#ahsa-tool .empty-state-icon{display:grid;place-items:center;margin:0 auto 16px;width:74px;height:74px;border-radius:18px;background:var(--primary-soft);color:var(--primary)}#ahsa-tool .empty-state-icon svg{width:34px;height:34px}#ahsa-tool .empty-state h2{font-size:21px;margin:0 0 8px}#ahsa-tool .empty-state p{color:var(--muted);max-width:600px;margin:0 auto 20px}#ahsa-tool .empty-features{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px;color:var(--muted);font-size:12px}#ahsa-tool .empty-features span{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:7px 12px}
+#ahsa-tool .overview-heading,#ahsa-tool .section-title,#ahsa-tool .table-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}#ahsa-tool .overview-heading h2,#ahsa-tool .section-title h2{font-size:16px;margin:0;font-weight:800}#ahsa-tool .hint,#ahsa-tool .overview-heading small{font-size:12px;color:var(--muted)}#ahsa-tool .insights-panel,#ahsa-tool .chart-card,#ahsa-tool .table-card,#ahsa-tool .method-note{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;min-width:0;box-shadow:var(--shadow);margin-bottom:20px}#ahsa-tool .chart-card{margin:0}#ahsa-tool .insight-item h4{margin:0 0 4px;font-size:14px}#ahsa-tool .insight-item p{margin:0;color:var(--muted);font-size:13px}#ahsa-tool .table-responsive{overflow:auto;max-height:600px;border:1px solid var(--border);border-radius:9px}#ahsa-tool .emp-row{cursor:pointer}#ahsa-tool .rank-pill{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;background:var(--surface-2)}#ahsa-tool .score-bar-wrap{display:flex;align-items:center;gap:8px;min-width:110px}#ahsa-tool .score-bar{flex:1;height:7px;background:var(--border);border-radius:8px;overflow:hidden}#ahsa-tool .score-fill{height:100%;border-radius:8px}#ahsa-tool .badge-aplus,#ahsa-tool .badge-a{color:var(--emerald);background:var(--emerald-soft)}#ahsa-tool .badge-b{color:var(--primary);background:var(--primary-soft)}#ahsa-tool .badge-c{color:var(--amber);background:var(--amber-soft)}#ahsa-tool .badge-d{color:var(--rose);background:var(--rose-soft)}#ahsa-tool .tag-style{font-size:12px;color:var(--muted)}#ahsa-tool .method-note{font-size:13px;color:var(--muted)}
+#ahsa-tool .modal-backdrop{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}#ahsa-tool .modal-backdrop.open{display:flex}#ahsa-tool .modal{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px;width:min(780px,100%);max-height:90vh;overflow:auto}#ahsa-tool .modal-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}#ahsa-tool .modal-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px}#ahsa-tool .mini-stat{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px}#ahsa-tool .mini-stat span{display:block;color:var(--muted);font-size:12px}
+@media(max-width:760px){#ahsa-tool .employee-header,#ahsa-tool .upload-zone{align-items:flex-start}#ahsa-tool .empty-state{padding:32px 14px}#ahsa-tool .chart-card,#ahsa-tool .table-card{padding:14px}}@media print{#ahsa-tool .upload-zone,#ahsa-tool .topbar-actions,#ahsa-tool .search-box{display:none!important}#ahsa-tool .table-responsive{max-height:none;overflow:visible}#ahsa-tool .chart-card{break-inside:avoid}}
+#ahsa-tool .employee-heading{min-width:0;flex:1 1 290px}
+#ahsa-tool .employee-heading h1{line-height:1.4}
+#ahsa-tool .employee-header .topbar-actions{gap:8px}
+#ahsa-tool .upload-info{flex:1 1 300px;flex-wrap:nowrap;min-width:0}
+#ahsa-tool .upload-icon{flex-shrink:0;background:var(--primary-soft);color:var(--primary)}
+#ahsa-tool .upload-text{min-width:0}
+#ahsa-tool .upload-controls select{max-width:100%}
+@media(max-width:760px){.sidebar .employee-tab{min-height:44px;padding:7px 10px}.employee-tab-label{gap:0}.employee-tab-label small{font-size:10px}#ahsa-tool .employee-header .topbar-actions{width:100%;flex-wrap:wrap}#ahsa-tool .upload-controls{width:100%}}
+#ahsa-tool .section-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;padding:8px;background:var(--surface);border:1px solid var(--border);border-radius:12px}#ahsa-tool .section-nav a{color:var(--muted);text-decoration:none;padding:6px 10px;font-size:13px}#ahsa-tool .section-nav a:hover{color:var(--primary)}#ahsa-tool .nav-label{margin-inline-start:auto;color:var(--muted);font-size:12px}#ahsa-tool .modal-top-items{background:var(--surface-2);padding:12px;border-radius:10px;margin-top:12px}#ahsa-tool .modal-top-items li{display:flex;justify-content:space-between;gap:10px}#ahsa-tool .kpi-value{white-space:normal}#ahsa-tool .charts-grid{grid-template-columns:repeat(2,minmax(0,1fr))} @media(max-width:1150px){#ahsa-tool .charts-grid{grid-template-columns:1fr}} @media print{#ahsa-tool .section-nav{display:none}}</style></head>
+<body><aside class="sidebar"><div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 8-9"/><path d="M15 5h5v5"/></svg></div><div><strong>الفوزان سنتر</strong><small>SALES INTELLIGENCE / <span data-release-version>V4.3.0</span></small></div></div><div class="side-label">مساحة التحليل</div><div class="tabs" data-empty="true">
         <button class="tab-btn active overview-tab" onclick="switchTab('overview', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 8-9"/><path d="M15 5h5v5"/></svg>نظرة عامة</button>
         <button class="tab-btn" onclick="switchTab('channels', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h6"/></svg>الفروع والقنوات</button>
         <button class="tab-btn" onclick="switchTab('products', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg>تحليل المنتجات</button>
@@ -683,7 +700,7 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
         <button class="tab-btn" onclick="switchTab('customers', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0112 0v2M16 5a3 3 0 010 6M17 14a5 5 0 014 5"/></svg>العملاء</button>
         <button class="tab-btn" onclick="switchTab('returns', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l-6 6 6 6M3 11h12a5 5 0 010 10"/></svg>المرتجعات</button>
         <button class="tab-btn" onclick="switchTab('compare', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5M4 14l3-6 3 6a3 3 0 01-6 0zM14 14l3-6 3 6a3 3 0 01-6 0z"/></svg>المقارنة الزمنية</button>
-      <button class="tab-btn employee-tab" onclick="switchTab('employees', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0112 0v2M17 5a3 3 0 010 6M17 14a5 5 0 014 5"/></svg><span class="employee-tab-label"><span>أداء الموظفين</span><small>(فرع الرياض)</small></span></button></div><div class="side-bottom"><button class="btn theme-switch" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="تبديل المظهر">تبديل المظهر</button><section class="release-box" aria-label="آخر تحديث"><div class="release-top"><strong>الإصدار الحالي</strong><span class="release-number" data-release-version>V4.2.1</span></div><button type="button" class="btn release-link" onclick="document.getElementById('releaseDialog').showModal()">سجل التحديثات</button></section><div>نظام التحليل التنفيذي<strong>أيمن اليوسفي</strong></div></div></aside>
+      <button class="tab-btn employee-tab" onclick="switchTab('employees', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0112 0v2M17 5a3 3 0 010 6M17 14a5 5 0 014 5"/></svg><span class="employee-tab-label"><span>أداء الموظفين</span><small>(فرع الرياض)</small></span></button><button class="tab-btn employee-tab" onclick="switchTab('ahsa', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0112 0v2M17 5a3 3 0 010 6M17 14a5 5 0 014 5"/></svg><span class="employee-tab-label"><span>أداء الموظفين</span><small>(فرع الأحساء)</small></span></button></div><div class="side-bottom"><button class="btn theme-switch" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="تبديل المظهر">تبديل المظهر</button><section class="release-box" aria-label="آخر تحديث"><div class="release-top"><strong>الإصدار الحالي</strong><span class="release-number" data-release-version>V4.3.0</span></div><button type="button" class="btn release-link" onclick="document.getElementById('releaseDialog').showModal()">سجل التحديثات</button></section><div>نظام التحليل التنفيذي<strong>أيمن اليوسفي</strong></div></div></aside>
   <div class="container">
     <div id="sales-workspace">
 <!-- Top Bar -->
@@ -1396,7 +1413,182 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
 <div class="insight-item info" id="emp-modalRecommendation"></div>
 </div>
 </div></section>
-<footer class="app-footer"><button type="button" class="btn btn-soft release-mobile" onclick="document.getElementById('releaseDialog').showModal()">سجل التحديثات · <span data-release-version>V4.2.1</span></button>
+<section id="ahsa-tool" class="hidden"><div class="employee-content">
+<!-- Top Header -->
+<header class="employee-header">
+<div class="employee-heading">
+
+<h1>أداء الموظفين (فرع الأحساء)</h1>
+<p>تحليل تفصيلي للأقسام والموظفين والأصناف الأكثر مبيعاً مع تقييم الأداء الموزون</p>
+</div>
+<div class="topbar-actions">
+
+<div class="month-badge" id="ahsa-activeMonthBadge">📅 بانتظار رفع الملف</div>
+<button class="btn" id="ahsa-printBtn" onclick="window.print()" style="display:none">🖨️ طباعة / تصدير PDF</button>
+<button class="btn btn-primary" onclick="document.getElementById('ahsa-fileInput').click()">📤 رفع ملف إكسل / CSV</button>
+<input accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" id="ahsa-fileInput" style="display:none" type="file"/>
+</div>
+</header>
+<!-- Upload Dropzone -->
+<section class="upload-zone" id="ahsa-dropZone">
+<div class="upload-info">
+<div class="upload-icon">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M8 3h7l5 5v13H4V3zM14 3v6h6M8 15l3-3 3 3M11 12v6"></path></svg>
+</div>
+<div class="upload-text">
+<h3>اسحب وأفلت ملف مبيعات فرع الأحساء (Excel أو CSV) هنا أو اضغط للاختيار</h3>
+<p>يتعرف تلقائياً على أقسام المبيعات (أثاث، قدور، منظفات وحفظات، أجهزة كهربائية...) وتفاصيل الأصناف والباركود</p>
+</div>
+</div>
+<div class="upload-controls" onclick="event.stopPropagation()">
+<label for="ahsa-savedMonthsSelect" style="font-size:0.84rem; color:var(--muted);">الأشهر المحفوظة:</label>
+<select class="month-select" id="ahsa-savedMonthsSelect">
+<option value="">— لا توجد ملفات مرفوعة —</option>
+</select>
+<button class="btn" id="ahsa-clearAllBtn" style="display:none" title="مسح كافة الأشهر المحفوظة">🗑️ مسح الكل</button>
+</div>
+</section>
+<!-- Empty State -->
+<section class="empty-state" id="ahsa-emptyState">
+<div class="empty-state-icon">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M8 3h7l5 5v13H4V3zM14 3v6h6M8 15l3-3 3 3M11 12v6"></path></svg>
+</div>
+<h2>لوحة فرع الأحساء جاهزة لاستقبال البيانات</h2>
+<p>قم برفع ملف المبيعات الشهري بصيغة إكسل (<strong>.xlsx</strong> أو <strong>.xls</strong>) أو <strong>.csv</strong> ليتم فوراً تحليل الأقسام، الموظفين، الأصناف الأكثر مبيعاً، والاتجاه اليومي.</p>
+<button class="btn btn-primary" onclick="document.getElementById('ahsa-fileInput').click()">اختيار ملف المبيعات</button>
+<div class="empty-features">
+<span>تحليل مبيعات الأقسام</span>
+<span>تقييم الموظفين الموزون</span>
+<span>الأصناف الأكثر مبيعاً</span>
+<span>أرشيف الأشهر المرفوعة</span>
+</div>
+</section>
+<!-- Main Dashboard -->
+<div class="dashboard-content hidden" id="ahsa-dashboardContent">
+<nav aria-label="أقسام التقرير" class="section-nav">
+<a href="#ahsa-overview">نظرة عامة</a>
+<a href="#ahsa-insightSection">الملخص التنفيذي</a>
+<a href="#ahsa-chartSection">الرسوم البيانية</a>
+<a href="#ahsa-employeeSection">تقييم الموظفين والأقسام</a>
+<a href="#ahsa-productsSection">الأصناف الأكثر مبيعاً</a>
+<span class="nav-label">فرع الأحساء · لوحة القيادة</span>
+</nav>
+<div class="overview-heading" id="ahsa-overview">
+<h2>نظرة عامة على أداء فرع الأحساء</h2>
+<small>المبالغ بالريال السعودي · تحليل الأقسام والأصناف</small>
+</div>
+<section class="kpi-grid" id="ahsa-kpiGrid"></section>
+<section class="insights-panel" id="ahsa-insightSection">
+<div class="section-title">
+<h2>💡 الملخص التنفيذي والتنبيهات القيادية</h2>
+<span class="hint">يتم توليدها تلقائياً بناءً على بيانات الملف المرفوع</span>
+</div>
+<div class="insights-grid" id="ahsa-insightsGrid"></div>
+</section>
+<section class="charts-grid" id="ahsa-chartSection">
+<div class="chart-card col-8">
+<div class="section-title">
+<h2>📈 الاتجاه اليومي لمبيعات الفرع</h2>
+<span class="hint">توزيع المبيعات اليومية خلال الشهر</span>
+</div>
+<div class="chart-wrap"><canvas id="ahsa-dailyTrendChart"></canvas></div>
+</div>
+<div class="chart-card col-4">
+<div class="section-title">
+<h2>🥧 حصة الأقسام والموظفين</h2>
+<span class="hint">توزيع الإيرادات حسب القسم</span>
+</div>
+<div class="chart-wrap"><canvas id="ahsa-shareChart"></canvas></div>
+</div>
+<div class="chart-card col-6">
+<div class="section-title">
+<h2>🏆 ترتيب الموظفين والأقسام حسب المبيعات</h2>
+<span class="hint">مقارنة الإجمالي بالريال</span>
+</div>
+<div class="chart-wrap"><canvas id="ahsa-empRankingChart"></canvas></div>
+</div>
+<div class="chart-card col-6">
+<div class="section-title">
+<h2>🎯 مصفوفة الكفاءة (متوسط سعر القطعة × إجمالي المبيعات)</h2>
+<span class="hint">حجم الدائرة يمثل عدد القطع المباعة</span>
+</div>
+<div class="chart-wrap"><canvas id="ahsa-matrixChart"></canvas></div>
+</div>
+</section>
+<section class="table-card" id="ahsa-employeeSection">
+<div class="table-toolbar">
+<div class="section-title" style="margin-bottom:0">
+<h2>⭐ تقييم أداء الموظفين والأقسام</h2>
+<span class="hint">اضغط على أي موظف لعرض أدائه اليومي وأكثر أصنافه مبيعاً</span>
+</div>
+<input class="search-box" id="ahsa-empSearch" placeholder="🔍 ابحث باسم الموظف أو القسم..." type="text"/>
+</div>
+<div class="table-responsive">
+<table id="ahsa-evalTable">
+<thead>
+<tr>
+<th data-sort="rank">الترتيب</th>
+<th data-sort="name">الموظف</th>
+<th data-sort="department">القسم</th>
+<th data-sort="sales">إجمالي المبيعات ↕</th>
+<th data-sort="share">الحصة % ↕</th>
+<th data-sort="qty">الكمية ↕</th>
+<th data-sort="activeDays">أيام النشاط ↕</th>
+<th data-sort="avgPerDay">المتوسط اليومي ↕</th>
+<th data-sort="avgItemPrice">متوسط القطعة ↕</th>
+<th data-sort="score">التقييم (100) ↕</th>
+<th data-sort="grade">التقدير</th>
+<th>نمط الأداء</th>
+</tr>
+</thead>
+<tbody id="ahsa-evalTableBody"></tbody>
+</table>
+</div>
+</section>
+<section class="table-card" id="ahsa-productsSection">
+<div class="table-toolbar">
+<div class="section-title" style="margin-bottom:0">
+<h2>📦 أعلى 20 صنف مبيعاً في الفرع</h2>
+<span class="hint">مرتبة حسب إجمالي قيمة المبيعات</span>
+</div>
+<input class="search-box" id="ahsa-prodSearch" placeholder="🔍 ابحث بالباركود أو اسم الصنف..." type="text"/>
+</div>
+<div class="table-responsive">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>الباركود</th>
+<th>اسم الصنف</th>
+<th>القسم / الموظف</th>
+<th>الكمية المباعة</th>
+<th>إجمالي المبيعات</th>
+</tr>
+</thead>
+<tbody id="ahsa-topProductsBody"></tbody>
+</table>
+</div>
+</section>
+<div class="method-note">
+<div><strong>منهجية التقييم الموزون (100 نقطة):</strong> 45% إجمالي المبيعات + 25% المتوسط اليومي (في أيام النشاط) + 15% الالتزام وأيام الحضور + 15% حجم القطع المباعة.</div>
+</div>
+</div>
+
+</div><div class="modal-backdrop" id="empModal">
+<div class="modal">
+<div class="modal-header">
+<div>
+<h2 id="ahsa-modalEmpName" style="font-size:1.3rem; font-weight:800;"></h2>
+<p id="ahsa-modalEmpSubtitle" style="color:var(--muted); font-size:0.86rem;"></p>
+</div>
+<button class="btn" onclick="ahsaCloseModal()">✕ إغلاق</button>
+</div>
+<div class="modal-stats" id="ahsa-modalStats"></div>
+<div style="height:230px; margin-bottom:14px;"><canvas id="ahsa-modalDailyChart"></canvas></div>
+<div class="insight-item info" id="ahsa-modalRecommendation"></div>
+<div class="modal-top-items" id="ahsa-modalTopItems"></div>
+</div>
+</div></section><footer class="app-footer"><button type="button" class="btn btn-soft release-mobile" onclick="document.getElementById('releaseDialog').showModal()">سجل التحديثات · <span data-release-version>V4.3.0</span></button>
       <div>📊 <strong>لوحة التحليل الذكي للمبيعات</strong> — تحليل شامل للفروع والمتجر الإلكتروني والأصناف</div>
       <div>جميع الحقوق محفوظة © 2026 — تصميم وتطوير: <strong>أيمن اليوسفي</strong></div>
     </footer>
@@ -2714,10 +2906,11 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
     }
 
     function switchTab(tabId, btn) {
-      const employee = tabId === 'employees';
-      document.getElementById('sales-workspace').classList.toggle('hidden',employee);
+      const employee = tabId === 'employees'; const ahsa = tabId === 'ahsa';
+      document.getElementById('ahsa-tool').classList.toggle('hidden',!ahsa);
+      document.getElementById('sales-workspace').classList.toggle('hidden',employee||ahsa);
       document.getElementById('employee-tool').classList.toggle('hidden',!employee);
-      if(employee){document.querySelectorAll('.tab-btn').forEach(el=>el.classList.remove('active'));btn.classList.add('active');requestAnimationFrame(()=>window.employeeRefresh?.());return;}
+      if(employee||ahsa){document.querySelectorAll('.tab-btn').forEach(el=>el.classList.remove('active'));btn.classList.add('active');requestAnimationFrame(()=>ahsa?window.ahsaRefresh?.():window.employeeRefresh?.());return;}
 
       document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
       document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
@@ -3200,7 +3393,7 @@ function renderDetailCharts(a){const p=a.products,c=a.categories,u=a.customers,i
 function chartTheme(c){const st=getComputedStyle(document.documentElement), muted=st.getPropertyValue('--muted').trim(),border=st.getPropertyValue('--border').trim(),surface=st.getPropertyValue('--surface').trim(); c.options.color=muted; if(c.options.plugins?.legend?.labels)c.options.plugins.legend.labels.color=muted; for(const scale of Object.values(c.options.scales||{})){if(scale.ticks)scale.ticks.color=muted;if(scale.grid)scale.grid.color=border;if(scale.border)scale.border.color=border;} if(['doughnut','pie'].includes(c.config.type))for(const d of c.data.datasets)d.borderColor=surface;}
 if(window.Chart){Chart.register({id:'fouzanTheme',beforeInit:chartTheme,beforeUpdate:chartTheme});Chart.defaults.font.family="'Tajawal', sans-serif";}
 function syncTheme(){const dark=document.documentElement.dataset.theme==='dark';const b=document.getElementById('themeToggle');b.textContent=dark?'☀ الوضع النهاري':'☾ الوضع الليلي';b.setAttribute('aria-pressed',String(dark));if(window.Chart){Chart.defaults.color=getComputedStyle(document.documentElement).getPropertyValue('--muted').trim();}Object.values(charts).forEach(c=>{chartTheme(c);c.update('none')});}
-function toggleTheme(){const root=document.documentElement;root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('fouzan-theme',root.dataset.theme)}catch(e){}syncTheme();if(!document.getElementById('employee-tool').classList.contains('hidden'))window.employeeRefresh?.()}
+function toggleTheme(){const root=document.documentElement;root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('fouzan-theme',root.dataset.theme)}catch(e){}syncTheme();if(!document.getElementById('employee-tool').classList.contains('hidden'))window.employeeRefresh?.();if(!document.getElementById('ahsa-tool').classList.contains('hidden'))window.ahsaRefresh?.()}
 syncTheme();
 </script><script>
 (()=>{
@@ -3905,10 +4098,844 @@ syncTheme();
     })();
   
 })();
+</script><script>
+(()=>{
+
+    const STORAGE_KEY = 'ahsa_sales_dash_v1';
+    let datasets = {};
+    let currentKey = null;
+    let sortState = { key: 'score', dir: 'desc' };
+    let charts = {};
+    let modalChart = null;
+
+    const ARABIC_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cell = '', inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { cell += '"'; i++; }
+          else if (ch === '"') inQuotes = false;
+          else cell += ch;
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === ',') { row.push(cell); cell = ''; }
+          else if (ch === '\r' && next === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; i++; }
+          else if (ch === '\n' || ch === '\r') { row.push(cell); rows.push(row); row = []; cell = ''; }
+          else cell += ch;
+        }
+      }
+      if (cell.length > 0 || row.length > 0) { row.push(cell); rows.push(row); }
+      return rows;
+    }
+
+    const str = (v) => String(v ?? '').trim();
+    const num = (v) => {
+      if (v === undefined || v === null || v === '') return 0;
+      const n = parseFloat(String(v).replace(/,/g, '').trim());
+      return isNaN(n) ? 0 : n;
+    };
+    const fmtMoney = (v) => Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtInt = (v) => Math.round(v || 0).toLocaleString('en-US');
+
+    function normName(s) {
+      return str(s)
+        .replace(/[إأآا]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/\s+/g, '')
+        .replace(/الاسلام|السلام|لسلام|سلام/g, 'سلام');
+    }
+
+    function extractDayFromCell(val, expectedMonth) {
+      const s = str(val);
+      if (!s) return null;
+      // Case 1: YYYY-MM-DD or YYYY-DD-MM
+      let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+      if (m) {
+        const p1 = parseInt(m[2], 10), p2 = parseInt(m[3], 10);
+        if (expectedMonth && p2 === expectedMonth && p1 <= 31) return p1;
+        if (expectedMonth && p1 === expectedMonth && p2 <= 31) return p2;
+        return p2 <= 31 ? p2 : p1;
+      }
+      // Case 2: DD/MM/YY or DD/MM/YYYY or MM/DD/YY
+      m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+      if (m) {
+        const p1 = parseInt(m[1], 10), p2 = parseInt(m[2], 10);
+        if (expectedMonth && p2 === expectedMonth && p1 <= 31) return p1;
+        if (expectedMonth && p1 === expectedMonth && p2 <= 31) return p2;
+        return p1 <= 31 ? p1 : p2;
+      }
+      return null;
+    }
+
+    function parseAhsaRows(rows, fallbackName = 'ملف الأحساء') {
+      if (!rows || rows.length < 10) throw new Error('الملف لا يحتوي على بيانات كافية.');
+
+      // 1. Detect expected month/year and bottom summary table
+      let expectedMonth = null;
+      let expectedYear = null;
+      let summaryHdrIdx = -1;
+
+      for (let r = rows.length - 1; r >= 0; r--) {
+        const line = (rows[r] || []).map(str).join(' ');
+        const dateMatch = line.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+        if (dateMatch && !expectedMonth) {
+          expectedMonth = parseInt(dateMatch[2], 10);
+          expectedYear = parseInt(dateMatch[3], 10);
+        }
+        if (summaryHdrIdx < 0 && line.includes('القسم') && line.includes('اجمالي المبيعات')) {
+          summaryHdrIdx = r;
+        }
+      }
+
+      // Parse bottom summary table if present
+      const summaryEntries = [];
+      if (summaryHdrIdx >= 0) {
+        const hdr = (rows[summaryHdrIdx] || []).map(str);
+        const deptCol = hdr.findIndex(h => h.includes('القسم'));
+        const nameCol = hdr.findIndex(h => h.includes('الاسم'));
+        const qtyCol = hdr.findIndex(h => h.includes('الكميه') || h.includes('الكمية'));
+        const salesCol = hdr.findIndex(h => h.includes('المبيعات'));
+
+        for (let r = summaryHdrIdx + 1; r < rows.length; r++) {
+          const row = rows[r] || [];
+          const rowText = row.map(str).join(' ');
+          if (rowText.includes('الإجمالي') || rowText.includes('الاجمالي')) break;
+          const dept = str(row[deptCol]);
+          const name = str(row[nameCol]);
+          const q = num(row[qtyCol]);
+          const s = num(row[salesCol]);
+          if (name || dept) {
+            summaryEntries.push({ department: dept || 'غير مصنف', name: name || dept, qty: q, sales: s });
+          }
+        }
+      }
+
+      // 2. Parse transaction blocks
+      const blocks = [];
+      for (let r = 0; r < rows.length; r++) {
+        const row = rows[r] || [];
+        const dateCol = row.findIndex(c => str(c) === 'التاريخ');
+        const barcodeCol = row.findIndex(c => str(c) === 'الباركود');
+        const itemCol = row.findIndex(c => str(c).includes('اسم الصنف'));
+        const qtyCol = row.findIndex(c => str(c).includes('الكميه') || str(c).includes('الكمية'));
+        const totalCol = row.findIndex(c => str(c).includes('اجمالي سعر') || str(c).includes('اجمالي السعر'));
+
+        if (dateCol >= 0 && barcodeCol >= 0 && itemCol >= 0 && qtyCol >= 0 && totalCol >= 0) {
+          // Find employee name 2 rows above (or 1..3 rows above)
+          let empName = '';
+          for (let back = 1; back <= 3 && r - back >= 0; back++) {
+            const candidates = (rows[r - back] || [])
+              .map(str)
+              .filter(t => t && !t.includes('التاريخ/الباركود') && !/^\d+(\.\d+)?$/.test(t));
+            if (candidates.length) { empName = candidates[0]; break; }
+          }
+          if (!empName) empName = `موظف (${blocks.length + 1})`;
+
+          const txns = [];
+          let rr = r + 1;
+          for (; rr < rows.length; rr++) {
+            const dRow = rows[rr] || [];
+            let dateStr = str(dRow[dateCol]);
+            if (!dateStr) {
+              for (let c = dateCol + 1; c < barcodeCol; c++) {
+                const alt = str(dRow[c]);
+                if (alt) { dateStr = alt; break; }
+              }
+            }
+            const barcode = str(dRow[barcodeCol]);
+            const itemName = str(dRow[itemCol]);
+            // Stop if next header or empty/totals row
+            if (dateStr === 'التاريخ' || (!dateStr && !barcode && !itemName)) {
+              if (txns.length > 0 || !dateStr) break;
+              continue;
+            }
+            const day = extractDayFromCell(dateStr, expectedMonth);
+            const qty = num(dRow[qtyCol]);
+            const total = num(dRow[totalCol]);
+            if (day !== null && (barcode || itemName || total > 0)) {
+              txns.push({ day, barcode, itemName, qty, total });
+            }
+          }
+          blocks.push({ name: empName, txns });
+          r = rr;
+        }
+      }
+
+      if (blocks.length === 0 && summaryEntries.length === 0) {
+        throw new Error('لم يتم التعرف على هيكل ملف فرع الأحساء. تأكد من وجود أعمدة التاريخ والباركود واسم الصنف.');
+      }
+
+      // If expectedMonth not found from bottom, infer from first transaction
+      if (!expectedMonth) {
+        for (const b of blocks) {
+          if (b.txns.length) { expectedMonth = 10; break; }
+        }
+      }
+
+      const monthLabel = expectedMonth
+        ? `${ARABIC_MONTHS[expectedMonth - 1] || `شهر ${expectedMonth}`}${expectedYear ? ' ' + expectedYear : ''}`
+        : fallbackName;
+
+      return buildAhsaAnalytics(monthLabel, summaryEntries, blocks);
+    }
+
+    function buildAhsaAnalytics(monthName, summaryEntries, blocks) {
+      // Merge summaryEntries with transaction blocks
+      const empRecords = [];
+      const usedBlocks = new Set();
+
+      const findBlockFor = (name) => {
+        const target = normName(name);
+        for (let i = 0; i < blocks.length; i++) {
+          if (usedBlocks.has(i)) continue;
+          const bn = normName(blocks[i].name);
+          if (bn === target || bn.includes(target) || target.includes(bn)) {
+            usedBlocks.add(i);
+            return blocks[i];
+          }
+        }
+        return null;
+      };
+
+      if (summaryEntries.length > 0) {
+        summaryEntries.forEach(se => {
+          const blk = findBlockFor(se.name);
+          empRecords.push({
+            name: se.name,
+            department: se.department,
+            summaryQty: se.qty,
+            summarySales: se.sales,
+            txns: blk ? blk.txns : []
+          });
+        });
+      }
+
+      // Add any remaining blocks not in summary
+      blocks.forEach((b, idx) => {
+        if (!usedBlocks.has(idx)) {
+          const qty = b.txns.reduce((s, t) => s + t.qty, 0);
+          const sales = b.txns.reduce((s, t) => s + t.total, 0);
+          empRecords.push({ name: b.name, department: 'عام', summaryQty: qty, summarySales: sales, txns: b.txns });
+        }
+      });
+
+      // Aggregate daily totals across branch (1..31)
+      const dayTotals = Array.from({ length: 31 }, (_, i) => ({ day: i + 1, sales: 0, qty: 0 }));
+      const productMap = new Map();
+
+      empRecords.forEach(rec => {
+        rec.txns.forEach(t => {
+          if (t.day >= 1 && t.day <= 31) {
+            dayTotals[t.day - 1].sales += t.total;
+            dayTotals[t.day - 1].qty += t.qty;
+          }
+          const key = (t.barcode || t.itemName).toLowerCase();
+          if (key) {
+            const existing = productMap.get(key) || {
+              barcode: t.barcode || '-',
+              name: t.itemName || t.barcode,
+              emp: `${rec.name} (${rec.department})`,
+              qty: 0,
+              sales: 0
+            };
+            existing.qty += t.qty;
+            existing.sales += t.total;
+            productMap.set(key, existing);
+          }
+        });
+      });
+
+      const activeStoreDays = dayTotals.filter(d => d.sales > 0);
+      const totalStoreDays = activeStoreDays.length || 1;
+
+      const totalSales = empRecords.reduce((s, e) => s + e.summarySales, 0);
+      const totalQty = empRecords.reduce((s, e) => s + e.summaryQty, 0);
+
+      // Compute per-employee stats
+      const rawEmps = empRecords.map(rec => {
+        const dailyMap = new Map();
+        const empProdMap = new Map();
+        rec.txns.forEach(t => {
+          dailyMap.set(t.day, (dailyMap.get(t.day) || 0) + t.total);
+          const pk = (t.barcode || t.itemName).toLowerCase();
+          if (pk) {
+            const ep = empProdMap.get(pk) || { name: t.itemName || t.barcode, qty: 0, sales: 0 };
+            ep.qty += t.qty;
+            ep.sales += t.total;
+            empProdMap.set(pk, ep);
+          }
+        });
+
+        const dailySeries = Array.from({ length: 31 }, (_, i) => ({
+          day: i + 1,
+          s: dailyMap.get(i + 1) || 0
+        }));
+
+        const activeDays = [...dailyMap.values()].filter(v => v > 0).length;
+        let peakDay = 0, peakVal = 0;
+        dailyMap.forEach((v, d) => { if (v > peakVal) { peakVal = v; peakDay = d; } });
+
+        const sales = rec.summarySales;
+        const qty = rec.summaryQty;
+        const avgPerDay = activeDays > 0 ? sales / activeDays : 0;
+        const avgItemPrice = qty > 0 ? sales / qty : 0;
+        const share = totalSales > 0 ? (sales / totalSales) * 100 : 0;
+        const topItems = [...empProdMap.values()].sort((a, b) => b.sales - a.sales).slice(0, 5);
+
+        return {
+          name: rec.name,
+          department: rec.department,
+          sales,
+          qty,
+          activeDays,
+          avgPerDay,
+          avgItemPrice,
+          share,
+          peakDay,
+          peakVal,
+          dailySeries,
+          topItems
+        };
+      });
+
+      const maxSales = Math.max(...rawEmps.map(e => e.sales), 1);
+      const maxAvgDay = Math.max(...rawEmps.map(e => e.avgPerDay), 1);
+      const maxQty = Math.max(...rawEmps.map(e => e.qty), 1);
+
+      const employees = rawEmps.map(e => {
+        if (e.sales === 0) {
+          return { ...e, score: 0, grade: 'غير نشط', badgeClass: 'badge-off', styleTag: 'بدون مبيعات' };
+        }
+        const sSales = (e.sales / maxSales) * 45;
+        const sConsistency = (e.avgPerDay / maxAvgDay) * 25;
+        const sAttendance = Math.min(e.activeDays / totalStoreDays, 1) * 15;
+        const sQty = (e.qty / maxQty) * 15;
+        const score = Math.round((sSales + sConsistency + sAttendance + sQty) * 10) / 10;
+
+        let grade = 'D يحتاج تطوير', badgeClass = 'badge-d';
+        if (score >= 82) { grade = 'A+ ممتاز جداً'; badgeClass = 'badge-aplus'; }
+        else if (score >= 70) { grade = 'A ممتاز'; badgeClass = 'badge-a'; }
+        else if (score >= 55) { grade = 'B جيد جداً'; badgeClass = 'badge-b'; }
+        else if (score >= 35) { grade = 'C جيد'; badgeClass = 'badge-c'; }
+
+        let styleTag = 'أداء متوازن';
+        if (e.activeDays < totalStoreDays * 0.45) styleTag = 'دوام جزئي / متقطع';
+        else if (e.avgItemPrice >= 75) styleTag = 'قناص تذاكر عالية';
+        else if (e.qty >= maxQty * 0.65) styleTag = 'حجم مبيعات مرتفع';
+        else if (score >= 75) styleTag = 'نجم متكامل';
+
+        return { ...e, score, grade, badgeClass, styleTag };
+      });
+
+      employees.sort((a, b) => b.score - a.score);
+      employees.forEach((e, idx) => { e.rank = idx + 1; });
+
+      const topProducts = [...productMap.values()].sort((a, b) => b.sales - a.sales).slice(0, 50);
+
+      return {
+        monthName,
+        dayTotals,
+        activeStoreDaysCount: activeStoreDays.length,
+        totalSales,
+        totalQty,
+        employees,
+        topProducts
+      };
+    }
+
+    function renderDashboard(data) {
+      document.getElementById('ahsa-activeMonthBadge').textContent = `📅 الشهر: ${data.monthName}`;
+
+      const avgDaily = data.activeStoreDaysCount ? data.totalSales / data.activeStoreDaysCount : 0;
+      const avgBasket = data.totalQty ? data.totalSales / data.totalQty : 0;
+      const activeDepts = data.employees.filter(e => e.sales > 0);
+      const topDept = [...activeDepts].sort((a, b) => b.sales - a.sales)[0];
+      const activeDaysList = data.dayTotals.filter(d => d.sales > 0);
+      const bestDay = activeDaysList.reduce((a, b) => (b.sales > a.sales ? b : a), activeDaysList[0] || { day: '-', sales: 0 });
+      const worstDay = activeDaysList.reduce((a, b) => (b.sales < a.sales ? b : a), activeDaysList[0] || { day: '-', sales: 0 });
+
+      const kpis = [
+        { label: 'إجمالي مبيعات الفرع', value: `${fmtMoney(data.totalSales)}`, sub: `المتوسط اليومي: <strong>${fmtMoney(avgDaily)}</strong> (${data.activeStoreDaysCount} يوم)`, color: '#71508f' },
+        { label: 'إجمالي القطع المباعة', value: `${fmtInt(data.totalQty)} قطعة`, sub: `متوسط سعر القطعة: <strong>${fmtMoney(avgBasket)}</strong>`, color: '#43816a' },
+        { label: 'أعلى قسم مبيعاً', value: `${topDept?.department || '-'}`, sub: `${topDept?.name || ''}: <strong>${fmtMoney(topDept?.sales)}</strong> (${(topDept?.share || 0).toFixed(1)}%)`, color: '#a077b5' },
+        { label: 'أعلى يوم مبيعات', value: `يوم ${bestDay.day}`, sub: `الإجمالي: <strong>${fmtMoney(bestDay.sales)}</strong> (${fmtInt(bestDay.qty)} قطعة)`, color: '#668ca9' },
+        { label: 'عدد الأقسام النشطة', value: `${activeDepts.length} / ${data.employees.length}`, sub: `أقل يوم: يوم ${worstDay.day} (<strong>${fmtMoney(worstDay.sales)}</strong>)`, color: '#a87536' }
+      ];
+
+      document.getElementById('ahsa-kpiGrid').innerHTML = kpis.map(k => `
+        <div class="kpi-card" style="--kpi-color:${k.color}">
+          <div class="kpi-label">${k.label}</div>
+          <div class="kpi-value">${k.value}</div>
+          <div class="kpi-sub">${k.sub}</div>
+        </div>
+      `).join('');
+
+      const highTicket = [...activeDepts].sort((a, b) => b.avgItemPrice - a.avgItemPrice)[0];
+      const highVol = [...activeDepts].sort((a, b) => b.qty - a.qty)[0];
+      const inactive = data.employees.filter(e => e.sales === 0);
+      const topProd = data.topProducts[0];
+
+      const insights = [
+        {
+          cls: 'good',
+          title: `🥇 متصدر المبيعات: ${topDept?.name || '-'} (${topDept?.department || ''})`,
+          desc: `حقق ${fmtMoney(topDept?.sales)} بنسبة ${topDept?.share.toFixed(1)}% من إجمالي مبيعات الفرع وبكمية ${fmtInt(topDept?.qty)} قطعة.`
+        },
+        {
+          cls: 'info',
+          title: `💎 أعلى متوسط سعر قطعة: ${highTicket?.name || '-'}`,
+          desc: `متوسط سعر القطعة في قسم (${highTicket?.department || ''}) يبلغ ${fmtMoney(highTicket?.avgItemPrice)}، مما يعكس تركيزاً على الأصناف الأعلى قيمة.`
+        },
+        {
+          cls: 'info',
+          title: `📦 أعلى حجم كميات: ${highVol?.name || '-'}`,
+          desc: `باع ${fmtInt(highVol?.qty)} قطعة بمتوسط سعر ${fmtMoney(highVol?.avgItemPrice)} للقطعة في قسم (${highVol?.department || ''}).`
+        },
+        {
+          cls: 'good',
+          title: `🌟 الصنف الأكثر مبيعاً: ${topProd?.name || '-'}`,
+          desc: `حقق مبيعات بقيمة ${fmtMoney(topProd?.sales)} (${fmtInt(topProd?.qty)} قطعة) عبر ${topProd?.emp || ''}.`
+        },
+        {
+          cls: inactive.length > 0 ? 'warn' : 'good',
+          title: inactive.length > 0 ? `⚠️ أقسام/بنود بدون مبيعات (${inactive.length})` : '✅ جميع الأقسام نشطة',
+          desc: inactive.length > 0
+            ? `البنود (${inactive.map(e => e.name).join('، ')}) سجلت 0 مبيعات خلال الشهر.`
+            : 'جميع الأقسام والموظفين حققوا مبيعات فعلية خلال الشهر.'
+        }
+      ];
+
+      document.getElementById('ahsa-insightsGrid').innerHTML = insights.map(ins => `
+        <div class="insight-item ${ins.cls}">
+          <h4>${ins.title}</h4>
+          <p>${ins.desc}</p>
+        </div>
+      `).join('');
+
+      renderCharts(data);
+      renderTable(data);
+      renderProducts(data);
+    }
+
+    function destroyChart(id) {
+      if (charts[id]) { charts[id].destroy(); delete charts[id]; }
+    }
+
+    function renderCharts(data) {
+      const mutedColor = getComputedStyle(document.documentElement).getPropertyValue('--muted').trim();
+      const cardColor = getComputedStyle(document.documentElement).getPropertyValue('--surface').trim();
+      Chart.defaults.color = mutedColor;
+      Chart.defaults.font.family = 'Tajawal, sans-serif';
+      Chart.defaults.font.size = 11;
+      Chart.defaults.plugins.legend.labels.usePointStyle = true;
+
+      // Daily Trend
+      destroyChart('ahsa-dailyTrendChart');
+      const activeDays = data.dayTotals.filter(d => d.sales > 0);
+      charts['ahsa-dailyTrendChart'] = new Chart(document.getElementById('ahsa-dailyTrendChart'), {
+        type: 'line',
+        data: {
+          labels: activeDays.map(d => `يوم ${d.day}`),
+          datasets: [{
+            label: 'إجمالي المبيعات اليومية',
+            data: activeDays.map(d => d.sales),
+            borderColor: '#71508f',
+            backgroundColor: 'rgba(113, 80, 143, 0.14)',
+            fill: true,
+            tension: 0.35,
+            borderWidth: 2.5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'top' } },
+          scales: {
+            y: { grid: { color: 'rgba(148,163,184,0.08)' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      // Share Doughnut
+      destroyChart('ahsa-shareChart');
+      const activeEmps = data.employees.filter(e => e.sales > 0).sort((a, b) => b.sales - a.sales);
+      const palette = ['#71508f', '#43816a', '#668ca9', '#a87536', '#a077b5', '#b65360'];
+      charts['ahsa-shareChart'] = new Chart(document.getElementById('ahsa-shareChart'), {
+        type: 'doughnut',
+        data: {
+          labels: activeEmps.map(e => `${e.department} (${e.name})`),
+          datasets: [{
+            data: activeEmps.map(e => e.sales),
+            backgroundColor: activeEmps.map((_, i) => palette[i % palette.length]),
+            borderWidth: 2,
+            borderColor: cardColor
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '70%',
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, padding: 10 } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const emp = activeEmps[ctx.dataIndex];
+                  return ` ${emp.department} — ${emp.name}: ${fmtMoney(emp.sales)} (${emp.share.toFixed(1)}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // Ranking Bar
+      destroyChart('ahsa-empRankingChart');
+      charts['ahsa-empRankingChart'] = new Chart(document.getElementById('ahsa-empRankingChart'), {
+        type: 'bar',
+        data: {
+          labels: activeEmps.map(e => `${e.name} (${e.department})`),
+          datasets: [{
+            label: 'إجمالي المبيعات',
+            data: activeEmps.map(e => e.sales),
+            backgroundColor: activeEmps.map(e => e.score >= 70 ? '#43816a' : e.score >= 50 ? '#71508f' : '#a87536'),
+            borderRadius: 8
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { color: 'rgba(148,163,184,0.08)' } },
+            y: { grid: { display: false } }
+          }
+        }
+      });
+
+      // Efficiency Matrix Bubble
+      destroyChart('ahsa-matrixChart');
+      const maxQ = Math.max(...activeEmps.map(e => e.qty), 1);
+      charts['ahsa-matrixChart'] = new Chart(document.getElementById('ahsa-matrixChart'), {
+        type: 'bubble',
+        data: {
+          datasets: activeEmps.map((e, i) => ({
+            label: `${e.name} (${e.department})`,
+            data: [{
+              x: Number(e.avgItemPrice.toFixed(2)),
+              y: Number(e.sales.toFixed(2)),
+              r: Math.max(8, Math.sqrt(e.qty / maxQ) * 26)
+            }],
+            backgroundColor: palette[i % palette.length] + 'bb',
+            borderColor: palette[i % palette.length],
+            borderWidth: 1.5
+          }))
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 10 } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const e = activeEmps[ctx.datasetIndex];
+                  return `${e.name} (${e.department}): مبيعات ${fmtMoney(e.sales)} | متوسط القطعة ${fmtMoney(e.avgItemPrice)} | الكمية ${fmtInt(e.qty)}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { title: { display: true, text: 'متوسط سعر القطعة' }, grid: { color: 'rgba(148,163,184,0.08)' } },
+            y: { title: { display: true, text: 'إجمالي المبيعات' }, grid: { color: 'rgba(148,163,184,0.08)' } }
+          }
+        }
+      });
+    }
+
+    function renderTable(data) {
+      const q = (document.getElementById('ahsa-empSearch').value || '').trim().toLowerCase();
+      let list = [...data.employees].filter(e =>
+        e.name.toLowerCase().includes(q) ||
+        e.department.toLowerCase().includes(q) ||
+        e.grade.toLowerCase().includes(q)
+      );
+
+      list.sort((a, b) => {
+        const va = a[sortState.key], vb = b[sortState.key];
+        if (typeof va === 'string') return sortState.dir === 'asc' ? va.localeCompare(vb, 'ar') : vb.localeCompare(va, 'ar');
+        return sortState.dir === 'asc' ? va - vb : vb - va;
+      });
+
+      document.getElementById('ahsa-evalTableBody').innerHTML = list.map(e => {
+        const barColor = e.score >= 82 ? '#43816a' : e.score >= 70 ? '#71508f' : e.score >= 55 ? '#668ca9' : e.score >= 35 ? '#a87536' : '#b65360';
+        const rankCls = e.rank <= 3 ? `rank-${e.rank}` : '';
+        return `
+          <tr class="emp-row" onclick="ahsaOpenModal(decodeURIComponent(this.dataset.empName))" data-emp-name="${encodeURIComponent(e.name).replace(/'/g, '%27')}">
+            <td><span class="rank-pill ${rankCls}">${e.rank}</span></td>
+            <td><strong>${e.name}</strong></td>
+            <td>${e.department}</td>
+            <td><strong>${fmtMoney(e.sales)}</strong></td>
+            <td>${e.share.toFixed(1)}%</td>
+            <td>${fmtInt(e.qty)}</td>
+            <td>${e.activeDays} / ${data.activeStoreDaysCount}</td>
+            <td>${fmtMoney(e.avgPerDay)}</td>
+            <td>${fmtMoney(e.avgItemPrice)}</td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar"><div class="score-fill" style="width:${e.score}%; background:${barColor}"></div></div>
+                <strong>${e.score}</strong>
+              </div>
+            </td>
+            <td><span class="badge ${e.badgeClass}">${e.grade}</span></td>
+            <td><span class="tag-style">${e.styleTag}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderProducts(data) {
+      const q = (document.getElementById('ahsa-prodSearch').value || '').trim().toLowerCase();
+      const filtered = data.topProducts.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        p.barcode.toLowerCase().includes(q) ||
+        p.emp.toLowerCase().includes(q)
+      ).slice(0, 20);
+
+      document.getElementById('ahsa-topProductsBody').innerHTML = filtered.map((p, i) => `
+        <tr class="emp-row" style="cursor:default">
+          <td>${i + 1}</td>
+          <td style="font-family:monospace;font-size:0.82rem">${p.barcode}</td>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.emp}</td>
+          <td>${fmtInt(p.qty)}</td>
+          <td><strong>${fmtMoney(p.sales)}</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    function openEmpModal(empName) {
+      const data = datasets[currentKey];
+      const emp = data?.employees.find(e => e.name === empName);
+      if (!emp) return;
+
+      document.getElementById('ahsa-modalEmpName').textContent = `${emp.name} (${emp.department}) — المرتبة #${emp.rank}`;
+      document.getElementById('ahsa-modalEmpSubtitle').textContent = `التقدير: ${emp.grade} (${emp.score}/100) | النمط: ${emp.styleTag}`;
+
+      document.getElementById('ahsa-modalStats').innerHTML = `
+        <div class="mini-stat"><span>إجمالي المبيعات</span><strong>${fmtMoney(emp.sales)}</strong></div>
+        <div class="mini-stat"><span>القطع المباعة</span><strong>${fmtInt(emp.qty)}</strong></div>
+        <div class="mini-stat"><span>أيام النشاط</span><strong>${emp.activeDays} يوم</strong></div>
+        <div class="mini-stat"><span>متوسط اليوم النشط</span><strong>${fmtMoney(emp.avgPerDay)}</strong></div>
+        <div class="mini-stat"><span>متوسط سعر القطعة</span><strong>${fmtMoney(emp.avgItemPrice)}</strong></div>
+        <div class="mini-stat"><span>أعلى يوم (يوم ${emp.peakDay || '-'})</span><strong>${fmtMoney(emp.peakVal)}</strong></div>
+      `;
+
+      if (modalChart) modalChart.destroy();
+      const activeDays = emp.dailySeries.filter(d => d.day <= 31 && (d.s > 0 || d.day <= 30));
+      modalChart = new Chart(document.getElementById('ahsa-modalDailyChart'), {
+        type: 'bar',
+        data: {
+          labels: activeDays.map(d => `${d.day}`),
+          datasets: [{
+            label: 'المبيعات اليومية',
+            data: activeDays.map(d => d.s),
+            backgroundColor: '#71508f',
+            borderRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { grid: { color: 'rgba(148,163,184,0.08)' } },
+            x: { grid: { display: false }, title: { display: true, text: 'اليوم' } }
+          }
+        }
+      });
+
+      let rec = '';
+      if (emp.sales === 0) rec = 'لم يسجل هذا البند أو الموظف أي مبيعات خلال الشهر.';
+      else if (emp.score >= 75) rec = 'أداء قيادي ممتاز ومتزن في المبيعات والحضور. يُوصى بتحفيزه ومشاركة ممارساته مع بقية الأقسام.';
+      else if (emp.avgItemPrice >= 75) rec = 'يمتاز ببيع أصناف مرتفعة السعر. يمكن زيادة الإجمالي عبر تنشيط المبيعات المكملة لرفع عدد القطع.';
+      else if (emp.activeDays < data.activeStoreDaysCount * 0.5) rec = 'المتوسط اليومي جيد لكن عدد أيام النشاط محدود؛ انتظام الحضور سيرفع النتيجة الإجمالية.';
+      else rec = 'أداء جيد مع فرصة لرفع متوسط الفاتورة عبر اقتراح منتجات مكملة ذات قيمة أعلى.';
+
+      document.getElementById('ahsa-modalRecommendation').innerHTML = `<h4>📌 التوصية الإدارية</h4><p>${rec}</p>`;
+
+      if (emp.topItems && emp.topItems.length) {
+        document.getElementById('ahsa-modalTopItems').style.display = 'block';
+        document.getElementById('ahsa-modalTopItems').innerHTML = `
+          <h4>🏆 أعلى 5 أصناف مبيعاً لدى ${emp.name}</h4>
+          <ul>
+            ${emp.topItems.map(it => `<li><span>${it.name} (${fmtInt(it.qty)} قطعة)</span><strong>${fmtMoney(it.sales)}</strong></li>`).join('')}
+          </ul>
+        `;
+      } else {
+        document.getElementById('ahsa-modalTopItems').style.display = 'none';
+      }
+
+      document.getElementById('empModal').classList.add('open');
+    }
+
+    function closeModal() { document.getElementById('empModal').classList.remove('open'); }
+    document.getElementById('empModal').addEventListener('click', (e) => { if (e.target.id === 'empModal') closeModal(); });
+
+    document.querySelectorAll('#ahsa-evalTable th[data-sort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.sort;
+        if (sortState.key === key) sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
+        else { sortState.key = key; sortState.dir = ['name', 'department', 'rank'].includes(key) ? 'asc' : 'desc'; }
+        renderTable(datasets[currentKey]);
+      });
+    });
+
+    document.getElementById('ahsa-empSearch').addEventListener('input', () => { if (currentKey) renderTable(datasets[currentKey]); });
+    document.getElementById('ahsa-prodSearch').addEventListener('input', () => { if (currentKey) renderProducts(datasets[currentKey]); });
+
+    function showEmptyState() {
+      document.getElementById('ahsa-emptyState').style.display = 'block';
+      document.getElementById('ahsa-dashboardContent').classList.add('hidden');
+      document.getElementById('ahsa-printBtn').style.display = 'none';
+      document.getElementById('ahsa-clearAllBtn').style.display = 'none';
+      document.getElementById('ahsa-activeMonthBadge').textContent = '📅 بانتظار رفع الملف';
+      document.getElementById('ahsa-savedMonthsSelect').innerHTML = '<option value="">— لا توجد ملفات مرفوعة —</option>';
+    }
+
+    function showDashboardView() {
+      document.getElementById('ahsa-emptyState').style.display = 'none';
+      document.getElementById('ahsa-dashboardContent').classList.remove('hidden');
+      document.getElementById('ahsa-printBtn').style.display = 'inline-flex';
+      document.getElementById('ahsa-clearAllBtn').style.display = 'inline-flex';
+    }
+
+    function refreshMonthSelector() {
+      const sel = document.getElementById('ahsa-savedMonthsSelect');
+      const keys = Object.keys(datasets);
+      if (!keys.length) { showEmptyState(); return; }
+      sel.innerHTML = keys.map(k => `<option value="${k}" ${k === currentKey ? 'selected' : ''}>${datasets[k].monthName}</option>`).join('');
+    }
+
+    document.getElementById('ahsa-savedMonthsSelect').addEventListener('change', (e) => {
+      if (!e.target.value || !datasets[e.target.value]) return;
+      currentKey = e.target.value;
+      showDashboardView();
+      renderDashboard(datasets[currentKey]);
+    });
+
+    function loadParsedRows(rows, fallbackName) {
+      try {
+        const parsed = parseAhsaRows(rows, fallbackName);
+        const key = parsed.monthName;
+        datasets[key] = parsed;
+        currentKey = key;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(datasets)); } catch (_) {}
+        showDashboardView();
+        refreshMonthSelector();
+        renderDashboard(parsed);
+      } catch (err) {
+        alert('تعذر قراءة الملف: ' + err.message);
+      }
+    }
+
+    function handleFile(file) {
+      if (!file) return;
+      const ext = file.name.split('.').pop().toLowerCase();
+      const baseName = file.name.replace(/\.(xlsx|xls|csv)$/i, '');
+
+      if (ext === 'xlsx' || ext === 'xls') {
+        if (typeof XLSX === 'undefined') {
+          alert('مكتبة قراءة ملفات Excel لم يتم تحميلها. تأكد من الاتصال بالإنترنت أو احفظ الملف بصيغة CSV.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const data = new Uint8Array(e.target.result);
+            const wb = XLSX.read(data, { type: 'array' });
+            const allRows = [];
+            wb.SheetNames.forEach(sheetName => {
+              const sheet = wb.Sheets[sheetName];
+              const sheetRows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: false });
+              if (sheetRows && sheetRows.length) {
+                allRows.push(...sheetRows, []);
+              }
+            });
+            loadParsedRows(allRows, baseName);
+          } catch (err) {
+            alert('حدث خطأ أثناء قراءة ملف الإكسل: ' + err.message);
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      } else {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const text = e.target.result;
+          if (text.includes('\uFFFD')) {
+            const r2 = new FileReader();
+            r2.onload = (ev) => loadParsedRows(parseCSV(ev.target.result), baseName);
+            r2.readAsText(file, 'windows-1256');
+          } else {
+            loadParsedRows(parseCSV(text), baseName);
+          }
+        };
+        reader.readAsText(file, 'UTF-8');
+      }
+    }
+
+    document.getElementById('ahsa-fileInput').addEventListener('change', (e) => { handleFile(e.target.files[0]); e.target.value = ''; });
+    const dropZone = document.getElementById('ahsa-dropZone');
+    dropZone.addEventListener('click', () => document.getElementById('ahsa-fileInput').click());
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+    });
+
+    document.getElementById('ahsa-clearAllBtn').addEventListener('click', () => {
+      if (!confirm('هل تريد حذف جميع الأشهر المحفوظة؟ لا يمكن التراجع عن الحذف.')) return;
+      datasets = {};
+      currentKey = null;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      Object.keys(charts).forEach(destroyChart);
+      showEmptyState();
+    });
+
+    (function init() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          datasets = JSON.parse(saved);
+          const keys = Object.keys(datasets);
+          if (keys.length) {
+            currentKey = keys[0];
+            showDashboardView();
+            refreshMonthSelector();
+            renderDashboard(datasets[currentKey]);
+            return;
+          }
+        }
+      } catch (_) {}
+      showEmptyState();
+    })();
+  
+window.ahsaCloseModal=closeModal;window.ahsaOpenModal=openEmpModal;window.ahsaRefresh=()=>{if(currentKey && datasets[currentKey] && window.Chart)renderCharts(datasets[currentKey]);};
+
+})();
 </script><dialog class="release-dialog" id="releaseDialog" aria-labelledby="releaseTitle"><div class="release-entry-head"><h2 id="releaseTitle">سجل تحديثات اللوحة</h2><button type="button" class="btn btn-soft" onclick="document.getElementById('releaseDialog').close()">إغلاق</button></div><p style="color:var(--muted);font-size:13px">الفوزان سنتر · تاريخ تطوير النظام</p><div id="releaseHistory"></div></dialog>
 <script>
 // RELEASE HISTORY: Add each new release at the beginning of this array; all version labels update from it.
 const FOUZAN_RELEASES = [
+ {version:'4.3.0',date:'2026-12-02',title:'إضافة أداء الموظفين – فرع الأحساء',summary:'دمج لوحة الأحساء.',details:'إضافة تبويب مستقل لتحليل أداء الموظفين والأقسام والأصناف في فرع الأحساء مع توحيد التصميم وفصل الأرشيف.'},
  {version:'4.2.1',date:'2026-12-02',title:'تصغير بطاقة الإصدار',summary:'تبسيط بطاقة الإصدار.',details:'تصغير بطاقة الإصدار في القائمة الجانبية وإزالة وصف آخر تحديث منها مع الاحتفاظ بسجل التحديثات.'},
  {version:'4.2.0',date:'2026-12-02',title:'إدارة الإصدارات',summary:'إضافة رقم الإصدار وسجل التحديثات.',details:'عرض الإصدار الحالي ومختصر آخر تحديث في القائمة الجانبية، مع سجل تاريخي للإصدارات.'},
  {version:'4.1.0',date:'2026-12-02',title:'تحسين تبويب أداء الموظفين',summary:'تحسين تصميم تبويب الموظفين.',details:'إضافة اسم فرع الرياض وتحسين المحاذاة والمسافات وتناسق المظهر.'},
