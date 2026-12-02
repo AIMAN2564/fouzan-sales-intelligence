@@ -641,13 +641,41 @@ html[data-theme=dark]{color-scheme:dark;--bg:#0c1018;--surface:#141a25;--surface
 body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1800px;padding:28px 34px 30px;margin-right:242px;margin-left:auto;min-height:100vh;display:flex;flex-direction:column}
 .sidebar{position:fixed;inset:0 0 0 auto;width:242px;background:var(--surface);border-left:1px solid var(--border);padding:25px 16px;display:flex;flex-direction:column;z-index:20;overflow:auto}.brand{display:flex;align-items:center;gap:12px;padding:0 8px 28px}.brandmark{width:42px;height:42px;display:grid;place-items:center;background:#5145cd;color:white;border-radius:12px;flex-shrink:0}.brand strong{display:block;font-size:17px}.brand small,.side-label{color:var(--muted);font-size:11px;letter-spacing:.3px}.side-label{padding:12px 12px 7px;font-weight:700}.sidebar .tabs{display:flex;flex-direction:column;gap:4px;background:none;border:0;padding:0;box-shadow:none;margin:0}.tab-btn{display:flex;align-items:center;gap:10px;text-align:right;border-radius:8px;padding:11px 12px;font-size:14px;white-space:normal}.tab-btn.active{background:var(--primary-soft);color:var(--primary-dark);box-shadow:none}.tab-btn svg,.btn svg{width:18px;height:18px;flex-shrink:0}.sidebar .tabs[data-empty=true] .tab-btn{opacity:.48;pointer-events:none}.side-bottom{margin-top:auto;padding:20px 8px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--border)}.side-bottom strong{display:block;color:var(--text)}.theme-switch{width:100%;display:flex;justify-content:space-between;margin-bottom:18px;background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
 .topbar{background:none;color:var(--text);border-radius:0;padding:0 0 24px;box-shadow:none;border-bottom:1px solid var(--border);margin-bottom:26px;overflow:visible}.topbar:after{display:none}.topbar h1{font-size:clamp(23px,2.2vw,32px);letter-spacing:-.7px;line-height:1.35}.topbar p{color:var(--muted);font-size:14px}.brand-credit-pill{background:none;border:0;color:var(--primary);padding:0;font-size:11px;letter-spacing:1px;margin-bottom:9px}.badge{background:var(--surface);color:var(--muted);border:1px solid var(--border);border-radius:7px}.btn{border-radius:8px;padding:10px 14px;box-shadow:none;font-size:13px}.btn-light,.btn-primary{background:#5145cd;color:white;box-shadow:none}.btn-light:hover,.btn-primary:hover{background:#4338ca;transform:none;box-shadow:none}.btn-outline-light{background:var(--surface);color:var(--text);border:1px solid var(--border)}.btn-outline-light:hover,.btn-soft:hover{background:var(--surface-2);transform:none}.upload-card{padding:52px 32px 30px;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);position:relative}.upload-card:before{content:'';position:absolute;inset:12px 12px auto;height:3px;background:linear-gradient(90deg,transparent,#8175ee,transparent);opacity:.7}.upload-icon{background:var(--primary-soft);box-shadow:none;border-radius:18px}.upload-icon svg{width:34px;height:34px}.upload-features{gap:14px;margin-top:35px}.upload-feat-item{color:var(--muted);padding:18px;border-radius:10px;line-height:1.7}.upload-feat-item strong{font-size:14px;margin-bottom:6px}.filters-bar{padding:16px;gap:10px}.filter-group{min-width:135px}.filter-group input,.filter-group select,input,select{background:var(--surface-2);color:var(--text);border-color:var(--border)}.filter-group input:focus,.filter-group select:focus{background:var(--surface);box-shadow:0 0 0 3px var(--primary-soft)}
-.kpi-grid{grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}.kpi-card{padding:18px;min-width:0}.kpi-card:before{height:0}.kpi-icon{border-radius:9px;width:34px;height:34px;background:var(--surface-2);color:var(--primary);font-size:16px}.kpi-value{font-size:clamp(20px,1.8vw,29px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.3;margin:12px 0 7px}.kpi-label{font-size:12px;line-height:1.5}.kpi-sub{font-size:12px}.insights-box{background:var(--surface);border:1px solid var(--border);padding:20px}.insights-box h3{color:var(--text)}.insight-item{background:var(--surface-2);border:1px solid var(--border);box-shadow:none}.charts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{padding:20px;min-width:0;margin-bottom:0}.card-title{font-size:15px}.chart-wrap{height:300px}.table-wrap{border-radius:9px}.table-wrap th{color:var(--muted);font-size:12px}.table-wrap td{font-size:13px;font-variant-numeric:tabular-nums}th:hover,tbody tr:hover{background:var(--surface-2)}.progress-bar,.rank-badge{background:var(--surface-2);color:var(--text)}.rank-1{background:var(--amber-soft);color:var(--amber)}.rank-2{background:var(--primary-soft);color:var(--primary)}.rank-3{background:var(--rose-soft);color:var(--rose)}.app-footer{margin-top:auto;padding:20px 0 0;background:none;border:0;border-top:1px solid var(--border);border-radius:0;box-shadow:none;font-size:12px}.container>#dashboard{margin-bottom:28px}.section-heading{margin:0 0 16px;font-size:19px;font-weight:800}.workspace-label{font-size:12px;color:var(--muted);margin-bottom:10px}.mobile-menu{display:none}
+.kpi-grid{grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}.kpi-card{padding:18px;min-width:0}.kpi-card:before{height:0}.kpi-icon{border-radius:9px;width:34px;height:34px;background:var(--surface-2);color:var(--primary);font-size:16px}.kpi-value{font-size:clamp(20px,1.8vw,29px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.3;margin:12px 0 7px}.kpi-label{font-size:12px;line-height:1.5}.kpi-sub{font-size:12px}.insights-box{background:var(--surface);border:1px solid var(--border);padding:20px}.insights-box h3{color:var(--text)}.insight-item{background:var(--surface-2);border:1px solid var(--border);box-shadow:none}.charts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{padding:20px;min-width:0;margin-bottom:0}.card-title{font-size:15px}.chart-wrap{height:300px}.table-wrap{border-radius:9px}.table-wrap th{color:var(--muted);font-size:12px}.table-wrap td{font-size:13px;font-variant-numeric:tabular-nums}th:hover,tbody tr:hover{background:var(--surface-2)}.progress-bar,.rank-badge{background:var(--surface-2);color:var(--text)}.rank-1{background:var(--amber-soft);color:var(--amber)}.rank-2{background:var(--primary-soft);color:var(--primary)}.rank-3{background:var(--rose-soft);color:var(--rose)}.app-footer{margin-top:auto;padding:20px 0 0;background:none;border:0;border-top:1px solid var(--border);border-radius:0;box-shadow:none;font-size:12px}.container #dashboard{margin-bottom:28px}.section-heading{margin:0 0 16px;font-size:19px;font-weight:800}.workspace-label{font-size:12px;color:var(--muted);margin-bottom:10px}.mobile-menu{display:none}
 @media(max-width:1150px){.charts-grid{grid-template-columns:1fr}.container{padding:24px}.kpi-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}@media(max-width:760px){.sidebar{position:static;width:100%;border-left:0;border-bottom:1px solid var(--border);padding:12px 16px;overflow:visible}.brand{padding:0}.sidebar .side-label{display:none}.sidebar .tabs{flex-direction:row;overflow:auto;margin-top:12px}.sidebar .tab-btn{white-space:nowrap;flex-shrink:0}.side-bottom{position:absolute;top:10px;left:12px;border:0;padding:0}.side-bottom>div{display:none}.theme-switch{width:auto;margin:0}.container{margin:0;padding:20px 14px}.topbar{gap:12px}.upload-card{padding:35px 15px 20px}.charts-grid{grid-template-columns:1fr}.chart-wrap{height:280px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi-card{padding:12px}.kpi-value{font-size:20px}.insights-grid{grid-template-columns:1fr}.filter-group{min-width:125px}.app-footer{margin-top:20px}}
 @media print{.sidebar{display:none!important}.container{margin:0;padding:0;max-width:none}html[data-theme=dark]{color-scheme:light;--bg:#fff;--surface:#fff;--surface-2:#f5f5f5;--text:#111;--muted:#555;--border:#ddd;--primary:#4338ca;--primary-dark:#4338ca;--primary-soft:#f1efff}.card{margin-bottom:12px}}
 </style>
-<style>.chart-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);text-align:center;padding:24px}.detail-charts .chart-wrap{height:340px}.tab-panel>.kpi-grid .kpi-value{overflow-wrap:anywhere;font-size:clamp(1rem,1.5vw,1.5rem)}.tab-panel>.section-heading{margin-top:8px}.tab-panel>.insights-box{margin-bottom:24px}.delta-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:800}.delta-up{background:var(--emerald-soft);color:var(--emerald)}.delta-down{background:var(--rose-soft);color:var(--rose)}.delta-flat{background:var(--surface-2);color:var(--muted)}.compare-bar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow);margin-bottom:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}.compare-upload-mini{border:2px dashed var(--border);border-radius:16px;padding:28px 20px;text-align:center;cursor:pointer;background:var(--surface-2);transition:all .2s}.compare-upload-mini:hover,.compare-upload-mini.dragover{border-color:var(--primary);background:var(--primary-soft)}</style></head>
-<body><aside class="sidebar"><div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 8-9"/><path d="M15 5h5v5"/></svg></div><div><strong>الفوزان سنتر</strong><small>SALES INTELLIGENCE / V3</small></div></div><div class="side-label">مساحة التحليل</div><div class="tabs" data-empty="true">
-        <button class="tab-btn active" onclick="switchTab('overview', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 8-9"/><path d="M15 5h5v5"/></svg>نظرة عامة</button>
+<style>.chart-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);text-align:center;padding:24px}.detail-charts .chart-wrap{height:340px}.tab-panel>.kpi-grid .kpi-value{overflow-wrap:anywhere;font-size:clamp(1rem,1.5vw,1.5rem)}.tab-panel>.section-heading{margin-top:8px}.tab-panel>.insights-box{margin-bottom:24px}.delta-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:800}.delta-up{background:var(--emerald-soft);color:var(--emerald)}.delta-down{background:var(--rose-soft);color:var(--rose)}.delta-flat{background:var(--surface-2);color:var(--muted)}.compare-bar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow);margin-bottom:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}.compare-upload-mini{border:2px dashed var(--border);border-radius:16px;padding:28px 20px;text-align:center;cursor:pointer;background:var(--surface-2);transition:all .2s}.compare-upload-mini:hover,.compare-upload-mini.dragover{border-color:var(--primary);background:var(--primary-soft)}</style><style>
+.sidebar .tabs[data-empty=true] .tab-btn.employee-tab,.sidebar .tabs[data-empty=true] .tab-btn.overview-tab{opacity:1;pointer-events:auto}
+#employee-tool{margin-bottom:28px;min-width:0;--card:var(--surface);--card-2:var(--surface-2);--bg-soft:var(--surface-2);--accent:var(--emerald);--warning:var(--amber);--danger:var(--rose);--primary-glow:var(--primary-soft)}
+#employee-tool .employee-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+#employee-tool .employee-heading h1{margin:0;font-size:clamp(23px,2.2vw,32px);font-weight:900}#employee-tool .employee-heading p{margin:4px 0;color:var(--muted);font-size:14px}
+#employee-tool .btn:not(.btn-primary){background:var(--surface);color:var(--text);border:1px solid var(--border)}#employee-tool .month-badge{font-size:12px;color:var(--muted)}
+#employee-tool .upload-zone{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;background:var(--surface);border:1px dashed var(--border);border-radius:14px;padding:18px;margin-bottom:20px;cursor:pointer}#employee-tool .upload-zone.dragover{background:var(--primary-soft);border-color:var(--primary)}#employee-tool .upload-info,#employee-tool .upload-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#employee-tool .upload-icon{width:42px;height:42px;margin:0;border-radius:10px}#employee-tool .upload-icon svg{width:23px;height:23px}#employee-tool .upload-text h3{margin:0;font-size:14px}#employee-tool .upload-text p{margin:4px 0;color:var(--muted);font-size:12px}#employee-tool select,#employee-tool input{border:1px solid var(--border);border-radius:8px;padding:9px 12px;font:inherit;color:var(--text);background:var(--surface-2)}
+#employee-tool .empty-state{background:var(--surface);border:1px solid var(--border);border-radius:18px;text-align:center;padding:52px 22px;margin-bottom:24px}#employee-tool .empty-state-icon{display:grid;place-items:center;margin:0 auto 16px;width:74px;height:74px;border-radius:18px;background:var(--primary-soft);color:var(--primary)}#employee-tool .empty-state-icon svg{width:34px;height:34px}#employee-tool .empty-state h2{font-size:21px;margin:0 0 8px}#employee-tool .empty-state p{color:var(--muted);max-width:600px;margin:0 auto 20px}#employee-tool .empty-features{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px;color:var(--muted);font-size:12px}#employee-tool .empty-features span{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:7px 12px}
+#employee-tool .overview-heading,#employee-tool .section-title,#employee-tool .table-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}#employee-tool .overview-heading h2,#employee-tool .section-title h2{font-size:16px;margin:0;font-weight:800}#employee-tool .hint,#employee-tool .overview-heading small{font-size:12px;color:var(--muted)}#employee-tool .insights-panel,#employee-tool .chart-card,#employee-tool .table-card,#employee-tool .method-note{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;min-width:0;box-shadow:var(--shadow);margin-bottom:20px}#employee-tool .chart-card{margin:0}#employee-tool .insight-item h4{margin:0 0 4px;font-size:14px}#employee-tool .insight-item p{margin:0;color:var(--muted);font-size:13px}#employee-tool .table-responsive{overflow:auto;max-height:600px;border:1px solid var(--border);border-radius:9px}#employee-tool .emp-row{cursor:pointer}#employee-tool .rank-pill{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;background:var(--surface-2)}#employee-tool .score-bar-wrap{display:flex;align-items:center;gap:8px;min-width:110px}#employee-tool .score-bar{flex:1;height:7px;background:var(--border);border-radius:8px;overflow:hidden}#employee-tool .score-fill{height:100%;border-radius:8px}#employee-tool .badge-aplus,#employee-tool .badge-a{color:var(--emerald);background:var(--emerald-soft)}#employee-tool .badge-b{color:var(--primary);background:var(--primary-soft)}#employee-tool .badge-c{color:var(--amber);background:var(--amber-soft)}#employee-tool .badge-d{color:var(--rose);background:var(--rose-soft)}#employee-tool .tag-style{font-size:12px;color:var(--muted)}#employee-tool .method-note{font-size:13px;color:var(--muted)}
+#employee-tool .modal-backdrop{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}#employee-tool .modal-backdrop.open{display:flex}#employee-tool .modal{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px;width:min(780px,100%);max-height:90vh;overflow:auto}#employee-tool .modal-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}#employee-tool .modal-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px}#employee-tool .mini-stat{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px}#employee-tool .mini-stat span{display:block;color:var(--muted);font-size:12px}
+@media(max-width:760px){#employee-tool .employee-header,#employee-tool .upload-zone{align-items:flex-start}#employee-tool .empty-state{padding:32px 14px}#employee-tool .chart-card,#employee-tool .table-card{padding:14px}}@media print{#employee-tool .upload-zone,#employee-tool .topbar-actions,#employee-tool .search-box{display:none!important}#employee-tool .table-responsive{max-height:none;overflow:visible}#employee-tool .chart-card{break-inside:avoid}}
+</style>
+<style id="employee-tab-refinement">
+.sidebar .employee-tab{align-items:center;gap:10px;min-height:56px;padding:9px 12px;text-align:right;line-height:1.45}
+.employee-tab-label{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;font-weight:700}
+.employee-tab-label small{font-size:11px;font-weight:500;color:var(--muted);line-height:1.4}
+.employee-tab.active .employee-tab-label small{color:var(--primary-dark);opacity:.85}
+.sidebar .employee-tab svg{width:18px;height:18px;flex:0 0 18px}
+#employee-tool .employee-heading{min-width:0;flex:1 1 290px}
+#employee-tool .employee-heading h1{line-height:1.4}
+#employee-tool .employee-header .topbar-actions{gap:8px}
+#employee-tool .upload-info{flex:1 1 300px;flex-wrap:nowrap;min-width:0}
+#employee-tool .upload-icon{flex-shrink:0;background:var(--primary-soft);color:var(--primary)}
+#employee-tool .upload-text{min-width:0}
+#employee-tool .upload-controls select{max-width:100%}
+@media(max-width:760px){.sidebar .employee-tab{min-height:44px;padding:7px 10px}.employee-tab-label{gap:0}.employee-tab-label small{font-size:10px}#employee-tool .employee-header .topbar-actions{width:100%;flex-wrap:wrap}#employee-tool .upload-controls{width:100%}}
+</style><style>
+.release-box{margin:8px 0 10px;padding:7px 9px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:12px}.release-box .release-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.release-number{font-weight:800;color:var(--primary);direction:ltr;font-variant-numeric:tabular-nums}.release-summary{color:var(--muted);line-height:1.7;margin:7px 0 10px}.release-link{width:100%;justify-content:center;background:var(--surface);color:var(--primary);border:1px solid var(--border);font-size:11px;padding:4px 7px;margin-top:5px}.release-dialog{width:min(520px,calc(100% - 28px));max-height:85vh;overflow:auto;padding:24px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;font-family:inherit;box-shadow:0 24px 80px #0005}.release-dialog::backdrop{background:#0007;backdrop-filter:blur(3px)}.release-dialog h2{margin:0;font-size:20px}.release-entry{padding:16px 0;border-bottom:1px solid var(--border)}.release-entry:last-child{border-bottom:0}.release-entry-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.release-entry h3{margin:8px 0 4px;font-size:15px}.release-entry p{margin:0;color:var(--muted);font-size:13px}.release-entry time{color:var(--muted);font-size:12px}.release-mobile{display:none}@media(max-width:760px){.side-bottom .release-box{display:none}.release-mobile{display:inline-flex}.release-dialog{padding:18px}}@media print{.release-mobile,.release-dialog{display:none!important}
+}</style></head>
+<body><aside class="sidebar"><div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 8-9"/><path d="M15 5h5v5"/></svg></div><div><strong>الفوزان سنتر</strong><small>SALES INTELLIGENCE / <span data-release-version>V4.2.1</span></small></div></div><div class="side-label">مساحة التحليل</div><div class="tabs" data-empty="true">
+        <button class="tab-btn active overview-tab" onclick="switchTab('overview', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 8-9"/><path d="M15 5h5v5"/></svg>نظرة عامة</button>
         <button class="tab-btn" onclick="switchTab('channels', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h6"/></svg>الفروع والقنوات</button>
         <button class="tab-btn" onclick="switchTab('products', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg>تحليل المنتجات</button>
         <button class="tab-btn" onclick="switchTab('categories', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>تحليل الأقسام</button>
@@ -655,9 +683,10 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
         <button class="tab-btn" onclick="switchTab('customers', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0112 0v2M16 5a3 3 0 010 6M17 14a5 5 0 014 5"/></svg>العملاء</button>
         <button class="tab-btn" onclick="switchTab('returns', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l-6 6 6 6M3 11h12a5 5 0 010 10"/></svg>المرتجعات</button>
         <button class="tab-btn" onclick="switchTab('compare', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5M4 14l3-6 3 6a3 3 0 01-6 0zM14 14l3-6 3 6a3 3 0 01-6 0z"/></svg>المقارنة الزمنية</button>
-      </div><div class="side-bottom"><button class="btn theme-switch" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="تبديل المظهر">تبديل المظهر</button><div>نظام التحليل التنفيذي<strong>أيمن اليوسفي</strong></div></div></aside>
+      <button class="tab-btn employee-tab" onclick="switchTab('employees', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0112 0v2M17 5a3 3 0 010 6M17 14a5 5 0 014 5"/></svg><span class="employee-tab-label"><span>أداء الموظفين</span><small>(فرع الرياض)</small></span></button></div><div class="side-bottom"><button class="btn theme-switch" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="تبديل المظهر">تبديل المظهر</button><section class="release-box" aria-label="آخر تحديث"><div class="release-top"><strong>الإصدار الحالي</strong><span class="release-number" data-release-version>V4.2.1</span></div><button type="button" class="btn release-link" onclick="document.getElementById('releaseDialog').showModal()">سجل التحديثات</button></section><div>نظام التحليل التنفيذي<strong>أيمن اليوسفي</strong></div></div></aside>
   <div class="container">
-    <!-- Top Bar -->
+    <div id="sales-workspace">
+<!-- Top Bar -->
     <div class="topbar">
       <div>
         <div class="brand-credit-pill">مركز التقارير / ذكاء المبيعات</div>
@@ -1237,7 +1266,137 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
       </div>
     </div>
 
-    <footer class="app-footer">
+    </div><section id="employee-tool" class="hidden"><div class="employee-content">
+<!-- Top Header -->
+<header class="employee-header">
+<div class="employee-heading">
+
+<h1>أداء الموظفين (فرع الرياض)</h1>
+<p>تحليل شهري لمبيعات الفريق وترتيب الأداء الموزون – فرع الرياض</p>
+</div>
+<div class="topbar-actions">
+<div class="month-badge" id="emp-activeMonthBadge">📅 بانتظار رفع الملف</div>
+<button class="btn" id="emp-printBtn" onclick="window.print()" style="display:none">🖨️ طباعة / تصدير PDF</button>
+<button class="btn btn-primary" onclick="document.getElementById('emp-csvFileInput').click()">📤 رفع ملف إكسل / CSV</button>
+<input accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" id="emp-csvFileInput" style="display:none" type="file"/>
+</div>
+</header>
+<!-- Upload Dropzone -->
+<section class="upload-zone" id="emp-dropZone">
+<div class="upload-info">
+<div class="upload-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M8 3h7l5 5v13H4V3zM14 3v6h6M8 15l3-3 3 3M11 12v6"></path></svg></div>
+<div class="upload-text">
+<h3>اسحب وأفلت ملف المبيعات الشهري (Excel أو CSV) هنا أو اضغط للاختيار</h3>
+<p>يدعم صيغ Excel (.xlsx / .xls) و CSV تلقائياً بنفس هيكل التقرير الشهري مع حفظ الأشهر المرفوعة للمقارنة</p>
+</div>
+</div>
+<div class="upload-controls" onclick="event.stopPropagation()">
+<label for="savedMonthsSelect" style="font-size:0.84rem; color:var(--muted);">الأشهر المحفوظة:</label>
+<select class="month-select" id="emp-savedMonthsSelect">
+<option value="">— لا توجد ملفات مرفوعة —</option>
+</select>
+<button class="btn" id="emp-clearAllBtn" style="display:none" title="مسح كافة الأشهر المحفوظة">🗑️ مسح الكل</button>
+</div>
+</section>
+<!-- Empty State -->
+<section class="empty-state" id="emp-emptyState">
+<div class="empty-state-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M8 3h7l5 5v13H4V3zM14 3v6h6M8 15l3-3 3 3M11 12v6"></path></svg></div>
+<h2>اللوحة جاهزة لاستقبال بيانات المبيعات الشهرية</h2>
+<p>قم برفع ملف المبيعات بصيغة إكسل (<strong>.xlsx</strong> أو <strong>.xls</strong>) أو <strong>.csv</strong> ليتم فوراً استخراج المؤشرات التنفيذية، الرسوم البيانية، وتقييم أداء الموظفين.</p>
+<button class="btn btn-primary" onclick="document.getElementById('emp-csvFileInput').click()">اختيار ملف المبيعات</button><div class="empty-features"><span>تحليل مؤشرات المبيعات</span><span>تقييم أداء الفريق</span><span>أرشيف التقارير الشهرية</span></div>
+</section>
+<div class="dashboard-content hidden" id="emp-dashboardContent">
+<div class="overview-heading" id="emp-overview"><h2>نظرة عامة على الأداء</h2><small>المبالغ بالريال السعودي · التقرير الشهري</small></div><!-- KPI Cards -->
+<section class="kpi-grid" id="emp-kpiGrid"></section>
+<!-- Executive Insights -->
+<section class="insights-panel" id="emp-insightSection">
+<div class="section-title">
+<h2>💡 الملخص التنفيذي والتنبيهات القيادية</h2>
+<span class="hint">يتم توليدها تلقائياً بناءً على بيانات الملف المرفوع</span>
+</div>
+<div class="insights-grid" id="emp-insightsGrid"></div>
+</section>
+<!-- Charts -->
+<section class="charts-grid" id="emp-chartSection">
+<div class="chart-card col-8">
+<div class="section-title">
+<h2>📈 الاتجاه اليومي للمبيعات (الفعلي مقابل مبيعات الموظفين)</h2>
+<span class="hint">متابعة الأداء من يوم 1 إلى 31</span>
+</div>
+<div class="chart-wrap"><canvas id="emp-dailyTrendChart"></canvas></div>
+</div>
+<div class="chart-card col-4">
+<div class="section-title">
+<h2>🥧 حصة الموظفين من مبيعات الفريق</h2>
+<span class="hint">توزيع مبيعات الموظفين</span>
+</div>
+<div class="chart-wrap"><canvas id="emp-shareChart"></canvas></div>
+</div>
+<div class="chart-card col-6">
+<div class="section-title">
+<h2>🏆 ترتيب الموظفين حسب إجمالي المبيعات</h2>
+<span class="hint">قبل الضريبة</span>
+</div>
+<div class="chart-wrap"><canvas id="emp-empRankingChart"></canvas></div>
+</div>
+<div class="chart-card col-6">
+<div class="section-title">
+<h2>🎯 مصفوفة الكفاءة (متوسط سعر القطعة × إجمالي المبيعات)</h2>
+<span class="hint">حجم الدائرة يمثل عدد القطع المباعة</span>
+</div>
+<div class="chart-wrap"><canvas id="emp-matrixChart"></canvas></div>
+</div>
+</section>
+<!-- Employee Evaluation Table -->
+<section class="table-card" id="emp-employeeSection">
+<div class="table-toolbar">
+<div class="section-title" style="margin-bottom:0">
+<h2>⭐ تقييم أداء الموظفين التفصيلي</h2>
+<span class="hint">اضغط على أي موظف لعرض التحليل اليومي والتوصيات</span>
+</div>
+<input class="search-box" id="emp-empSearch" placeholder="🔍 ابحث باسم الموظف أو التصنيف..." type="text"/>
+</div>
+<div class="table-responsive">
+<table id="emp-evalTable">
+<thead>
+<tr>
+<th data-sort="rank">الترتيب</th>
+<th data-sort="name">الموظف</th>
+<th data-sort="sales">إجمالي المبيعات ↕</th>
+<th data-sort="share">الحصة % ↕</th>
+<th data-sort="qty">الكمية ↕</th>
+<th data-sort="activeDays">أيام النشاط ↕</th>
+<th data-sort="avgPerDay">المتوسط اليومي ↕</th>
+<th data-sort="avgItemPrice">متوسط القطعة ↕</th>
+<th data-sort="score">التقييم (100) ↕</th>
+<th data-sort="grade">التقدير</th>
+<th>نمط الأداء</th>
+</tr>
+</thead>
+<tbody id="emp-evalTableBody"></tbody>
+</table>
+</div>
+</section>
+<div class="method-note">
+<div><strong>منهجية التقييم الموزون (100 نقطة):</strong> 45% إجمالي المبيعات + 25% المتوسط اليومي (في أيام النشاط) + 15% الالتزام وأيام الحضور + 15% حجم القطع المباعة.</div>
+</div>
+</div><!-- /#dashboardContent -->
+
+</div><div class="modal-backdrop" id="emp-empModal">
+<div class="modal">
+<div class="modal-header">
+<div>
+<h2 id="emp-modalEmpName" style="font-size:1.3rem; font-weight:800;"></h2>
+<p id="emp-modalEmpSubtitle" style="color:var(--muted); font-size:0.86rem;"></p>
+</div>
+<button class="btn" onclick="employeeCloseModal()">✕ إغلاق</button>
+</div>
+<div class="modal-stats" id="emp-modalStats"></div>
+<div style="height:240px; margin-bottom:16px;"><canvas id="emp-modalDailyChart"></canvas></div>
+<div class="insight-item info" id="emp-modalRecommendation"></div>
+</div>
+</div></section>
+<footer class="app-footer"><button type="button" class="btn btn-soft release-mobile" onclick="document.getElementById('releaseDialog').showModal()">سجل التحديثات · <span data-release-version>V4.2.1</span></button>
       <div>📊 <strong>لوحة التحليل الذكي للمبيعات</strong> — تحليل شامل للفروع والمتجر الإلكتروني والأصناف</div>
       <div>جميع الحقوق محفوظة © 2026 — تصميم وتطوير: <strong>أيمن اليوسفي</strong></div>
     </footer>
@@ -2555,6 +2714,11 @@ body{background:var(--bg);font-size:15px;line-height:1.6} .container{max-width:1
     }
 
     function switchTab(tabId, btn) {
+      const employee = tabId === 'employees';
+      document.getElementById('sales-workspace').classList.toggle('hidden',employee);
+      document.getElementById('employee-tool').classList.toggle('hidden',!employee);
+      if(employee){document.querySelectorAll('.tab-btn').forEach(el=>el.classList.remove('active'));btn.classList.add('active');requestAnimationFrame(()=>window.employeeRefresh?.());return;}
+
       document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
       document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
       document.getElementById('tab-' + tabId).classList.remove('hidden');
@@ -3036,7 +3200,720 @@ function renderDetailCharts(a){const p=a.products,c=a.categories,u=a.customers,i
 function chartTheme(c){const st=getComputedStyle(document.documentElement), muted=st.getPropertyValue('--muted').trim(),border=st.getPropertyValue('--border').trim(),surface=st.getPropertyValue('--surface').trim(); c.options.color=muted; if(c.options.plugins?.legend?.labels)c.options.plugins.legend.labels.color=muted; for(const scale of Object.values(c.options.scales||{})){if(scale.ticks)scale.ticks.color=muted;if(scale.grid)scale.grid.color=border;if(scale.border)scale.border.color=border;} if(['doughnut','pie'].includes(c.config.type))for(const d of c.data.datasets)d.borderColor=surface;}
 if(window.Chart){Chart.register({id:'fouzanTheme',beforeInit:chartTheme,beforeUpdate:chartTheme});Chart.defaults.font.family="'Tajawal', sans-serif";}
 function syncTheme(){const dark=document.documentElement.dataset.theme==='dark';const b=document.getElementById('themeToggle');b.textContent=dark?'☀ الوضع النهاري':'☾ الوضع الليلي';b.setAttribute('aria-pressed',String(dark));if(window.Chart){Chart.defaults.color=getComputedStyle(document.documentElement).getPropertyValue('--muted').trim();}Object.values(charts).forEach(c=>{chartTheme(c);c.update('none')});}
-function toggleTheme(){const root=document.documentElement;root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('fouzan-theme',root.dataset.theme)}catch(e){}syncTheme()}
+function toggleTheme(){const root=document.documentElement;root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('fouzan-theme',root.dataset.theme)}catch(e){}syncTheme();if(!document.getElementById('employee-tool').classList.contains('hidden'))window.employeeRefresh?.()}
 syncTheme();
+</script><script>
+(()=>{
+
+    const STORAGE_KEY = 'sales_dash_months_v2';
+    // State
+    let datasets = {}; // key -> parsed dataset
+    let currentKey = null;
+    let sortState = { key: 'score', dir: 'desc' };
+    let charts = {};
+    let modalChart = null;
+
+    // CSV Parser (RFC-4180 compliant)
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cell = '', inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { cell += '"'; i++; }
+          else if (ch === '"') { inQuotes = false; }
+          else { cell += ch; }
+        } else {
+          if (ch === '"') { inQuotes = true; }
+          else if (ch === ',') { row.push(cell); cell = ''; }
+          else if (ch === '\r' && next === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; i++; }
+          else if (ch === '\n' || ch === '\r') { row.push(cell); rows.push(row); row = []; cell = ''; }
+          else { cell += ch; }
+        }
+      }
+      if (cell.length > 0 || row.length > 0) { row.push(cell); rows.push(row); }
+      return rows;
+    }
+
+    const num = (v) => {
+      if (v === undefined || v === null || v === '') return 0;
+      const n = parseFloat(String(v).replace(/,/g, '').trim());
+      return isNaN(n) ? 0 : n;
+    };
+
+    const fmtMoney = (v) => Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtInt = (v) => Math.round(v || 0).toLocaleString('en-US');
+
+    const str = (v) => String(v ?? '').trim();
+
+    function parseSalesSheetRows(rows, fallbackName = 'ملف مرفوع') {
+      if (!rows || rows.length < 5) throw new Error('الملف لا يحتوي على صفوف كافية.');
+
+      // Find header rows (look for row containing "الكمية" & "اجمالى السعر" or similar)
+      let hdrQtyIdx = -1;
+      for (let r = 0; r < Math.min(10, rows.length); r++) {
+        const line = (rows[r] || []).map(str).join(',');
+        if (line.includes('الكمية') && (line.includes('اجمالى السعر') || line.includes('اجمالي السعر'))) {
+          hdrQtyIdx = r;
+          break;
+        }
+      }
+      if (hdrQtyIdx < 2) throw new Error('تعذر العثور على ترويسة الكمية وإجمالي السعر في أعلى الملف.');
+
+      const rowTotals = rows[hdrQtyIdx - 2] || [];
+      const rowNames = rows[hdrQtyIdx - 1] || [];
+      const rowSub = rows[hdrQtyIdx] || [];
+
+      const monthName = str(rowNames[0]) || fallbackName;
+
+      // Detect employees dynamically
+      const empCols = [];
+      for (let c = 0; c < rowSub.length - 1; c++) {
+        const s1 = str(rowSub[c]);
+        const s2 = str(rowSub[c + 1]);
+        if (s1 === 'الكمية' && (s2.includes('اجمال') || s2.includes('السعر'))) {
+          let name = str(rowNames[c]);
+          if (!name && c > 0) name = str(rowNames[c - 1]);
+          // Skip unnamed columns that have 0 totals
+          const hdrQ = num(rowTotals[c]);
+          const hdrS = num(rowTotals[c + 1]);
+          if (!name && hdrQ === 0 && hdrS === 0) continue;
+          empCols.push({ name: name || `موظف (${c})`, col: c });
+        }
+      }
+
+      if (empCols.length === 0) throw new Error('لم يتم العثور على أعمدة موظفين صالحة.');
+
+      // Detect right-side summary columns
+      const sumMap = { empTotal: -1, actual: -1, tax: -1, empWithTax: -1, diff: -1 };
+      rowTotals.forEach((h, idx) => {
+        const t = str(h);
+        if (t.includes('مبيعات الموظفين كامل')) sumMap.empTotal = idx;
+        else if (t.includes('المبيعات الفعلي')) sumMap.actual = idx;
+        else if (t.includes('مبلغ مع الضريبة') || t === 'الضريبة') sumMap.tax = idx;
+        else if (t.includes('الموظفين مع الضريبة')) sumMap.empWithTax = idx;
+        else if (t.includes('الفرق')) sumMap.diff = idx;
+      });
+
+      // Extract daily rows (1..31)
+      const days = [];
+      for (let r = hdrQtyIdx + 1; r < rows.length; r++) {
+        const row = rows[r] || [];
+        const dayVal = parseInt(str(row[1]), 10);
+        if (!isNaN(dayVal) && dayVal >= 1 && dayVal <= 31 && str(row[0]) === '') {
+          const dayObj = {
+            day: dayVal,
+            emp: {},
+            empTotal: 0,
+            actual: sumMap.actual >= 0 ? num(row[sumMap.actual]) : 0,
+            tax: sumMap.tax >= 0 ? num(row[sumMap.tax]) : 0,
+            empWithTax: sumMap.empWithTax >= 0 ? num(row[sumMap.empWithTax]) : 0,
+            diff: sumMap.diff >= 0 ? num(row[sumMap.diff]) : 0,
+          };
+          empCols.forEach(ec => {
+            const q = num(row[ec.col]);
+            const s = num(row[ec.col + 1]);
+            dayObj.emp[ec.name] = { q, s };
+            dayObj.empTotal += s;
+          });
+          if (sumMap.empTotal >= 0 && num(row[sumMap.empTotal]) > 0) {
+            dayObj.empTotal = num(row[sumMap.empTotal]);
+          }
+          days.push(dayObj);
+          if (days.length >= 31) break;
+        } else if (days.length > 0 && str(row[1]) === '') {
+          // Totals row reached
+          break;
+        }
+      }
+
+      return buildAnalytics(monthName, empCols.map(e => e.name), days);
+    }
+
+    function buildAnalytics(monthName, empNames, days) {
+      const activeStoreDays = days.filter(d => d.actual > 0 || d.empTotal > 0);
+      const totalStoreDays = activeStoreDays.length || 1;
+
+      let totalEmpSales = 0;
+      let totalEmpQty = 0;
+      let totalActual = 0;
+      let totalTax = 0;
+      let totalDiff = 0;
+
+      days.forEach(d => {
+        totalEmpSales += d.empTotal;
+        totalActual += d.actual;
+        totalTax += d.tax;
+        totalDiff += d.diff;
+        empNames.forEach(n => { totalEmpQty += (d.emp[n]?.q || 0); });
+      });
+
+      // Compute per-employee metrics
+      const rawEmps = empNames.map(name => {
+        let sales = 0, qty = 0, activeDays = 0, peakDay = 0, peakVal = 0;
+        const dailySeries = days.map(d => {
+          const rec = d.emp[name] || { q: 0, s: 0 };
+          sales += rec.s;
+          qty += rec.q;
+          if (rec.s > 0) {
+            activeDays++;
+            if (rec.s > peakVal) { peakVal = rec.s; peakDay = d.day; }
+          }
+          return { day: d.day, s: rec.s, q: rec.q };
+        });
+
+        const avgPerDay = activeDays > 0 ? sales / activeDays : 0;
+        const avgItemPrice = qty > 0 ? sales / qty : 0;
+        const share = totalEmpSales > 0 ? (sales / totalEmpSales) * 100 : 0;
+
+        return { name, sales, qty, activeDays, avgPerDay, avgItemPrice, share, peakDay, peakVal, dailySeries };
+      });
+
+      // Normalization maxes for weighted score
+      const maxSales = Math.max(...rawEmps.map(e => e.sales), 1);
+      const maxAvgDay = Math.max(...rawEmps.map(e => e.avgPerDay), 1);
+      const maxQty = Math.max(...rawEmps.map(e => e.qty), 1);
+
+      const employees = rawEmps.map(e => {
+        if (e.sales === 0) {
+          return { ...e, score: 0, grade: 'غير نشط', badgeClass: 'badge-off', styleTag: 'بدون مبيعات' };
+        }
+        const sSales = (e.sales / maxSales) * 45;
+        const sConsistency = (e.avgPerDay / maxAvgDay) * 25;
+        const sAttendance = Math.min(e.activeDays / totalStoreDays, 1) * 15;
+        const sQty = (e.qty / maxQty) * 15;
+        const score = Math.round((sSales + sConsistency + sAttendance + sQty) * 10) / 10;
+
+        let grade = 'D يحتاج تطوير', badgeClass = 'badge-d';
+        if (score >= 82) { grade = 'A+ ممتاز جداً'; badgeClass = 'badge-aplus'; }
+        else if (score >= 70) { grade = 'A ممتاز'; badgeClass = 'badge-a'; }
+        else if (score >= 55) { grade = 'B جيد جداً'; badgeClass = 'badge-b'; }
+        else if (score >= 35) { grade = 'C جيد'; badgeClass = 'badge-c'; }
+
+        let styleTag = 'أداء متوازن';
+        if (e.activeDays < totalStoreDays * 0.45) styleTag = 'دوام جزئي / متقطع';
+        else if (e.avgItemPrice >= 90) styleTag = 'قناص تذاكر عالية';
+        else if (e.qty >= maxQty * 0.65) styleTag = 'حجم مبيعات مرتفع';
+        else if (score >= 75) styleTag = 'نجم متكامل';
+
+        return { ...e, score, grade, badgeClass, styleTag };
+      });
+
+      employees.sort((a, b) => b.score - a.score);
+      employees.forEach((e, idx) => { e.rank = idx + 1; });
+
+      return {
+        monthName,
+        days,
+        activeStoreDaysCount: activeStoreDays.length,
+        totalEmpSales,
+        totalEmpQty,
+        totalActual,
+        totalTax,
+        totalDiff,
+        coveragePreTax: totalActual > 0 ? (totalEmpSales / totalActual) * 100 : 0,
+        coverageWithTax: totalActual > 0 ? ((totalEmpSales * 1.15) / totalActual) * 100 : 0,
+        employees
+      };
+    }
+
+    function renderDashboard(data) {
+      document.getElementById('emp-activeMonthBadge').textContent = `📅 الشهر: ${data.monthName}`;
+
+      // 1. KPIs
+      const avgDailyActual = data.activeStoreDaysCount ? data.totalActual / data.activeStoreDaysCount : 0;
+      const avgDailyEmp = data.activeStoreDaysCount ? data.totalEmpSales / data.activeStoreDaysCount : 0;
+      const avgBasket = data.totalEmpQty ? data.totalEmpSales / data.totalEmpQty : 0;
+      const diffPct = data.totalActual ? (data.totalDiff / data.totalActual) * 100 : 0;
+
+      const kpis = [
+        { label: 'إجمالي المبيعات الفعلي', value: `${fmtMoney(data.totalActual)}`, sub: `المتوسط اليومي: <strong>${fmtMoney(avgDailyActual)}</strong> (${data.activeStoreDaysCount} يوم)`, color: '#5145cd' },
+        { label: 'مبيعات الموظفين (قبل الضريبة)', value: `${fmtMoney(data.totalEmpSales)}`, sub: `التغطية: <strong>${data.coveragePreTax.toFixed(1)}%</strong> | بالضريبة: <strong>${data.coverageWithTax.toFixed(1)}%</strong>`, color: '#21ad91' },
+        { label: 'الضريبة المقدرة (15%)', value: `${fmtMoney(data.totalTax)}`, sub: `المتوسط اليومي لمبيعات الموظفين: <strong>${fmtMoney(avgDailyEmp)}</strong>`, color: '#8174ee' },
+        { label: 'الفرق / مبيعات غير منسوبة', value: `${fmtMoney(data.totalDiff)}`, sub: `يمثل <strong>${diffPct.toFixed(2)}%</strong> من إجمالي المبيعات الفعلي`, color: '#e6a34f' },
+        { label: 'إجمالي القطع المباعة', value: `${fmtInt(data.totalEmpQty)} قطعة`, sub: `متوسط سعر القطعة: <strong>${fmtMoney(avgBasket)}</strong>`, color: '#6488b8' }
+      ];
+
+      document.getElementById('emp-kpiGrid').innerHTML = kpis.map(k => `
+        <div class="kpi-card" style="--kpi-color:${k.color}">
+          <div class="kpi-label">${k.label}</div>
+          <div class="kpi-value">${k.value}</div>
+          <div class="kpi-sub">${k.sub}</div>
+        </div>
+      `).join('');
+
+      // 2. Executive Insights
+      const activeDaysList = data.days.filter(d => d.actual > 0);
+      const bestDay = activeDaysList.reduce((a, b) => (b.actual > a.actual ? b : a), activeDaysList[0] || { day: '-', actual: 0 });
+      const worstDay = activeDaysList.reduce((a, b) => (b.actual < a.actual ? b : a), activeDaysList[0] || { day: '-', actual: 0 });
+      const topBySales = [...data.employees].sort((a, b) => b.sales - a.sales);
+      const top1 = topBySales[0];
+      const top3Share = topBySales.slice(0, 3).reduce((s, e) => s + e.share, 0);
+      const inactive = data.employees.filter(e => e.sales === 0);
+      const partial = data.employees.filter(e => e.sales > 0 && e.activeDays < data.activeStoreDaysCount * 0.5);
+      const highTicket = [...data.employees].filter(e => e.sales > 0).sort((a, b) => b.avgItemPrice - a.avgItemPrice)[0];
+
+      const insights = [
+        {
+          cls: 'good',
+          title: `🥇 متصدر المبيعات: ${top1?.name || '-'}`,
+          desc: `حقق ${fmtMoney(top1?.sales)} (${top1?.share.toFixed(1)}% من مبيعات الفريق)، بينما يستحوذ أفضل 3 موظفين على ${top3Share.toFixed(1)}% من الإجمالي.`
+        },
+        {
+          cls: 'info',
+          title: `📅 ذروة وأقل أيام الشهر`,
+          desc: `أعلى يوم مبيعات كان يوم ${bestDay.day} بإجمالي فعلي ${fmtMoney(bestDay.actual)}، وأقل يوم كان يوم ${worstDay.day} بإجمالي ${fmtMoney(worstDay.actual)}.`
+        },
+        {
+          cls: highTicket ? 'info' : 'good',
+          title: `💎 أعلى متوسط سعر قطعة: ${highTicket?.name || '-'}`,
+          desc: `متوسط سعر القطعة لديه ${fmtMoney(highTicket?.avgItemPrice)} بإجمالي ${fmtInt(highTicket?.qty)} قطعة، مما يعكس تركيزه على الأصناف ذات القيمة العالية.`
+        },
+        {
+          cls: inactive.length > 0 ? 'bad' : 'good',
+          title: inactive.length > 0 ? `⚠️ موظفون بدون مبيعات (${inactive.length})` : '✅ جميع الموظفين نشطون',
+          desc: inactive.length > 0
+            ? `الموظفون (${inactive.map(e => e.name).join('، ')}) سجلوا 0 مبيعات طوال الشهر؛ يُنصح بمراجعة حالتهم الوظيفية أو تفعيل حساباتهم.`
+            : 'كل الموظفين المسجلين في التقرير لديهم مبيعات فعلية خلال الشهر.'
+        },
+        {
+          cls: partial.length > 0 ? 'warn' : 'good',
+          title: `⏱️ نشاط جزئي وفجوة المبيعات`,
+          desc: `${partial.length > 0 ? `موظفون بنشاط محدود: ${partial.map(e => `${e.name} (${e.activeDays} أيام)`).join('، ')}. ` : ''}الفجوة غير المنسوبة تبلغ ${fmtMoney(data.totalDiff)} (${diffPct.toFixed(1)}%).`
+        }
+      ];
+
+      document.getElementById('emp-insightsGrid').innerHTML = insights.map(ins => `
+        <div class="insight-item ${ins.cls}">
+          <h4>${ins.title}</h4>
+          <p>${ins.desc}</p>
+        </div>
+      `).join('');
+
+      // 3. Charts
+      renderCharts(data);
+
+      // 4. Table
+      renderTable(data);
+    }
+
+    function destroyChart(id) {
+      if (charts[id]) { charts[id].destroy(); delete charts[id]; }
+    }
+
+    function renderCharts(data) {
+      Chart.defaults.color = getComputedStyle(document.documentElement).getPropertyValue('--muted').trim(); Chart.defaults.font.size = 11; Chart.defaults.elements.point.radius = 2; Chart.defaults.plugins.legend.labels.usePointStyle = true; Chart.defaults.plugins.tooltip.padding = 12;
+      Chart.defaults.font.family = 'Tajawal, sans-serif';
+
+      // Daily Trend
+      destroyChart('emp-dailyTrendChart');
+      const activeDays = data.days.filter(d => d.actual > 0 || d.empTotal > 0);
+      charts['emp-dailyTrendChart'] = new Chart(document.getElementById('emp-dailyTrendChart'), {
+        type: 'line',
+        data: {
+          labels: activeDays.map(d => `يوم ${d.day}`),
+          datasets: [
+            {
+              label: 'المبيعات الفعلية',
+              data: activeDays.map(d => d.actual),
+              borderColor: '#5145cd',
+              backgroundColor: 'rgba(81, 69, 205, 0.14)',
+              fill: true,
+              tension: 0.35,
+              borderWidth: 2.5
+            },
+            {
+              label: 'مبيعات الموظفين (قبل الضريبة)',
+              data: activeDays.map(d => d.empTotal),
+              borderColor: '#21ad91',
+              backgroundColor: 'rgba(33, 173, 145, 0.08)',
+              fill: true,
+              tension: 0.35,
+              borderWidth: 2.5
+            },
+            {
+              label: 'الفرق',
+              data: activeDays.map(d => d.diff),
+              borderColor: '#e6a34f',
+              borderDash: [5, 5],
+              tension: 0.35,
+              borderWidth: 1.8,
+              pointRadius: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { position: 'top' } },
+          scales: {
+            y: { grid: { color: 'rgba(148,163,184,0.08)' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      // Share Doughnut
+      destroyChart('emp-shareChart');
+      const activeEmps = data.employees.filter(e => e.sales > 0).sort((a, b) => b.sales - a.sales);
+      const palette = ['#71508f', '#7693b1', '#b89a68', '#a28ab9', '#85a69c', '#bd8298', '#ce9b79', '#81996d', '#8584b8', '#a7b8a3'];
+      charts['emp-shareChart'] = new Chart(document.getElementById('emp-shareChart'), {
+        type: 'doughnut',
+        data: {
+          labels: activeEmps.map(e => e.name),
+          datasets: [{
+            data: activeEmps.map(e => e.sales),
+            backgroundColor: activeEmps.map((_, i) => palette[i % palette.length]),
+            borderWidth: 2,
+            borderColor: getComputedStyle(document.documentElement).getPropertyValue('--card').trim()
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '72%',
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, padding: 10, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const emp = activeEmps[ctx.dataIndex];
+                  return ` ${emp.name}: ${fmtMoney(emp.sales)} (${emp.share.toFixed(1)}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // Employee Ranking Bar
+      destroyChart('emp-empRankingChart');
+      charts['emp-empRankingChart'] = new Chart(document.getElementById('emp-empRankingChart'), {
+        type: 'bar',
+        data: {
+          labels: activeEmps.map(e => e.name),
+          datasets: [{
+            label: 'إجمالي المبيعات',
+            data: activeEmps.map(e => e.sales),
+            backgroundColor: activeEmps.map(e => e.score >= 70 ? '#21ad91' : e.score >= 50 ? '#5145cd' : '#e6a34f'),
+            borderRadius: 8
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { color: 'rgba(148,163,184,0.08)' } },
+            y: { grid: { display: false } }
+          }
+        }
+      });
+
+      // Efficiency Matrix Bubble Chart
+      destroyChart('emp-matrixChart');
+      const maxQ = Math.max(...activeEmps.map(e => e.qty), 1);
+      charts['emp-matrixChart'] = new Chart(document.getElementById('emp-matrixChart'), {
+        type: 'bubble',
+        data: {
+          datasets: activeEmps.map((e, i) => ({
+            label: e.name,
+            data: [{
+              x: Number(e.avgItemPrice.toFixed(2)),
+              y: Number(e.sales.toFixed(2)),
+              r: Math.max(6, Math.sqrt(e.qty / maxQ) * 24)
+            }],
+            backgroundColor: palette[i % palette.length] + 'bb',
+            borderColor: palette[i % palette.length],
+            borderWidth: 1.5
+          }))
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const e = activeEmps[ctx.datasetIndex];
+                  return `${e.name}: مبيعات ${fmtMoney(e.sales)} | متوسط القطعة ${fmtMoney(e.avgItemPrice)} | الكمية ${fmtInt(e.qty)}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { title: { display: true, text: 'متوسط سعر القطعة' }, grid: { color: 'rgba(148,163,184,0.08)' } },
+            y: { title: { display: true, text: 'إجمالي المبيعات' }, grid: { color: 'rgba(148,163,184,0.08)' } }
+          }
+        }
+      });
+    }
+
+    function renderTable(data) {
+      const q = (document.getElementById('emp-empSearch').value || '').trim().toLowerCase();
+      let list = [...data.employees].filter(e =>
+        e.name.toLowerCase().includes(q) ||
+        e.grade.toLowerCase().includes(q) ||
+        e.styleTag.toLowerCase().includes(q)
+      );
+
+      list.sort((a, b) => {
+        const va = a[sortState.key], vb = b[sortState.key];
+        if (typeof va === 'string') return sortState.dir === 'asc' ? va.localeCompare(vb, 'ar') : vb.localeCompare(va, 'ar');
+        return sortState.dir === 'asc' ? va - vb : vb - va;
+      });
+
+      const tbody = document.getElementById('emp-evalTableBody');
+      tbody.innerHTML = list.map(e => {
+        const barColor = e.score >= 82 ? '#21ad91' : e.score >= 70 ? '#5145cd' : e.score >= 55 ? '#6488b8' : e.score >= 35 ? '#e6a34f' : '#e36b83';
+        const rankCls = e.rank <= 3 ? `rank-${e.rank}` : '';
+        return `
+          <tr class="emp-row" onclick="employeeOpenModal(decodeURIComponent(this.dataset.empName))" data-emp-name="${encodeURIComponent(e.name).replace(/'/g, '%27')}">
+            <td><span class="rank-pill ${rankCls}">${e.rank}</span></td>
+            <td><strong>${e.name}</strong></td>
+            <td><strong>${fmtMoney(e.sales)}</strong></td>
+            <td>${e.share.toFixed(1)}%</td>
+            <td>${fmtInt(e.qty)}</td>
+            <td>${e.activeDays} / ${data.activeStoreDaysCount}</td>
+            <td>${fmtMoney(e.avgPerDay)}</td>
+            <td>${fmtMoney(e.avgItemPrice)}</td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar"><div class="score-fill" style="width:${e.score}%; background:${barColor}"></div></div>
+                <strong>${e.score}</strong>
+              </div>
+            </td>
+            <td><span class="badge ${e.badgeClass}">${e.grade}</span></td>
+            <td><span class="tag-style">${e.styleTag}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openEmpModal(empName) {
+      const data = datasets[currentKey];
+      const emp = data?.employees.find(e => e.name === empName);
+      if (!emp) return;
+
+      document.getElementById('emp-modalEmpName').textContent = `${emp.name} — المرتبة #${emp.rank}`;
+      document.getElementById('emp-modalEmpSubtitle').textContent = `التقدير: ${emp.grade} (${emp.score}/100) | النمط: ${emp.styleTag}`;
+
+      document.getElementById('emp-modalStats').innerHTML = `
+        <div class="mini-stat"><span>إجمالي المبيعات</span><strong>${fmtMoney(emp.sales)}</strong></div>
+        <div class="mini-stat"><span>القطع المباعة</span><strong>${fmtInt(emp.qty)}</strong></div>
+        <div class="mini-stat"><span>أيام النشاط</span><strong>${emp.activeDays} يوم</strong></div>
+        <div class="mini-stat"><span>متوسط اليوم النشط</span><strong>${fmtMoney(emp.avgPerDay)}</strong></div>
+        <div class="mini-stat"><span>متوسط سعر القطعة</span><strong>${fmtMoney(emp.avgItemPrice)}</strong></div>
+        <div class="mini-stat"><span>أعلى يوم (يوم ${emp.peakDay || '-'})</span><strong>${fmtMoney(emp.peakVal)}</strong></div>
+      `;
+
+      if (modalChart) modalChart.destroy();
+      const activeDays = emp.dailySeries.filter(d => d.day <= 30 || d.s > 0);
+      modalChart = new Chart(document.getElementById('emp-modalDailyChart'), {
+        type: 'bar',
+        data: {
+          labels: activeDays.map(d => `${d.day}`),
+          datasets: [{
+            label: 'المبيعات اليومية',
+            data: activeDays.map(d => d.s),
+            backgroundColor: '#5145cd',
+            borderRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { grid: { color: 'rgba(148,163,184,0.08)' } },
+            x: { grid: { display: false }, title: { display: true, text: 'اليوم' } }
+          }
+        }
+      });
+
+      let rec = '';
+      if (emp.sales === 0) rec = 'لم يسجل الموظف أي مبيعات خلال هذا الشهر. يُنصح بالتحقق من وجوده على رأس العمل أو ربط رقم الكاشير الخاص به.';
+      else if (emp.score >= 75) rec = 'أداء قيادي ممتاز ومتزن. يُوصى بمكافأته وتحفيزه ومشاركة أسلوبه في الإغلاق البيعي مع بقية الفريق.';
+      else if (emp.avgItemPrice >= 90) rec = 'يمتاز ببيع أصناف مرتفعة السعر بمتوسط قطعة قوي. يمكن رفع إجماليه عبر زيادة عدد الفواتير اليومية والبيع الإضافي (Cross-selling).';
+      else if (emp.activeDays < data.activeStoreDaysCount * 0.5) rec = 'متوسطه اليومي جيد لكنه عمل عدداً محدوداً من الأيام. انتظام الدوام سيرفع ترتيبه بشكل ملحوظ.';
+      else rec = 'حجم مبيعات وكميات جيد، مع فرصة لرفع متوسط الفاتورة عبر اقتراح منتجات مكملة ذات هامش وسعر أعلى.';
+
+      document.getElementById('emp-modalRecommendation').innerHTML = `<h4>📌 التوصية الإدارية</h4><p>${rec}</p>`;
+      document.getElementById('emp-empModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('emp-empModal').classList.remove('open');
+    }
+
+    document.getElementById('emp-empModal').addEventListener('click', (e) => {
+      if (e.target.id === 'emp-empModal') closeModal();
+    });
+
+    // Sorting & Search
+    document.querySelectorAll('#emp-evalTable th[data-sort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.sort;
+        if (sortState.key === key) sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
+        else { sortState.key = key; sortState.dir = key === 'name' || key === 'rank' ? 'asc' : 'desc'; }
+        renderTable(datasets[currentKey]);
+      });
+    });
+
+    document.getElementById('emp-empSearch').addEventListener('input', () => {
+      if (currentKey) renderTable(datasets[currentKey]);
+    });
+
+    // Month Selector & Storage
+    function showEmptyState() {
+      document.getElementById('emp-emptyState').style.display = 'block';
+      document.getElementById('emp-dashboardContent').classList.add('hidden');
+      document.getElementById('emp-printBtn').style.display = 'none';
+      document.getElementById('emp-clearAllBtn').style.display = 'none';
+      document.getElementById('emp-activeMonthBadge').textContent = '📅 بانتظار رفع الملف';
+      document.getElementById('emp-savedMonthsSelect').innerHTML = '<option value="">— لا توجد ملفات مرفوعة —</option>';
+    }
+
+    function showDashboardView() {
+      document.getElementById('emp-emptyState').style.display = 'none';
+      document.getElementById('emp-dashboardContent').classList.remove('hidden');
+      document.getElementById('emp-printBtn').style.display = 'inline-flex';
+      document.getElementById('emp-clearAllBtn').style.display = 'inline-flex';
+    }
+
+    function refreshMonthSelector() {
+      const sel = document.getElementById('emp-savedMonthsSelect');
+      const keys = Object.keys(datasets);
+      if (!keys.length) {
+        showEmptyState();
+        return;
+      }
+      sel.innerHTML = keys.map(k =>
+        `<option value="${k}" ${k === currentKey ? 'selected' : ''}>${datasets[k].monthName}</option>`
+      ).join('');
+    }
+
+    document.getElementById('emp-savedMonthsSelect').addEventListener('change', (e) => {
+      if (!e.target.value || !datasets[e.target.value]) return;
+      currentKey = e.target.value;
+      showDashboardView();
+      renderDashboard(datasets[currentKey]);
+    });
+
+    function loadParsedRows(rows, fallbackName) {
+      try {
+        const parsed = parseSalesSheetRows(rows, fallbackName);
+        const key = parsed.monthName;
+        datasets[key] = parsed;
+        currentKey = key;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(datasets)); } catch (_) {}
+        showDashboardView();
+        refreshMonthSelector();
+        renderDashboard(parsed);
+      } catch (err) {
+        alert('تعذر قراءة الملف: ' + err.message);
+      }
+    }
+
+    function handleFile(file) {
+      if (!file) return;
+      const ext = file.name.split('.').pop().toLowerCase();
+      const baseName = file.name.replace(/\.(xlsx|xls|csv)$/i, '');
+
+      if (ext === 'xlsx' || ext === 'xls') {
+        if (typeof XLSX === 'undefined') {
+          alert('مكتبة قراءة ملفات Excel لم يتم تحميلها. تأكد من الاتصال بالإنترنت أو احفظ الملف بصيغة CSV.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const data = new Uint8Array(e.target.result);
+            const wb = XLSX.read(data, { type: 'array' });
+            const firstSheet = wb.Sheets[wb.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
+            loadParsedRows(rows, baseName);
+          } catch (err) {
+            alert('حدث خطأ أثناء قراءة ملف الإكسل: ' + err.message);
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      } else {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const text = e.target.result;
+          // Fallback to Windows-1256 if UTF-8 shows replacement char
+          if (text.includes('\uFFFD')) {
+            const r2 = new FileReader();
+            r2.onload = (ev) => loadParsedRows(parseCSV(ev.target.result), baseName);
+            r2.readAsText(file, 'windows-1256');
+          } else {
+            loadParsedRows(parseCSV(text), baseName);
+          }
+        };
+        reader.readAsText(file, 'UTF-8');
+      }
+    }
+
+    document.getElementById('emp-csvFileInput').addEventListener('change', (e) => {
+      handleFile(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    const dropZone = document.getElementById('emp-dropZone');
+    dropZone.addEventListener('click', () => document.getElementById('emp-csvFileInput').click());
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+    });
+
+    document.getElementById('emp-clearAllBtn').addEventListener('click', () => {
+      if (!confirm('هل تريد حذف جميع الأشهر المحفوظة؟ لا يمكن التراجع عن الحذف.')) return;
+      datasets = {};
+      currentKey = null;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      Object.keys(charts).forEach(destroyChart);
+      showEmptyState();
+    });
+
+    window.employeeCloseModal=closeModal; window.employeeOpenModal=openEmpModal;
+    window.employeeRefresh=function(){if(currentKey && datasets[currentKey]){renderCharts(datasets[currentKey]);}};
+    // Init: start empty until user uploads an Excel/CSV file
+    (function init() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          datasets = JSON.parse(saved);
+          const keys = Object.keys(datasets);
+          if (keys.length) {
+            currentKey = keys[0];
+            showDashboardView();
+            refreshMonthSelector();
+            renderDashboard(datasets[currentKey]);
+            return;
+          }
+        }
+      } catch (_) {}
+      showEmptyState();
+    })();
+  
+})();
+</script><dialog class="release-dialog" id="releaseDialog" aria-labelledby="releaseTitle"><div class="release-entry-head"><h2 id="releaseTitle">سجل تحديثات اللوحة</h2><button type="button" class="btn btn-soft" onclick="document.getElementById('releaseDialog').close()">إغلاق</button></div><p style="color:var(--muted);font-size:13px">الفوزان سنتر · تاريخ تطوير النظام</p><div id="releaseHistory"></div></dialog>
+<script>
+// RELEASE HISTORY: Add each new release at the beginning of this array; all version labels update from it.
+const FOUZAN_RELEASES = [
+ {version:'4.2.1',date:'2026-12-02',title:'تصغير بطاقة الإصدار',summary:'تبسيط بطاقة الإصدار.',details:'تصغير بطاقة الإصدار في القائمة الجانبية وإزالة وصف آخر تحديث منها مع الاحتفاظ بسجل التحديثات.'},
+ {version:'4.2.0',date:'2026-12-02',title:'إدارة الإصدارات',summary:'إضافة رقم الإصدار وسجل التحديثات.',details:'عرض الإصدار الحالي ومختصر آخر تحديث في القائمة الجانبية، مع سجل تاريخي للإصدارات.'},
+ {version:'4.1.0',date:'2026-12-02',title:'تحسين تبويب أداء الموظفين',summary:'تحسين تصميم تبويب الموظفين.',details:'إضافة اسم فرع الرياض وتحسين المحاذاة والمسافات وتناسق المظهر.'},
+ {version:'4.0.0',date:'2026-12-02',title:'دمج لوحة أداء الموظفين',summary:'توحيد اللوحات في مركز تحليلي واحد.',details:'إضافة أداة أداء الموظفين بملفات مستقلة وتوحيد التصميم والوضع الليلي والنهاري.'}
+];
+(function(){const latest=FOUZAN_RELEASES[0];document.querySelectorAll('[data-release-version]').forEach(el=>el.textContent='V'+latest.version);document.title='لوحة التحليل الذكي للمبيعات | الفوزان سنتر · V'+latest.version;const history=document.getElementById('releaseHistory');FOUZAN_RELEASES.forEach((release,i)=>{const entry=document.createElement('article');entry.className='release-entry';const head=document.createElement('div');head.className='release-entry-head';const version=document.createElement('strong');version.className='release-number';version.textContent='V'+release.version+(i===0?' • الحالي':'');const date=document.createElement('time');date.dateTime=release.date;date.textContent=release.date;head.append(version,date);const title=document.createElement('h3');title.textContent=release.title;const description=document.createElement('p');description.textContent=release.details;entry.append(head,title,description);history.append(entry)});})();
 </script></body>
 </html>
